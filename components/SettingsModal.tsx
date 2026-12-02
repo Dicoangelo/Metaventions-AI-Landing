@@ -85,10 +85,54 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
             SYSTEM_SETTINGS
           </h2>
           
-          <div className="space-y-10">
+          <div className="space-y-8">
             <div>
-              <label className="block mono text-[8px] uppercase font-black text-black/40 dark:text-white/30 mb-4 tracking-[0.4em]">
-                BG_ARCHITECTURE
+              <label className="block mono text-[8px] uppercase font-black text-black/40 dark:text-white/30 mb-3 tracking-[0.4em]">
+                BLACK_AMETHYST_PRESETS
+              </label>
+              <div className="grid grid-cols-3 gap-2.5">
+                {[
+                  { label: 'Default', src: null, opacity: 0.4 },
+                  { label: 'Obsidian', src: '/black-amethyst/hero-minimal.webp', opacity: 0.35 },
+                  { label: 'Constellation', src: '/black-amethyst/hero-constellation.webp', opacity: 0.35 },
+                ].map((preset) => {
+                  const isActive = currentBg === preset.src;
+                  return (
+                    <button
+                      key={preset.label}
+                      type="button"
+                      onClick={() => {
+                        onUpdateBg(preset.src);
+                        onUpdateOpacity(preset.opacity);
+                        setError(null);
+                      }}
+                      className={`group rounded-sm overflow-hidden border text-left transition-all cursor-pointer click-feedback ${
+                        isActive
+                          ? 'border-[#7B2CFF] ring-1 ring-[#7B2CFF]/60'
+                          : 'border-black/15 dark:border-white/15 hover:border-[#18E6FF]/50'
+                      }`}
+                    >
+                      <div className="h-12 w-full bg-[#05070D] relative overflow-hidden">
+                        {preset.src ? (
+                          <img src={preset.src} alt={preset.label} className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform" />
+                        ) : (
+                          <div className="w-full h-full bg-gradient-to-br from-[#F8FAFC] via-[#E6EDF5] to-[#0B1020] opacity-80"></div>
+                        )}
+                      </div>
+                      <div className="px-2 py-1.5 bg-white/80 dark:bg-[#0B1020]/90">
+                        <span className="mono text-[8px] font-black uppercase tracking-[0.18em] text-black dark:text-white block truncate">
+                          {preset.label}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <label className="block mono text-[8px] uppercase font-black text-black/40 dark:text-white/30 mb-3 tracking-[0.4em]">
+                CUSTOM_BG_ARCHITECTURE
               </label>
               
               <div 

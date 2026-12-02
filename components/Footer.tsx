@@ -3,6 +3,7 @@ import React from 'react';
 
 const Footer: React.FC = () => {
   const socials = [
+    { label: 'Command Deck', href: 'https://grokbot-command-mcp.vercel.app' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dico-angelo/' },
     { label: 'GitHub', href: 'https://github.com/Dicoangelo' },
     { label: 'X', href: 'https://x.com/dicoangelo' },
@@ -16,7 +17,11 @@ const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 sm:gap-12 lg:gap-16 relative z-10">
         <div className="flex flex-col items-center md:items-start text-center md:text-left">
           <div className="mono font-black text-lg sm:text-xl lg:text-2xl tracking-tighter text-black dark:text-white mb-3 sm:mb-4 flex items-center gap-3 sm:gap-4 transition-colors duration-500">
-            <div className="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7 border-sovereign rounded-sm bg-white dark:bg-obsidian"></div>
+            <img
+              src="/black-amethyst/crest.webp"
+              alt="Black Amethyst Crest"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-sm object-cover border border-[#7B2CFF]/50 shadow-[0_0_16px_rgba(123,44,255,0.3)] bg-[#05070D]"
+            />
             METAVENTIONS<span className="text-[#18E6FF]"> AI</span>
           </div>
           <a

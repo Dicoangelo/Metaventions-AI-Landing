@@ -25,6 +25,7 @@ const Navbar: React.FC<NavbarProps> = ({
 
   const navLinks = [
     { label: 'Home', action: () => { window.scrollTo({ top: 0, behavior: 'smooth' }); setIsMobileMenuOpen(false); } },
+    { label: 'Film', action: () => { document.getElementById('showcase')?.scrollIntoView({ behavior: 'smooth' }); setIsMobileMenuOpen(false); } },
     { label: 'Vision', action: () => { onOpenVision(); setIsMobileMenuOpen(false); } },
     { label: 'Product', action: () => { onOpenProduct(); setIsMobileMenuOpen(false); } },
     { label: 'Investors', action: () => { onOpenInvestors(); setIsMobileMenuOpen(false); }, isGold: true },
@@ -36,11 +37,11 @@ const Navbar: React.FC<NavbarProps> = ({
       {/* Liquid Glass Layer */}
       <div className="absolute inset-0 glass-liquid-subtle pointer-events-none transition-all duration-500"></div>
 
-      <div className="w-full sm:w-[98%] mx-auto flex items-center justify-between px-3 sm:px-2 py-3 sm:py-5 relative z-10">
-        <div className="flex items-center gap-4 lg:gap-12 overflow-hidden">
+      <div className="w-full sm:w-[98%] mx-auto flex items-center justify-between gap-3 px-3 sm:px-2 py-3 sm:py-5 relative z-10">
+        <div className="flex items-center gap-4 lg:gap-7 xl:gap-10 min-w-0">
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="flex items-center gap-2 shrink-0 click-feedback group ml-0 p-1"
+            className="flex items-center gap-2 shrink-0 click-feedback group ml-0 p-1 cursor-pointer"
           >
             <div className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center">
               <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -55,20 +56,20 @@ const Navbar: React.FC<NavbarProps> = ({
                 </defs>
               </svg>
             </div>
-            <span className="mono font-black text-sm sm:text-base lg:text-xl tracking-wider sm:tracking-widest text-[#0B1020] dark:text-white transition-colors duration-500 holo-text-pulse">
+            <span className="mono font-black text-sm sm:text-base lg:text-lg xl:text-xl tracking-wider sm:tracking-widest text-[#0B1020] dark:text-white transition-colors duration-500 holo-text-pulse whitespace-nowrap">
               METAVENTIONS<span className="text-[#18E6FF]"> AI</span>
             </span>
           </button>
 
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-7 shrink-0">
             {navLinks.map((link) => (
               <button
                 key={link.label}
                 onClick={link.action}
-                className={`nav-link ${link.isGold
+                className={`nav-link whitespace-nowrap cursor-pointer ${link.isGold
                     ? 'nav-link-gold text-gold font-black'
                     : 'text-[#0B1020] dark:text-white font-black'
-                  } mono text-[10px] uppercase tracking-[0.3em] transition-colors duration-500 click-feedback`}
+                  } mono text-[10px] uppercase tracking-[0.18em] xl:tracking-[0.26em] transition-colors duration-500 click-feedback`}
               >
                 {link.label}
               </button>
@@ -77,16 +78,30 @@ const Navbar: React.FC<NavbarProps> = ({
 
           <div className="relative flex-grow h-6 overflow-hidden hidden 2xl:flex items-center ml-4">
             <span className="animate-scroll-rtl text-crystallized mono text-[9px] uppercase tracking-[0.3em]">
-              Architected Intelligence — Deep Thinking — Let the invention be hidden in your vision —
+              Architected Intelligence // Deep Thinking // Let the invention be hidden in your vision //
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-4 lg:gap-6 pr-0 sm:pr-2">
+        <div className="flex items-center gap-2 sm:gap-3 lg:gap-3.5 shrink-0 pr-0 sm:pr-2">
+          {/* Backdrop Settings Toggle */}
+          <button
+            onClick={onOpenSettings}
+            className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center rounded-sm glass-slab hover:border-amethyst/40 transition-all click-feedback group cursor-pointer"
+            aria-label="Backdrop Settings"
+            title="Black Amethyst Backdrop Settings"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-midnight dark:text-white/80 group-hover:text-amethyst dark:group-hover:text-cyan transition-colors">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </button>
+
           {/* Dark Mode Toggle */}
           <button
             onClick={toggleTheme}
-            className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-sm glass-slab hover:border-amethyst/30 transition-all click-feedback group"
+            className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center rounded-sm glass-slab hover:border-amethyst/30 transition-all click-feedback group cursor-pointer"
             aria-label="Toggle Dark Mode"
           >
             {isDarkMode ? (
@@ -112,7 +127,7 @@ const Navbar: React.FC<NavbarProps> = ({
           <button
             onClick={() => document.getElementById('ecosystem')?.scrollIntoView({ behavior: 'smooth' })}
             onDoubleClick={() => setShowConsole(true)}
-            className="hidden md:flex group glass-slab px-3 lg:px-6 py-2 lg:py-2.5 rounded-sm mono text-xs lg:text-sm font-black text-black dark:text-white hover:text-[#7B2CFF] transition-all uppercase tracking-[0.2em] lg:tracking-[0.4em] border border-black/5 dark:border-white/5 hover:border-[#7B2CFF]/30 hover:shadow-lg relative overflow-hidden click-feedback"
+            className="hidden md:flex shrink-0 whitespace-nowrap group glass-slab px-3 lg:px-4 xl:px-6 py-2 lg:py-2.5 rounded-sm mono text-[11px] xl:text-xs font-black text-black dark:text-white hover:text-[#7B2CFF] transition-all uppercase tracking-[0.16em] xl:tracking-[0.28em] border border-black/5 dark:border-white/5 hover:border-[#7B2CFF]/30 hover:shadow-lg relative overflow-hidden click-feedback cursor-pointer"
           >
             <span className="relative z-10">THE D-ECOSYSTEM</span>
             <span className="absolute bottom-0 left-0 w-0 h-[3px] bg-gradient-to-r from-[#FF3DF2] via-[#7B2CFF] to-[#18E6FF] transition-all duration-500 group-hover:w-full"></span>

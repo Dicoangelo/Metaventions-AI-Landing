@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Mission from './components/Mission';
+import BlackAmethystShowcase from './components/BlackAmethystShowcase';
 import Ecosystem from './components/Ecosystem';
 import Footer from './components/Footer';
 import BackgroundEffect from './components/BackgroundEffect';
@@ -99,6 +100,7 @@ const App: React.FC = () => {
       <main id="main-content" className="relative pt-20 px-4 max-w-7xl mx-auto">
         <Hero onOpenSignUp={() => setIsSignUpOpen(true)} />
         <Mission />
+        <BlackAmethystShowcase onOpenSettings={() => setIsSettingsOpen(true)} />
         <Ecosystem onOpenProduct={() => setIsProductOpen(true)} />
       </main>
 

@@ -7,9 +7,9 @@ interface HeroProps {
 
 const Hero: React.FC<HeroProps> = ({ onOpenSignUp }) => {
   return (
-    <section id="hero" className="min-h-[85vh] sm:min-h-[90vh] lg:min-h-[95vh] flex flex-col justify-center items-center text-center pt-20 sm:pt-24 lg:pt-32 pb-12 sm:pb-16 lg:pb-20 px-4">
+    <section id="hero" className="min-h-[82vh] sm:min-h-[86vh] flex flex-col justify-center items-center text-center pt-12 sm:pt-16 lg:pt-20 pb-10 sm:pb-14 lg:pb-16 px-4">
       {/* Instrumental Badge */}
-      <div className="inline-flex items-center gap-2 sm:gap-3 px-3 sm:px-6 py-2 mb-8 sm:mb-12 glass-slab rounded-sm border-black/20 dark:border-white/20 animate-pulse transition-all duration-1000">
+      <div className="inline-flex items-center gap-2 sm:gap-3 px-3 sm:px-6 py-2 mb-6 sm:mb-8 glass-slab rounded-sm border-black/20 dark:border-white/20 animate-pulse transition-all duration-1000">
         <div className="w-1.5 h-1.5 rounded-full bg-[#FF6B8A] shadow-[0_0_8px_#FF6B8A] shrink-0"></div>
         <span className="mono text-[8px] sm:text-[10px] uppercase tracking-[0.3em] sm:tracking-[0.6em] text-black dark:text-white font-black flex items-center gap-2 sm:gap-3 transition-colors duration-500">
           <span className="hidden sm:inline">RESEARCH PROTOCOL:</span> ARCHITECTED_INTELLIGENCE
@@ -27,29 +27,44 @@ const Hero: React.FC<HeroProps> = ({ onOpenSignUp }) => {
         </span>
       </div>
 
-      <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight mb-6 sm:mb-8 lg:mb-10 leading-[0.9] sm:leading-[0.85] text-black dark:text-white transition-colors duration-500">
+      <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tight mb-5 sm:mb-6 lg:mb-8 leading-[0.92] sm:leading-[0.88] text-black dark:text-white transition-colors duration-500">
         Let the invention <br />
         be <span className="sovereign-spectrum italic animate-flicker">hidden in your vision.</span>
       </h1>
 
-      <p className="max-w-xs sm:max-w-lg md:max-w-2xl lg:max-w-3xl text-base sm:text-lg md:text-xl lg:text-2xl text-black dark:text-white/80 mb-10 sm:mb-12 lg:mb-16 leading-relaxed font-light tracking-tight px-2 sm:px-4 transition-colors duration-500">
-        Metaventions AI is a research studio focused on <span className="text-black dark:text-white font-bold transition-colors duration-500">Architected Intelligence</span>—architecting systems that transform vision into working infrastructure.
+      <p className="max-w-xs sm:max-w-lg md:max-w-2xl lg:max-w-3xl text-base sm:text-lg md:text-xl lg:text-2xl text-black dark:text-white/80 mb-7 sm:mb-9 lg:mb-10 leading-relaxed font-light tracking-tight px-2 sm:px-4 transition-colors duration-500">
+        Metaventions AI is a research studio focused on <span className="text-black dark:text-white font-bold transition-colors duration-500">Architected Intelligence</span>: architecting systems that transform vision into working infrastructure.
       </p>
 
       {/* Orbital Telemetry & CTA Area */}
-      <div className="flex flex-col items-center w-full max-w-xs sm:max-w-md lg:max-w-lg mt-6 sm:mt-8 lg:mt-12">
+      <div className="flex flex-col items-center w-full max-w-xs sm:max-w-md lg:max-w-lg mt-2 sm:mt-4">
         {/* Request Early Access Bar */}
-        <div className="w-full mb-8 sm:mb-10 lg:mb-12 relative group">
+        <div className="w-full mb-3.5 sm:mb-4 relative group">
           <div className="absolute -inset-1 sm:-inset-1.5 bg-gradient-to-r from-[#FF3DF2] via-[#7B2CFF] to-[#18E6FF] rounded-sm blur-md opacity-30 group-hover:opacity-100 transition duration-700 group-hover:duration-200 animate-pulse"></div>
 
           <button
             onClick={onOpenSignUp}
-            className="relative block w-full py-4 sm:py-5 lg:py-6 bg-black dark:bg-white text-white dark:text-black rounded-sm mono text-[10px] sm:text-xs font-black tracking-[0.3em] sm:tracking-[0.5em] uppercase hover:bg-white dark:hover:bg-black hover:text-black dark:hover:text-white border-2 border-black dark:border-white transition-all shadow-2xl text-center z-10 click-feedback"
+            className="relative block w-full py-4 sm:py-5 bg-black dark:bg-white text-white dark:text-black rounded-sm mono text-[10px] sm:text-xs font-black tracking-[0.3em] sm:tracking-[0.5em] uppercase hover:bg-white dark:hover:bg-black hover:text-black dark:hover:text-white border-2 border-black dark:border-white transition-all shadow-2xl text-center z-10 click-feedback cursor-pointer"
             aria-label="Request Early Access to Metaventions AI"
           >
             Request Early Access
           </button>
         </div>
+
+        {/* Watch Brand Film Secondary CTA */}
+        <button
+          type="button"
+          onClick={() => document.getElementById('showcase')?.scrollIntoView({ behavior: 'smooth' })}
+          className="w-full mb-7 sm:mb-8 py-3 px-4 glass-slab rounded-sm border border-black/15 dark:border-white/20 hover:border-[#7B2CFF]/60 flex items-center justify-center gap-3 mono text-[9px] sm:text-[10px] font-black uppercase tracking-[0.28em] text-black dark:text-white hover:text-[#7B2CFF] dark:hover:text-[#18E6FF] transition-all click-feedback cursor-pointer"
+        >
+          <img
+            src="/black-amethyst/crest.webp"
+            alt=""
+            aria-hidden="true"
+            className="w-5 h-5 rounded-[2px] object-cover border border-[#7B2CFF]/40"
+          />
+          <span>Watch 42s Black Amethyst Film</span>
+        </button>
 
         {/* Sync Stream Telemetry */}
         <div className="relative w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 flex items-center justify-center">
