@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import AgentFleetStrip from './AgentFleetStrip';
 
 interface BlackAmethystShowcaseProps {
   onOpenSettings?: () => void;
@@ -24,6 +25,13 @@ const PORTRAITS = {
   },
 };
 
+const CHAPTERS = [
+  { label: 'Identity', time: 0, stamp: '00:00' },
+  { label: '12-Agent Fleet', time: 11, stamp: '00:11' },
+  { label: 'Real Operator', time: 25, stamp: '00:25' },
+  { label: 'Horizon', time: 35, stamp: '00:35' },
+];
+
 const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSettings }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -34,6 +42,7 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
   const [isFilmStarted, setIsFilmStarted] = useState(false);
   const [isThemePlaying, setIsThemePlaying] = useState(false);
   const [portraitStyle, setPortraitStyle] = useState<'obsidian' | 'neon'>('obsidian');
+  const [activeChapter, setActiveChapter] = useState<number>(0);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -53,6 +62,22 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const onPlayFilm = () => {
+      if (audioRef.current && !audioRef.current.paused) {
+        audioRef.current.pause();
+        setIsThemePlaying(false);
+      }
+      setIsFilmStarted(true);
+      if (videoRef.current) {
+        videoRef.current.play().catch(() => {});
+      }
+    };
+
+    window.addEventListener('metaventions:play-film', onPlayFilm);
+    return () => window.removeEventListener('metaventions:play-film', onPlayFilm);
+  }, []);
+
   const stopAmbientAudio = () => {
     if (audioRef.current && !audioRef.current.paused) {
       audioRef.current.pause();
@@ -64,6 +89,16 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
     stopAmbientAudio();
     setIsFilmStarted(true);
     if (videoRef.current) {
+      videoRef.current.play().catch(() => {});
+    }
+  };
+
+  const handleJumpChapter = (idx: number, seconds: number) => {
+    stopAmbientAudio();
+    setActiveChapter(idx);
+    setIsFilmStarted(true);
+    if (videoRef.current) {
+      videoRef.current.currentTime = seconds;
       videoRef.current.play().catch(() => {});
     }
   };
@@ -211,6 +246,17 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
                 setIsFilmStarted(true);
                 stopAmbientAudio();
               }}
+              onTimeUpdate={() => {
+                const t = videoRef.current?.currentTime ?? 0;
+                let idx = 0;
+                for (let i = CHAPTERS.length - 1; i >= 0; i--) {
+                  if (t >= CHAPTERS[i].time) {
+                    idx = i;
+                    break;
+                  }
+                }
+                setActiveChapter(idx);
+              }}
               className="w-full h-full object-cover"
             />
 
@@ -219,9 +265,9 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
                 type="button"
                 onClick={handleStartFilm}
                 aria-label="Play Black Amethyst 42 second brand film"
-                className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-[#05070D]/85 via-[#05070D]/30 to-[#05070D]/20 hover:bg-[#05070D]/40 transition-all cursor-pointer group"
+                className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-[#05070D]/80 via-[#05070D]/25 to-[#05070D]/20 hover:bg-[#05070D]/35 transition-all cursor-pointer group px-4"
               >
-                <div className="relative flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-white/30 bg-[#05070D]/75 backdrop-blur-md shadow-[0_0_50px_rgba(123,44,255,0.55)] group-hover:scale-105 group-hover:border-[#18E6FF] transition-all duration-300">
+                <div className="relative flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-white/35 bg-[#05070D]/80 backdrop-blur-md shadow-[0_0_50px_rgba(123,44,255,0.6)] group-hover:scale-105 group-hover:border-[#18E6FF] transition-all duration-300">
                   <svg
                     width="24"
                     height="24"
@@ -233,18 +279,43 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
                     <polygon points="6,4 20,12 6,20" />
                   </svg>
                 </div>
-                <span className="mt-4 mono text-[10px] sm:text-[11px] font-black uppercase tracking-[0.35em] text-white drop-shadow">
-                  Play 42s Sovereign Film
-                </span>
-                <span className="mt-1.5 mono text-[9px] tracking-[0.25em] uppercase text-[#18E6FF]/90">
-                  {filmCut === 'director' ? 'Charon Narration + Lyria 3.5 Score' : 'Lyria 3.5 Original Instrumental'}
-                </span>
+                <div className="mt-5 px-4 py-2.5 rounded-sm bg-[#05070D]/85 backdrop-blur-md border border-white/15 shadow-2xl text-center">
+                  <span className="block mono text-[10px] sm:text-[11px] font-black uppercase tracking-[0.32em] text-white">
+                    Play 42s Sovereign Film
+                  </span>
+                  <span className="mt-1 block mono text-[8px] sm:text-[9px] tracking-[0.22em] uppercase text-[#18E6FF]">
+                    {filmCut === 'director' ? 'Charon Narration + Lyria 3.5 Score' : 'Lyria 3.5 Original Instrumental'}
+                  </span>
+                </div>
               </button>
             )}
           </div>
 
+          {/* Interactive Chapter Jump Bar */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-white/10 bg-[#060810]">
+            {CHAPTERS.map((chap, idx) => (
+              <button
+                key={chap.label}
+                type="button"
+                onClick={() => handleJumpChapter(idx, chap.time)}
+                className={`px-3 py-2.5 text-left border-r border-b sm:border-b-0 border-white/10 last:border-r-0 transition-colors cursor-pointer ${
+                  isFilmStarted && activeChapter === idx
+                    ? 'bg-[#7B2CFF]/20 text-white'
+                    : 'text-white/55 hover:text-white hover:bg-white/[0.04]'
+                }`}
+              >
+                <span className="block mono text-[8px] font-black tracking-[0.22em] text-[#18E6FF]">
+                  {chap.stamp}
+                </span>
+                <span className="block mono text-[9px] font-bold uppercase tracking-[0.14em] truncate mt-0.5">
+                  {chap.label}
+                </span>
+              </button>
+            ))}
+          </div>
+
           {/* Cinema Footer Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 px-4 sm:px-6 py-4 bg-[#080B14] border-t border-white/10 mt-auto">
+          <div className="flex flex-wrap items-center justify-between gap-4 px-4 sm:px-6 py-3.5 bg-[#080B14] border-t border-white/10 mt-auto">
             <button
               type="button"
               onClick={toggleAmbientTheme}
@@ -334,11 +405,27 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
               </span>
             </div>
 
-            <p className="text-sm sm:text-[15px] text-black/75 dark:text-white/75 leading-relaxed font-light mb-6">
+            <p className="text-sm sm:text-[15px] text-black/75 dark:text-white/75 leading-relaxed font-light mb-5">
               Founder of Metaventions AI. Architecting sovereign operating systems, multi-agent command surfaces, and human-first intelligence infrastructure.
             </p>
 
-            <div className="mt-auto pt-5 border-t border-black/10 dark:border-white/10 grid grid-cols-2 gap-3">
+            {/* Operator Telemetry Strip */}
+            <div className="grid grid-cols-3 gap-2 mb-5 py-3 border-y border-black/10 dark:border-white/10 text-center">
+              <div>
+                <div className="mono text-sm font-black text-black dark:text-white">12</div>
+                <div className="mono text-[8px] font-bold uppercase tracking-[0.18em] text-black/50 dark:text-white/50">Nodes</div>
+              </div>
+              <div className="border-x border-black/10 dark:border-white/10">
+                <div className="mono text-sm font-black text-[#7B2CFF]">03</div>
+                <div className="mono text-[8px] font-bold uppercase tracking-[0.18em] text-black/50 dark:text-white/50">Protocols</div>
+              </div>
+              <div>
+                <div className="mono text-sm font-black text-[#0B1020] dark:text-[#18E6FF]">2025</div>
+                <div className="mono text-[8px] font-bold uppercase tracking-[0.18em] text-black/50 dark:text-white/50">Founded</div>
+              </div>
+            </div>
+
+            <div className="mt-auto grid grid-cols-2 gap-3">
               <a
                 href="https://dicoangelo.metaventionsai.com"
                 target="_blank"
@@ -426,6 +513,14 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
             </p>
           </div>
         </button>
+      </div>
+
+      {/* Interactive 12-Node Autonomous Fleet */}
+      <div
+        className={`reveal-hidden ${isVisible ? 'reveal-visible' : ''}`}
+        style={{ transitionDelay: '420ms' }}
+      >
+        <AgentFleetStrip />
       </div>
     </section>
   );

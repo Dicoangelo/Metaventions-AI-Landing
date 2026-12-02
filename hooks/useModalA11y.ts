@@ -29,7 +29,7 @@ export function useModalA11y(isOpen: boolean, onClose: () => void) {
       const modal = modalRef.current;
       if (!modal) return;
 
-      const focusable = Array.from(modal.querySelectorAll<HTMLElement>(FOCUSABLE));
+      const focusable: HTMLElement[] = Array.from(modal.querySelectorAll<HTMLElement>(FOCUSABLE));
       if (focusable.length === 0) return;
 
       const first = focusable[0];

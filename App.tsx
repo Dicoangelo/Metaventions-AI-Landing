@@ -6,13 +6,14 @@ import Hero from './components/Hero';
 import Mission from './components/Mission';
 import BlackAmethystShowcase from './components/BlackAmethystShowcase';
 import Ecosystem from './components/Ecosystem';
+import Vision from './components/Vision';
 import Footer from './components/Footer';
 import BackgroundEffect from './components/BackgroundEffect';
 import SettingsModal from './components/SettingsModal';
 import SignUpModal from './components/SignUpModal';
 import ContactModal from './components/ContactModal';
 import VisionModal from './components/VisionModal';
-import ProductModal from './components/ProductModal';
+import ProductModal, { ProtocolId } from './components/ProductModal';
 import InvestorsModal from './components/InvestorsModal';
 
 const App: React.FC = () => {
@@ -24,6 +25,7 @@ const App: React.FC = () => {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isVisionOpen, setIsVisionOpen] = useState(false);
   const [isProductOpen, setIsProductOpen] = useState(false);
+  const [activeProtocol, setActiveProtocol] = useState<ProtocolId>('S-01');
   const [isInvestorsOpen, setIsInvestorsOpen] = useState(false);
 
   useEffect(() => {
@@ -99,9 +101,18 @@ const App: React.FC = () => {
       
       <main id="main-content" className="relative pt-20 px-4 max-w-7xl mx-auto">
         <Hero onOpenSignUp={() => setIsSignUpOpen(true)} />
-        <Mission />
+        <Mission onOpenVision={() => setIsVisionOpen(true)} />
         <BlackAmethystShowcase onOpenSettings={() => setIsSettingsOpen(true)} />
-        <Ecosystem onOpenProduct={() => setIsProductOpen(true)} />
+        <Ecosystem
+          onOpenProduct={(protocolId) => {
+            setActiveProtocol(protocolId ?? 'S-01');
+            setIsProductOpen(true);
+          }}
+        />
+        <Vision
+          onOpenSignUp={() => setIsSignUpOpen(true)}
+          onOpenVisionModal={() => setIsVisionOpen(true)}
+        />
       </main>
 
       <Footer />
@@ -129,18 +140,22 @@ const App: React.FC = () => {
       <VisionModal 
         isOpen={isVisionOpen}
         onClose={() => setIsVisionOpen(false)}
+        onOpenSignUp={() => setIsSignUpOpen(true)}
         isDarkMode={isDarkMode}
       />
 
       <ProductModal 
         isOpen={isProductOpen}
         onClose={() => setIsProductOpen(false)}
+        initialProtocol={activeProtocol}
+        onRequestAccess={() => setIsSignUpOpen(true)}
         isDarkMode={isDarkMode}
       />
 
       <InvestorsModal
         isOpen={isInvestorsOpen}
         onClose={() => setIsInvestorsOpen(false)}
+        onOpenContact={() => setIsContactOpen(true)}
         isDarkMode={isDarkMode}
       />
 

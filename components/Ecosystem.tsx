@@ -1,8 +1,9 @@
 
 import React, { useEffect, useRef, useState } from 'react';
+import type { ProtocolId } from './ProductModal';
 
 interface EcosystemProps {
-  onOpenProduct?: () => void;
+  onOpenProduct?: (protocolId?: ProtocolId) => void;
 }
 
 const Ecosystem: React.FC<EcosystemProps> = ({ onOpenProduct }) => {
@@ -29,7 +30,14 @@ const Ecosystem: React.FC<EcosystemProps> = ({ onOpenProduct }) => {
     return () => observer.disconnect();
   }, []);
 
-  const cards = [
+  const cards: {
+    title: string;
+    text: string;
+    id: ProtocolId;
+    glow: string;
+    poster: string;
+    motion: string;
+  }[] = [
     {
       title: "Structura OS",
       text: "The operating environment where vision materializes. Integrate assets, logic, and voice cores into a single, reactive system.",
@@ -168,7 +176,7 @@ const Ecosystem: React.FC<EcosystemProps> = ({ onOpenProduct }) => {
 
                 <div className="mt-auto pt-5 sm:pt-6 border-t border-black/10 dark:border-white/10 group-hover:border-opacity-30 flex items-center justify-between transition-all duration-500">
                   <button
-                    onClick={onOpenProduct}
+                    onClick={() => onOpenProduct?.(card.id)}
                     className="mono text-black/50 dark:text-white/50 text-[9px] sm:text-[10px] font-black tracking-[0.3em] sm:tracking-[0.4em] uppercase transition-colors duration-300 cursor-pointer py-2"
                     style={{ '--btn-hover': card.glow } as React.CSSProperties}
                     onMouseEnter={(e) => e.currentTarget.style.color = card.glow}

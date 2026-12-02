@@ -51,19 +51,29 @@ const Hero: React.FC<HeroProps> = ({ onOpenSignUp }) => {
           </button>
         </div>
 
-        {/* Watch Brand Film Secondary CTA */}
+        {/* Watch Brand Film Secondary CTA (scrolls + auto-starts playback) */}
         <button
           type="button"
-          onClick={() => document.getElementById('showcase')?.scrollIntoView({ behavior: 'smooth' })}
-          className="w-full mb-7 sm:mb-8 py-3 px-4 glass-slab rounded-sm border border-black/15 dark:border-white/20 hover:border-[#7B2CFF]/60 flex items-center justify-center gap-3 mono text-[9px] sm:text-[10px] font-black uppercase tracking-[0.28em] text-black dark:text-white hover:text-[#7B2CFF] dark:hover:text-[#18E6FF] transition-all click-feedback cursor-pointer"
+          onClick={() => {
+            document.getElementById('showcase')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            window.setTimeout(() => {
+              window.dispatchEvent(new CustomEvent('metaventions:play-film'));
+            }, 450);
+          }}
+          className="w-full mb-7 sm:mb-8 py-3 px-4 glass-slab rounded-sm border border-black/15 dark:border-white/20 hover:border-[#7B2CFF]/60 flex items-center justify-between gap-3 mono text-[9px] sm:text-[10px] font-black uppercase tracking-[0.24em] text-black dark:text-white hover:text-[#7B2CFF] dark:hover:text-[#18E6FF] transition-all click-feedback cursor-pointer group"
         >
-          <img
-            src="/black-amethyst/crest.webp"
-            alt=""
-            aria-hidden="true"
-            className="w-5 h-5 rounded-[2px] object-cover border border-[#7B2CFF]/40"
-          />
-          <span>Watch 42s Black Amethyst Film</span>
+          <span className="flex items-center gap-3">
+            <img
+              src="/black-amethyst/crest.webp"
+              alt=""
+              aria-hidden="true"
+              className="w-5 h-5 rounded-[2px] object-cover border border-[#7B2CFF]/40"
+            />
+            <span>Watch Black Amethyst Film</span>
+          </span>
+          <span className="px-2 py-0.5 rounded-[2px] bg-black/5 dark:bg-white/10 text-[8px] tracking-[0.2em] text-black/60 dark:text-white/70 group-hover:bg-[#7B2CFF] group-hover:text-white transition-colors">
+            00:42
+          </span>
         </button>
 
         {/* Sync Stream Telemetry */}
@@ -72,7 +82,9 @@ const Hero: React.FC<HeroProps> = ({ onOpenSignUp }) => {
           <div className="absolute inset-1.5 sm:inset-2 border-[1px] border-dotted border-[#18E6FF] rounded-full animate-spin transition-all" style={{ animationDuration: '10s' }}></div>
           <div className="w-px h-8 sm:h-10 lg:h-12 bg-gradient-to-b from-[#18E6FF] via-[#7B2CFF] to-transparent shadow-[0_0_10px_#18E6FF]"></div>
         </div>
-        <span className="mono text-[8px] sm:text-[9px] tracking-[0.4em] sm:tracking-[0.6em] text-black dark:text-white mt-4 sm:mt-6 uppercase font-bold transition-colors duration-500" aria-live="polite">Sync_Stream: 104.2Mbps</span>
+        <span className="mono text-[8px] sm:text-[9px] tracking-[0.35em] sm:tracking-[0.5em] text-black/80 dark:text-white/80 mt-4 sm:mt-5 uppercase font-bold transition-colors duration-500" aria-live="polite">
+          3 Protocols // 12 Active Nodes // NYC
+        </span>
       </div>
     </section>
   );

@@ -39,8 +39,9 @@ const BackgroundEffect: React.FC<BackgroundEffectProps> = ({
       const my = currentMousePos.current.y;
 
       if (parallaxRef.current) {
-        const translateValue = scrollY * 0.12;
-        parallaxRef.current.style.transform = `translate3d(0, ${translateValue}px, 0) scale(1.1)`;
+        const maxShift = window.innerHeight * 0.12;
+        const translateValue = -Math.min(scrollY * 0.035, maxShift);
+        parallaxRef.current.style.transform = `translate3d(0, ${translateValue}px, 0) scale(1.06)`;
       }
 
       if (glowRef1.current) {
@@ -105,11 +106,11 @@ const BackgroundEffect: React.FC<BackgroundEffectProps> = ({
       ) : (
         <div 
           ref={parallaxRef}
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-700 will-change-transform"
+          className="absolute inset-x-0 -top-[5vh] bg-cover bg-center bg-no-repeat transition-opacity duration-700 will-change-transform"
           style={{ 
             backgroundImage: `url(${customBg})`,
             opacity: bgOpacity,
-            height: '135vh',
+            height: '130vh',
             width: '100%',
             imageRendering: 'auto',
           }}
