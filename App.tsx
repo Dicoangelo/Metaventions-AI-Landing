@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Mission from './components/Mission';
 import BlackAmethystShowcase from './components/BlackAmethystShowcase';
+import VoiceCoreStudio from './components/VoiceCoreStudio';
 import Ecosystem from './components/Ecosystem';
 import Vision from './components/Vision';
 import Footer from './components/Footer';
@@ -56,18 +57,19 @@ const App: React.FC = () => {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  const setThemeMode = (dark: boolean) => {
+    setIsDarkMode(dark);
+    if (dark) {
+      document.body.classList.add('dark');
+      localStorage.setItem('metaventions_theme', 'dark');
+    } else {
+      document.body.classList.remove('dark');
+      localStorage.setItem('metaventions_theme', 'light');
+    }
+  };
+
   const toggleTheme = () => {
-    setIsDarkMode(prev => {
-      const newVal = !prev;
-      if (newVal) {
-        document.body.classList.add('dark');
-        localStorage.setItem('metaventions_theme', 'dark');
-      } else {
-        document.body.classList.remove('dark');
-        localStorage.setItem('metaventions_theme', 'light');
-      }
-      return newVal;
-    });
+    setThemeMode(!isDarkMode);
   };
 
   const handleUpdateBg = (newBg: string | null) => {
@@ -103,6 +105,20 @@ const App: React.FC = () => {
         <Hero onOpenSignUp={() => setIsSignUpOpen(true)} />
         <Mission onOpenVision={() => setIsVisionOpen(true)} />
         <BlackAmethystShowcase onOpenSettings={() => setIsSettingsOpen(true)} />
+        <VoiceCoreStudio
+          onSetDarkMode={setThemeMode}
+          onOpenModal={(modal, protocol) => {
+            if (modal === 'vision') setIsVisionOpen(true);
+            if (modal === 'product') {
+              if (protocol) setActiveProtocol(protocol);
+              setIsProductOpen(true);
+            }
+            if (modal === 'investors') setIsInvestorsOpen(true);
+            if (modal === 'signup') setIsSignUpOpen(true);
+            if (modal === 'contact') setIsContactOpen(true);
+            if (modal === 'settings') setIsSettingsOpen(true);
+          }}
+        />
         <Ecosystem
           onOpenProduct={(protocolId) => {
             setActiveProtocol(protocolId ?? 'S-01');

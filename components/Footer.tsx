@@ -3,6 +3,7 @@ import React from 'react';
 
 const Footer: React.FC = () => {
   const socials = [
+    { label: 'Convergence Lab', href: 'https://metaventions-convergence.vercel.app' },
     { label: 'Command Deck', href: 'https://grokbot-command-mcp.vercel.app' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dico-angelo/' },
     { label: 'GitHub', href: 'https://github.com/Dicoangelo' },

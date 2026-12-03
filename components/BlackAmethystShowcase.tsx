@@ -63,15 +63,21 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
   }, []);
 
   useEffect(() => {
-    const onPlayFilm = () => {
+    const onPlayFilm = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ cut?: 'director' | 'instrumental' }>).detail;
+      if (detail?.cut === 'director' || detail?.cut === 'instrumental') {
+        setFilmCut(detail.cut);
+      }
       if (audioRef.current && !audioRef.current.paused) {
         audioRef.current.pause();
         setIsThemePlaying(false);
       }
       setIsFilmStarted(true);
-      if (videoRef.current) {
-        videoRef.current.play().catch(() => {});
-      }
+      window.setTimeout(() => {
+        if (videoRef.current) {
+          videoRef.current.play().catch(() => {});
+        }
+      }, 60);
     };
 
     window.addEventListener('metaventions:play-film', onPlayFilm);

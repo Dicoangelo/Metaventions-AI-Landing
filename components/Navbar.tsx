@@ -26,6 +26,7 @@ const Navbar: React.FC<NavbarProps> = ({
   const navLinks = [
     { label: 'Home', action: () => { window.scrollTo({ top: 0, behavior: 'smooth' }); setIsMobileMenuOpen(false); } },
     { label: 'Film', action: () => { document.getElementById('showcase')?.scrollIntoView({ behavior: 'smooth' }); setIsMobileMenuOpen(false); } },
+    { label: 'Voice', action: () => { document.getElementById('voice-core')?.scrollIntoView({ behavior: 'smooth' }); setIsMobileMenuOpen(false); } },
     { label: 'Vision', action: () => { onOpenVision(); setIsMobileMenuOpen(false); } },
     { label: 'Product', action: () => { onOpenProduct(); setIsMobileMenuOpen(false); } },
     { label: 'Investors', action: () => { onOpenInvestors(); setIsMobileMenuOpen(false); }, isGold: true },
