@@ -27,8 +27,8 @@ const PORTRAITS = {
 
 const CHAPTERS = [
   { label: 'Identity', time: 0, stamp: '00:00' },
-  { label: '12-Agent Fleet', time: 11, stamp: '00:11' },
-  { label: 'Real Operator', time: 25, stamp: '00:25' },
+  { label: 'Sovereign Fleet', time: 11, stamp: '00:11' },
+  { label: 'Architect', time: 25, stamp: '00:25' },
   { label: 'Horizon', time: 35, stamp: '00:35' },
 ];
 
@@ -178,7 +178,7 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
           <div className="flex items-center gap-3 mb-3 sm:mb-4">
             <div className="w-6 sm:w-8 h-[1px] bg-[#7B2CFF]"></div>
             <span className="mono text-[#7B2CFF] font-black tracking-[0.3em] sm:tracking-[0.4em] text-[9px] sm:text-[10px] uppercase">
-              BLACK_AMETHYST // IDENTITY_SYSTEM
+              METAVENTIONS_AI // STUDIO_SIGNAL
             </span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-black dark:text-white leading-none">
@@ -187,8 +187,8 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
         </div>
 
         <div className="mono text-[8px] sm:text-[9px] text-black/50 dark:text-white/50 text-left md:text-right font-black tracking-[0.2em] uppercase leading-relaxed">
-          BRAND_FILM: 00:42 // 1080P_STREAM<br />
-          SCORE: LYRIA_3.5 // VOICE: CHARON
+          STUDIO_FILM: 00:42 // 1080P_STREAM<br />
+          ORIGINAL_SCORE // VOICED_DIRECTOR_CUT
         </div>
       </div>
 
@@ -209,7 +209,7 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
             <div className="flex items-center gap-2.5">
               <span className="w-2 h-2 rounded-full bg-[#7B2CFF] shadow-[0_0_10px_#7B2CFF] animate-pulse"></span>
               <span className="mono text-[9px] sm:text-[10px] font-black tracking-[0.25em] uppercase text-white/90">
-                BLACK AMETHYST BRAND FILM
+                METAVENTIONS AI // STUDIO FILM
               </span>
             </div>
 
@@ -270,7 +270,7 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
               <button
                 type="button"
                 onClick={handleStartFilm}
-                aria-label="Play Black Amethyst 42 second brand film"
+                aria-label="Play Metaventions AI 42 second brand film"
                 className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-[#05070D]/80 via-[#05070D]/25 to-[#05070D]/20 hover:bg-[#05070D]/35 transition-all cursor-pointer group px-4"
               >
                 <div className="relative flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-white/35 bg-[#05070D]/80 backdrop-blur-md shadow-[0_0_50px_rgba(123,44,255,0.6)] group-hover:scale-105 group-hover:border-[#18E6FF] transition-all duration-300">
@@ -290,7 +290,7 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
                     Play 42s Sovereign Film
                   </span>
                   <span className="mt-1 block mono text-[8px] sm:text-[9px] tracking-[0.22em] uppercase text-[#18E6FF]">
-                    {filmCut === 'director' ? 'Charon Narration + Lyria 3.5 Score' : 'Lyria 3.5 Original Instrumental'}
+                    {filmCut === 'director' ? "Narrated Director's Cut + Original Score" : 'Original Studio Instrumental'}
                   </span>
                 </div>
               </button>
@@ -335,17 +335,17 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
                 }`}
               ></span>
               <span className="mono text-[9px] font-black uppercase tracking-[0.22em]">
-                {isThemePlaying ? 'Pause Lyria 3.5 Score' : 'Preview Lyria 3.5 Score'}
+                {isThemePlaying ? 'Pause Studio Score' : 'Preview Studio Score'}
               </span>
             </button>
 
             <a
-              href="https://grokbot-command-mcp.vercel.app"
+              href="https://metaventions-hq.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 mono text-[9px] sm:text-[10px] font-black uppercase tracking-[0.25em] text-[#18E6FF] hover:text-white transition-colors"
             >
-              <span>Open Live Command Console</span>
+              <span>Open Conductor Control Plane</span>
               <span aria-hidden="true">-&gt;</span>
             </a>
           </div>
@@ -418,8 +418,8 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
             {/* Operator Telemetry Strip */}
             <div className="grid grid-cols-3 gap-2 mb-5 py-3 border-y border-black/10 dark:border-white/10 text-center">
               <div>
-                <div className="mono text-sm font-black text-black dark:text-white">12</div>
-                <div className="mono text-[8px] font-bold uppercase tracking-[0.18em] text-black/50 dark:text-white/50">Nodes</div>
+                <div className="mono text-sm font-black text-black dark:text-white">08</div>
+                <div className="mono text-[8px] font-bold uppercase tracking-[0.18em] text-black/50 dark:text-white/50">Core Nodes</div>
               </div>
               <div className="border-x border-black/10 dark:border-white/10">
                 <div className="mono text-sm font-black text-[#7B2CFF]">03</div>
@@ -441,12 +441,12 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
                 Portfolio
               </a>
               <a
-                href="https://grokbot-command-mcp.vercel.app"
+                href="https://metaventions-hq.vercel.app/horizon"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="py-2.5 px-3 rounded-sm border border-black/15 dark:border-white/20 text-black dark:text-white hover:border-[#7B2CFF] hover:text-[#7B2CFF] dark:hover:border-[#18E6FF] dark:hover:text-[#18E6FF] mono text-[9px] font-black uppercase tracking-[0.22em] text-center transition-colors click-feedback"
               >
-                Command Deck
+                Horizon
               </a>
             </div>
           </div>
@@ -463,38 +463,38 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
         <div className="glass-slab rounded-sm border border-black/10 dark:border-white/10 p-4 flex items-center gap-4">
           <img
             src="/black-amethyst/crest.webp"
-            alt="Black Amethyst Master Crest"
+            alt="Metaventions AI Crest"
             className="w-14 h-14 rounded-sm object-cover border border-[#7B2CFF]/35 bg-[#05070D] shrink-0"
             loading="lazy"
           />
           <div className="min-w-0">
             <div className="mono text-[9px] font-black uppercase tracking-[0.25em] text-[#7B2CFF] mb-1">
-              MASTER_CREST
+              METAVENTIONS_CREST
             </div>
             <p className="text-xs sm:text-sm font-medium text-black/80 dark:text-white/80 leading-snug">
-              Black Amethyst prism identity across web, desktop, and agentic nodes.
+              Sovereign prism identity unifying web, desktop, and multi-agent infrastructure.
             </p>
           </div>
         </div>
 
         <a
-          href="https://grokbot-command-mcp.vercel.app"
+          href="https://metaventions-hq.vercel.app/"
           target="_blank"
           rel="noopener noreferrer"
           className="glass-slab rounded-sm border border-black/10 dark:border-white/10 hover:border-[#18E6FF]/50 p-4 flex items-center gap-4 transition-all group click-feedback"
         >
           <img
             src="/black-amethyst/mcp-hub.webp"
-            alt="Black Amethyst Command MCP Hub"
+            alt="Metaventions Convergence Conductor Hub"
             className="w-20 h-14 rounded-sm object-cover border border-white/15 bg-[#05070D] shrink-0"
             loading="lazy"
           />
           <div className="min-w-0">
             <div className="mono text-[9px] font-black uppercase tracking-[0.25em] text-[#0B1020] dark:text-[#18E6FF] group-hover:text-[#7B2CFF] dark:group-hover:text-white transition-colors mb-1">
-              COMMAND_MCP // 12 NODES
+              CONDUCTOR_HQ // LIVE PROOFS
             </div>
             <p className="text-xs sm:text-sm font-medium text-black/80 dark:text-white/80 leading-snug">
-              Explore live Operator Jev telemetry and interactive MCP command cards.
+              Explore deterministic 5-stage gates, SHA-256 replay receipts, and daily dispatches.
             </p>
           </div>
         </a>
@@ -506,7 +506,7 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
         >
           <img
             src="/black-amethyst/hero-minimal.webp"
-            alt="Black Amethyst 5.5K Obsidian Wallpaper Preview"
+            alt="Metaventions 5.5K Obsidian Backdrop Preview"
             className="w-20 h-14 rounded-sm object-cover border border-white/15 bg-[#05070D] shrink-0"
             loading="lazy"
           />
@@ -515,7 +515,7 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
               STUDIO_BACKDROPS
             </div>
             <p className="text-xs sm:text-sm font-medium text-black/80 dark:text-white/80 leading-snug">
-              Switch 5.5K obsidian wallpapers and glass opacity live in Settings.
+              Switch 5.5K obsidian backdrops and glass opacity live in Settings.
             </p>
           </div>
         </button>

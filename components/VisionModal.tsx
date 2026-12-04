@@ -123,7 +123,7 @@ const VisionModal: React.FC<VisionModalProps> = ({ isOpen, onClose, onOpenSignUp
             <div className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-sm border border-black/10 dark:border-white/15 bg-black/[0.03] dark:bg-white/[0.04] mb-5">
               <img
                 src="/black-amethyst/crest.webp"
-                alt="Black Amethyst Crest"
+                alt="Metaventions AI Crest"
                 className="w-5 h-5 rounded-[2px] object-cover border border-[#7B2CFF]/50"
               />
               <span className="mono text-[9px] font-black tracking-[0.35em] text-[#7B2CFF] dark:text-[#18E6FF] uppercase">

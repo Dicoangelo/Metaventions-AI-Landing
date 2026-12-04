@@ -90,7 +90,7 @@ const Navbar: React.FC<NavbarProps> = ({
             onClick={onOpenSettings}
             className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center rounded-sm glass-slab hover:border-amethyst/40 transition-all click-feedback group cursor-pointer"
             aria-label="Backdrop Settings"
-            title="Black Amethyst Backdrop Settings"
+            title="Studio Backdrop Settings"
           >
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-midnight dark:text-white/80 group-hover:text-amethyst dark:group-hover:text-cyan transition-colors">
               <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>

@@ -64,7 +64,7 @@ const InvestorsModal: React.FC<InvestorsModalProps> = ({ isOpen, onClose, onOpen
             <div className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-sm border border-[#D7B26D]/35 bg-[#D7B26D]/10 mb-4">
               <img
                 src="/black-amethyst/crest.webp"
-                alt="Black Amethyst Crest"
+                alt="Metaventions AI Crest"
                 className="w-5 h-5 rounded-[2px] object-cover border border-[#D7B26D]/50"
               />
               <span className="mono text-[9px] sm:text-[10px] font-black tracking-[0.45em] text-[#F9D976] uppercase">

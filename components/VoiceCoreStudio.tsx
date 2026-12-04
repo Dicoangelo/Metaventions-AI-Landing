@@ -25,7 +25,15 @@ interface LogEntry {
   meta?: string;
 }
 
-const VOICES: VoiceName[] = ['Charon', 'Puck', 'Kore', 'Fenrir', 'Aoede'];
+const VOICE_PROFILES: { id: VoiceName; label: string }[] = [
+  { id: 'Charon', label: 'Architect' },
+  { id: 'Puck', label: 'Kinetic' },
+  { id: 'Kore', label: 'Clarity' },
+  { id: 'Fenrir', label: 'Command' },
+  { id: 'Aoede', label: 'Synthesis' },
+];
+const voiceLabelFor = (v: VoiceName): string =>
+  VOICE_PROFILES.find((p) => p.id === v)?.label ?? 'Architect';
 const FEATURED_LANGS = TRANSLATE_LANGUAGES.filter((l) => l.featured);
 
 const QUICK_COMMANDS = [
@@ -94,7 +102,7 @@ const VoiceCoreStudio: React.FC<VoiceCoreStudioProps> = ({ onSetDarkMode, onOpen
           id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
           role,
           text: chunk.trimStart(),
-          meta: role === 'assistant' ? voiceName.toUpperCase() : 'OPERATOR',
+          meta: role === 'assistant' ? voiceLabelFor(voiceName).toUpperCase() : 'OPERATOR',
         },
       ];
     });
@@ -137,7 +145,7 @@ const VoiceCoreStudio: React.FC<VoiceCoreStudioProps> = ({ onSetDarkMode, onOpen
           'https://grokbot-command-mcp.vercel.app',
           'https://dicoangelo.metaventionsai.com',
         ],
-        voiceEngine: 'Gemini 4 Live (0.39s TTFA, 79.6% Tau Voice v2)',
+        voiceEngine: 'Structura Voice Core (Sub-400ms streaming voice)',
       };
     }
 
@@ -270,7 +278,7 @@ const VoiceCoreStudio: React.FC<VoiceCoreStudioProps> = ({ onSetDarkMode, onOpen
           <div className="flex items-center gap-3 mb-3 sm:mb-4">
             <div className="w-6 sm:w-8 h-[1px] bg-[#18E6FF]"></div>
             <span className="mono text-[#7B2CFF] dark:text-[#18E6FF] font-black tracking-[0.32em] text-[9px] sm:text-[10px] uppercase">
-              STRUCTURA_VOICE_CORE // GEMINI_4_LIVE
+              STRUCTURA // REAL-TIME VOICE CORE
             </span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-black dark:text-white leading-none">
@@ -279,8 +287,8 @@ const VoiceCoreStudio: React.FC<VoiceCoreStudioProps> = ({ onSetDarkMode, onOpen
         </div>
 
         <div className="mono text-[8px] sm:text-[9px] text-black/55 dark:text-white/55 text-left md:text-right font-black tracking-[0.2em] uppercase leading-relaxed">
-          GEMINI 4 LIVE: 0.39S TTFA // 79.6% TAU VOICE V2<br />
-          LIVE TRANSLATE: 70+ LANGUAGES // EPHEMERAL AUTH
+          REAL-TIME VOICE: SUB-400MS RESPONSE // STREAMING AUDIO<br />
+          LIVE TRANSLATE: 70+ LANGUAGES // EPHEMERAL SESSION
         </div>
       </div>
 
@@ -310,10 +318,10 @@ const VoiceCoreStudio: React.FC<VoiceCoreStudioProps> = ({ onSetDarkMode, onOpen
             <span className="mono text-[9px] sm:text-[10px] font-black uppercase tracking-[0.24em] text-white/90">
               {isLive
                 ? mode === 'voice-core'
-                  ? 'GEMINI-4-LIVE // STREAMING'
-                  : `GEMINI-4-LIVE-TRANSLATE // -> ${activeLangObj.label.toUpperCase()}`
+                  ? 'STRUCTURA VOICE // LIVE'
+                  : `LIVE TRANSLATE // -> ${activeLangObj.label.toUpperCase()}`
                 : status === 'connecting'
-                ? 'PROVISIONING EPHEMERAL TOKEN...'
+                ? 'PROVISIONING SESSION...'
                 : 'VOICE CORE // STANDBY'}
             </span>
             {ttfaMs !== null && (
@@ -339,7 +347,7 @@ const VoiceCoreStudio: React.FC<VoiceCoreStudioProps> = ({ onSetDarkMode, onOpen
                   : 'text-white/60 hover:text-white'
               }`}
             >
-              Gemini 4 Live
+              Voice Core
             </button>
             <button
               type="button"
@@ -477,8 +485,8 @@ const VoiceCoreStudio: React.FC<VoiceCoreStudioProps> = ({ onSetDarkMode, onOpen
                   </span>
                   <div className="grid grid-cols-2 gap-2">
                     {[
-                      { key: 'MINIMAL' as const, title: 'Instant', sub: '0.39s TTFA' },
-                      { key: 'HIGH' as const, title: 'High Thinking', sub: '79.6% Tau Voice v2' },
+                      { key: 'MINIMAL' as const, title: 'Instant', sub: 'Low-Latency' },
+                      { key: 'HIGH' as const, title: 'Deep Reasoning', sub: 'High Precision' },
                     ].map((opt) => (
                       <button
                         key={opt.key}
@@ -503,19 +511,19 @@ const VoiceCoreStudio: React.FC<VoiceCoreStudioProps> = ({ onSetDarkMode, onOpen
                     VOICE_SYNTHESIS
                   </span>
                   <div className="flex flex-wrap gap-1.5">
-                    {VOICES.map((v) => (
+                    {VOICE_PROFILES.map((v) => (
                       <button
-                        key={v}
+                        key={v.id}
                         type="button"
                         disabled={isLive}
-                        onClick={() => setVoiceName(v)}
+                        onClick={() => setVoiceName(v.id)}
                         className={`px-2.5 py-1.5 rounded-[2px] border mono text-[8px] font-black uppercase tracking-[0.2em] transition-all cursor-pointer disabled:opacity-60 ${
-                          voiceName === v
+                          voiceName === v.id
                             ? 'bg-white text-[#05070D] border-white'
                             : 'bg-white/[0.03] border-white/15 text-white/65 hover:text-white'
                         }`}
                       >
-                        {v}
+                        {v.label}
                       </button>
                     ))}
                   </div>
@@ -624,7 +632,7 @@ const VoiceCoreStudio: React.FC<VoiceCoreStudioProps> = ({ onSetDarkMode, onOpen
                   {logs.length === 0 ? (
                     <div className="h-full min-h-[190px] flex flex-col justify-center rounded-sm border border-dashed border-white/10 p-5 bg-white/[0.02]">
                       <p className="text-sm text-white/80 font-light leading-relaxed mb-4">
-                        Launch live voice or click any command below to speak directly with <strong className="text-white font-bold">Structura Voice Core</strong> powered by <span className="text-[#18E6FF] font-semibold">Gemini 4 Live</span>. It responds in spoken audio while executing live page controls asynchronously.
+                        Launch live voice or click any command below to speak directly with <strong className="text-white font-bold">Structura Voice Core</strong>. It responds in natural spoken audio while executing live page controls asynchronously.
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {QUICK_COMMANDS.map((cmd) => (

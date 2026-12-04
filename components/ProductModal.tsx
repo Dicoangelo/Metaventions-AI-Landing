@@ -49,7 +49,7 @@ const PROTOCOLS: Record<
     overview:
       'A high-fidelity collaboration fabric connecting a human operator with specialized autonomous agents across research, markets, engineering, and field execution under continuous telemetry.',
     modules: [
-      { name: 'Operator Jev Routing', spec: 'Confidence-gated dispatch that matches every request to the right specialist node.' },
+      { name: 'Semantic Dispatch Routing', spec: 'Confidence-gated dispatch that matches every request to the right specialist node.' },
       { name: 'Shared Memory Fabric', spec: 'Persistent cross-agent context without leaking private operator state.' },
       { name: 'MCP Command Cards', spec: 'Interactive UI surfaces rendering live fleet status and structured actions.' },
     ],

@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 
 interface FleetNode {
-  slug: string;
+  id: string;
+  assetSlug: string;
   name: string;
-  shortName?: string;
   domain: string;
   accent: string;
   role: string;
@@ -11,90 +11,68 @@ interface FleetNode {
 
 const FLEET_NODES: FleetNode[] = [
   {
-    slug: 'grok-chief',
-    name: 'Grok Chief',
-    domain: 'COMMAND',
+    id: 'conductor',
+    assetSlug: 'grok-chief',
+    name: 'Conductor',
+    domain: 'ORCHESTRATION',
     accent: '#7B2CFF',
-    role: 'Primary sovereign chief-of-staff orchestrating routing, synthesis, and cross-node dispatch.',
+    role: 'Primary sovereign orchestrator handling intent routing, cross-node dispatch, and human approval gates.',
   },
   {
-    slug: 'neurips',
-    name: 'NeurIPS 2026',
-    domain: 'RESEARCH',
+    id: 'flow',
+    assetSlug: 'meta-logistics',
+    name: 'Flow',
+    domain: 'CONSTRAINTS',
     accent: '#18E6FF',
-    role: 'Tracks frontier ML papers, architecture benchmarks, and publication strategy.',
+    role: 'Diagnoses system bottlenecks, queue dynamics, and throughput constraints across multi-agent pipelines.',
   },
   {
-    slug: 'research-papers',
-    name: 'Research Papers',
-    shortName: 'Papers',
-    domain: 'SYNTHESIS',
+    id: 'kernel',
+    assetSlug: 'algorithm',
+    name: 'Kernel',
+    domain: 'SYSTEMS',
+    accent: '#FF3DF2',
+    role: 'First-principles simplification, workflow compression, and deterministic execution contracts.',
+  },
+  {
+    id: 'synthesis',
+    assetSlug: 'research-papers',
+    name: 'Synthesis',
+    domain: 'RESEARCH',
     accent: '#5AA7FF',
-    role: 'Extracts technical mechanisms, ablations, and reusable implementations from arXiv drops.',
+    role: 'Translates frontier papers, formal verifiers, and empirical ablations into production architecture.',
   },
   {
-    slug: 'metaventions-ventures',
+    id: 'frontier',
+    assetSlug: 'neurips',
+    name: 'Frontier',
+    domain: 'BENCHMARKS',
+    accent: '#18E6FF',
+    role: 'Tracks frontier ML evaluations, multi-agent failure taxonomies, and verification standards.',
+  },
+  {
+    id: 'ventures',
+    assetSlug: 'metaventions-ventures',
     name: 'Ventures',
     domain: 'STUDIO',
     accent: '#FF3DF2',
-    role: 'Incubates Metaventions AI product lines, venture architecture, and strategic positioning.',
+    role: 'Incubates Metaventions AI product lines, enterprise convergence audits, and partner deployments.',
   },
   {
-    slug: 'network-intel',
-    name: 'Network Intel',
-    domain: 'GRAPH',
-    accent: '#18E6FF',
-    role: 'Maps founder, investor, and researcher relationships with context-aware briefings.',
-  },
-  {
-    slug: 'markets',
-    name: 'Markets',
-    domain: 'CAPITAL',
+    id: 'macro',
+    assetSlug: 'markets',
+    name: 'Macro',
+    domain: 'INFRASTRUCTURE',
     accent: '#00FFC6',
-    role: 'Monitors macro regimes, equities, AI infrastructure supply chains, and asymmetric theses.',
+    role: 'Monitors AI compute supply chains across silicon, memory, power, optics, and capital regimes.',
   },
   {
-    slug: 'ledger',
-    name: 'Ledger',
-    domain: 'FINANCE',
+    id: 'graph',
+    assetSlug: 'network-intel',
+    name: 'Graph',
+    domain: 'PARTNERSHIPS',
     accent: '#D7B26D',
-    role: 'Tracks studio capital allocation, runway discipline, and operating telemetry.',
-  },
-  {
-    slug: 'algorithm',
-    name: 'Algorithm',
-    domain: 'SIGNAL',
-    accent: '#FF3DF2',
-    role: 'Refines public writing, distribution mechanics, and high-signal technical storytelling.',
-  },
-  {
-    slug: 'career-ops',
-    name: 'Executive Ops',
-    shortName: 'Strategy',
-    domain: 'STRATEGY',
-    accent: '#7B2CFF',
-    role: 'Aligns executive positioning, advisory conversations, and high-leverage leadership moves.',
-  },
-  {
-    slug: 'meta-logistics',
-    name: 'Meta Logistics',
-    domain: 'SYSTEMS',
-    accent: '#18E6FF',
-    role: 'Coordinates travel, schedules, hardware inventories, and operational readiness.',
-  },
-  {
-    slug: 'toronto-events',
-    name: 'Toronto & NYC',
-    domain: 'FIELD',
-    accent: '#FF6B8A',
-    role: 'Surfaces high-signal builder gatherings, AI salons, and founder rooms across North America.',
-  },
-  {
-    slug: 'gym-bro',
-    name: 'Performance',
-    domain: 'BIOLOGY',
-    accent: '#00FFC6',
-    role: 'Maintains physical output, strength progression, and recovery cadence for sustained execution.',
+    role: 'Maps founder, researcher, and enterprise partner relationships with live context briefings.',
   },
 ];
 
@@ -109,7 +87,7 @@ const AgentFleetStrip: React.FC = () => {
         <div className="flex items-center gap-2.5">
           <span className="w-2 h-2 rounded-full bg-[#18E6FF] shadow-[0_0_8px_#18E6FF]"></span>
           <span className="mono text-[9px] sm:text-[10px] font-black uppercase tracking-[0.26em] text-black dark:text-white">
-            ACTIVE AUTONOMOUS FLEET // 12 LIVE NODES
+            METAVENTIONS AUTONOMOUS FLEET // 8 CORE NODES
           </span>
         </div>
 
@@ -123,46 +101,46 @@ const AgentFleetStrip: React.FC = () => {
             Read Convergence Horizon -&gt;
           </a>
           <a
-            href="https://grokbot-command-mcp.vercel.app"
+            href="https://metaventions-hq.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
             className="mono text-[9px] font-black uppercase tracking-[0.22em] text-[#7B2CFF] dark:text-[#18E6FF] hover:underline"
           >
-            Inspect Command Console -&gt;
+            Open Conductor HQ -&gt;
           </a>
         </div>
       </div>
 
-      {/* 12-Node Obsidian Emblem Grid */}
-      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-2 p-4 sm:p-5">
+      {/* 8-Node Obsidian Emblem Grid */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 p-4 sm:p-5">
         {FLEET_NODES.map((node, idx) => {
           const isSelected = idx === selectedIdx;
           return (
             <button
-              key={node.slug}
+              key={node.id}
               type="button"
               onClick={() => setSelectedIdx(idx)}
               onMouseEnter={() => setSelectedIdx(idx)}
-              className={`group flex flex-col items-center p-2 rounded-sm border transition-all cursor-pointer click-feedback ${
+              className={`group flex flex-col items-center p-2.5 rounded-sm border transition-all cursor-pointer click-feedback ${
                 isSelected
                   ? 'bg-[#05070D] border-[#7B2CFF] shadow-[0_0_24px_rgba(123,44,255,0.28)]'
                   : 'bg-black/[0.03] dark:bg-[#05070D]/60 border-black/10 dark:border-white/10 hover:border-[#7B2CFF]/50'
               }`}
             >
               <img
-                src={`/black-amethyst/agents/av-${node.slug}.webp`}
+                src={`/black-amethyst/agents/av-${node.assetSlug}.webp`}
                 alt={node.name}
                 loading="lazy"
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-sm object-cover border border-white/15 bg-[#05070D] mb-1.5 group-hover:scale-105 transition-transform"
+                className="w-11 h-11 rounded-sm object-cover border border-white/15 bg-[#05070D] mb-2 group-hover:scale-105 transition-transform"
               />
               <span
-                className={`mono text-[7px] font-black uppercase tracking-[0.12em] truncate w-full text-center ${
+                className={`mono text-[8px] font-black uppercase tracking-[0.14em] truncate w-full text-center ${
                   isSelected
                     ? 'text-white'
-                    : 'text-black/70 dark:text-white/70'
+                    : 'text-black/75 dark:text-white/75'
                 }`}
               >
-                {node.shortName ?? node.name}
+                {node.name}
               </span>
             </button>
           );
@@ -173,7 +151,7 @@ const AgentFleetStrip: React.FC = () => {
       <div className="px-4 sm:px-6 py-3.5 border-t border-black/10 dark:border-white/10 bg-[#05070D] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3.5 min-w-0">
           <img
-            src={`/black-amethyst/agents/av-${active.slug}.webp`}
+            src={`/black-amethyst/agents/av-${active.assetSlug}.webp`}
             alt={active.name}
             className="w-9 h-9 rounded-sm object-cover border border-white/20 shrink-0"
           />

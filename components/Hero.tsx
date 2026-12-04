@@ -69,7 +69,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenSignUp }) => {
               aria-hidden="true"
               className="w-5 h-5 rounded-[2px] object-cover border border-[#7B2CFF]/40"
             />
-            <span>Watch Black Amethyst Film</span>
+            <span>Watch Metaventions Film</span>
           </span>
           <span className="px-2 py-0.5 rounded-[2px] bg-black/5 dark:bg-white/10 text-[8px] tracking-[0.2em] text-black/60 dark:text-white/70 group-hover:bg-[#7B2CFF] group-hover:text-white transition-colors">
             00:42
@@ -83,7 +83,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenSignUp }) => {
           <div className="w-px h-8 sm:h-10 lg:h-12 bg-gradient-to-b from-[#18E6FF] via-[#7B2CFF] to-transparent shadow-[0_0_10px_#18E6FF]"></div>
         </div>
         <span className="mono text-[8px] sm:text-[9px] tracking-[0.35em] sm:tracking-[0.5em] text-black/80 dark:text-white/80 mt-4 sm:mt-5 uppercase font-bold transition-colors duration-500" aria-live="polite">
-          3 Protocols // 12 Active Nodes // NYC
+          3 Protocols // 8 Core Nodes // NYC
         </span>
       </div>
     </section>
