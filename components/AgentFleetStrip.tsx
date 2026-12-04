@@ -58,7 +58,7 @@ const FLEET_NODES: FleetNode[] = [
     name: 'Ledger',
     domain: 'FINANCE',
     accent: '#D7B26D',
-    role: 'Tracks personal and studio capital allocation, runway discipline, and operating telemetry.',
+    role: 'Tracks studio capital allocation, runway discipline, and operating telemetry.',
   },
   {
     slug: 'algorithm',
@@ -69,8 +69,9 @@ const FLEET_NODES: FleetNode[] = [
   },
   {
     slug: 'career-ops',
-    name: 'Career Ops',
-    domain: 'TRAJECTORY',
+    name: 'Executive Ops',
+    shortName: 'Strategy',
+    domain: 'STRATEGY',
     accent: '#7B2CFF',
     role: 'Aligns executive positioning, advisory conversations, and high-leverage leadership moves.',
   },
@@ -112,14 +113,24 @@ const AgentFleetStrip: React.FC = () => {
           </span>
         </div>
 
-        <a
-          href="https://grokbot-command-mcp.vercel.app"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mono text-[9px] font-black uppercase tracking-[0.22em] text-[#7B2CFF] dark:text-[#18E6FF] hover:underline"
-        >
-          Inspect Telemetry in Command MCP -&gt;
-        </a>
+        <div className="flex flex-wrap items-center gap-4">
+          <a
+            href="https://metaventions-hq.vercel.app/horizon"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mono text-[9px] font-black uppercase tracking-[0.22em] text-[#7B2CFF] dark:text-[#D8B4FE] hover:underline"
+          >
+            Read Convergence Horizon -&gt;
+          </a>
+          <a
+            href="https://grokbot-command-mcp.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mono text-[9px] font-black uppercase tracking-[0.22em] text-[#7B2CFF] dark:text-[#18E6FF] hover:underline"
+          >
+            Inspect Command Console -&gt;
+          </a>
+        </div>
       </div>
 
       {/* 12-Node Obsidian Emblem Grid */}
