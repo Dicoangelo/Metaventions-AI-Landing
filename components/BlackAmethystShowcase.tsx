@@ -340,7 +340,7 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
             </button>
 
             <a
-              href="https://metaventions-hq.vercel.app/"
+              href="https://hq.metaventionsai.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 mono text-[9px] sm:text-[10px] font-black uppercase tracking-[0.25em] text-[#18E6FF] hover:text-white transition-colors"
@@ -441,7 +441,7 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
                 Portfolio
               </a>
               <a
-                href="https://metaventions-hq.vercel.app/horizon"
+                href="https://horizon.metaventionsai.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="py-2.5 px-3 rounded-sm border border-black/15 dark:border-white/20 text-black dark:text-white hover:border-[#7B2CFF] hover:text-[#7B2CFF] dark:hover:border-[#18E6FF] dark:hover:text-[#18E6FF] mono text-[9px] font-black uppercase tracking-[0.22em] text-center transition-colors click-feedback"
@@ -478,7 +478,7 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
         </div>
 
         <a
-          href="https://metaventions-hq.vercel.app/"
+          href="https://hq.metaventionsai.com/"
           target="_blank"
           rel="noopener noreferrer"
           className="glass-slab rounded-sm border border-black/10 dark:border-white/10 hover:border-[#18E6FF]/50 p-4 flex items-center gap-4 transition-all group click-feedback"

@@ -3,8 +3,8 @@ import React from 'react';
 
 const Footer: React.FC = () => {
   const socials = [
-    { label: 'Conductor HQ', href: 'https://metaventions-hq.vercel.app/' },
-    { label: 'Horizon', href: 'https://metaventions-hq.vercel.app/horizon' },
+    { label: 'Conductor HQ', href: 'https://hq.metaventionsai.com/' },
+    { label: 'Horizon', href: 'https://horizon.metaventionsai.com/' },
     { label: 'Fleet Console', href: 'https://grokbot-command-mcp.vercel.app' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dico-angelo/' },
     { label: 'GitHub', href: 'https://github.com/Dicoangelo' },

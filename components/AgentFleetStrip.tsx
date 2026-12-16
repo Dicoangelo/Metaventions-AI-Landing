@@ -93,7 +93,7 @@ const AgentFleetStrip: React.FC = () => {
 
         <div className="flex flex-wrap items-center gap-4">
           <a
-            href="https://metaventions-hq.vercel.app/horizon"
+            href="https://horizon.metaventionsai.com/"
             target="_blank"
             rel="noopener noreferrer"
             className="mono text-[9px] font-black uppercase tracking-[0.22em] text-[#7B2CFF] dark:text-[#D8B4FE] hover:underline"
@@ -101,7 +101,7 @@ const AgentFleetStrip: React.FC = () => {
             Read Convergence Horizon -&gt;
           </a>
           <a
-            href="https://metaventions-hq.vercel.app/"
+            href="https://hq.metaventionsai.com/"
             target="_blank"
             rel="noopener noreferrer"
             className="mono text-[9px] font-black uppercase tracking-[0.22em] text-[#7B2CFF] dark:text-[#18E6FF] hover:underline"
