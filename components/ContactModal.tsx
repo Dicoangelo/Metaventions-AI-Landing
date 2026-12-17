@@ -12,12 +12,25 @@ interface ContactModalProps {
 const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success'>('idle');
   const [error, setError] = useState<string | null>(null);
+  const [headerAnimFailed, setHeaderAnimFailed] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
   const modalRef = useModalA11y(isOpen, onClose);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [objective, setObjective] = useState('STRUCTURA_BETA_ACCESS');
   const [message, setMessage] = useState('');
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (event: MediaQueryListEvent) => setPrefersReducedMotion(event.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, []);
 
   useEffect(() => {
     if (isOpen) {
@@ -27,6 +40,11 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
   }, [isOpen]);
 
   if (!isOpen) return null;
+
+  const useAnimatedHeader = !prefersReducedMotion && !headerAnimFailed;
+  const headerIconSrc = useAnimatedHeader
+    ? '/black-amethyst/icons/animated/conductor.webp'
+    : '/black-amethyst/icons/conductor.webp';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -107,10 +125,29 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
         ) : (
           <div>
             <div className="mb-7 pr-10">
-              <span className="arch-kicker rounded-sm inline-flex items-center gap-2.5 mb-3.5">
-                <span className="arch-dash" aria-hidden="true" />
-                DIRECT CHANNEL // CONTACT
-              </span>
+              <div className="flex items-center gap-2.5 sm:gap-3 mb-3.5">
+                <span
+                  className="amethyst-icon-tile rounded-[3px] shrink-0"
+                  style={{ width: 34, height: 34 }}
+                >
+                  <img
+                    src={headerIconSrc}
+                    alt=""
+                    aria-hidden="true"
+                    width={34}
+                    height={34}
+                    decoding="async"
+                    onError={() => {
+                      if (useAnimatedHeader) setHeaderAnimFailed(true);
+                    }}
+                    className="amethyst-icon-img select-none"
+                  />
+                </span>
+                <span className="arch-kicker rounded-sm inline-flex items-center gap-2 sm:gap-2.5 !px-2.5 sm:!px-3.5 !text-[9.5px] sm:!text-[11px] !tracking-[0.11em] sm:!tracking-[0.18em] min-w-0">
+                  <span className="arch-dash !w-3 sm:!w-5" aria-hidden="true" />
+                  <span>DIRECT CHANNEL // CONTACT</span>
+                </span>
+              </div>
               <h2 className="font-black tracking-tighter text-3xl sm:text-4xl text-[var(--ink-primary)] leading-[1.02] mb-2">
                 Start a <span className="sovereign-spectrum">Conversation.</span>
               </h2>
