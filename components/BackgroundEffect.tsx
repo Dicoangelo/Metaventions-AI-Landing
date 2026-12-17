@@ -1,4 +1,3 @@
-
 import React, { useEffect, useRef } from 'react';
 
 interface BackgroundEffectProps {
@@ -7,165 +6,135 @@ interface BackgroundEffectProps {
   isDarkMode?: boolean;
 }
 
-const BackgroundEffect: React.FC<BackgroundEffectProps> = ({ 
-  customBg, 
-  bgOpacity = 0.4, 
-  isDarkMode 
+const BackgroundEffect: React.FC<BackgroundEffectProps> = ({
+  customBg,
+  bgOpacity = 0.4,
+  isDarkMode = true,
 }) => {
   const parallaxRef = useRef<HTMLDivElement>(null);
-  const glowRef1 = useRef<HTMLDivElement>(null);
-  const glowRef2 = useRef<HTMLDivElement>(null);
-  const glossRef = useRef<HTMLDivElement>(null);
-  const mousePos = useRef({ x: 0, y: 0 });
-  const currentMousePos = useRef({ x: 0, y: 0 });
+  const auroraRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let ticking = false;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const handleMouseMove = (e: MouseEvent) => {
-      mousePos.current = {
-        x: (e.clientX / window.innerWidth) * 2 - 1,
-        y: (e.clientY / window.innerHeight) * 2 - 1
-      };
-    };
+    if (prefersReduced) return;
 
-    const updateEffects = () => {
+    let rafId = 0;
+
+    const applyParallax = () => {
+      rafId = 0;
       const scrollY = window.scrollY;
-      
-      currentMousePos.current.x += (mousePos.current.x - currentMousePos.current.x) * 0.04;
-      currentMousePos.current.y += (mousePos.current.y - currentMousePos.current.y) * 0.04;
-
-      const mx = currentMousePos.current.x;
-      const my = currentMousePos.current.y;
 
       if (parallaxRef.current) {
-        const maxShift = window.innerHeight * 0.12;
-        const translateValue = -Math.min(scrollY * 0.035, maxShift);
-        parallaxRef.current.style.transform = `translate3d(0, ${translateValue}px, 0) scale(1.06)`;
+        const maxShift = window.innerHeight * 0.1;
+        const shift = -Math.min(scrollY * 0.03, maxShift);
+        parallaxRef.current.style.transform = `translate3d(0, ${shift}px, 0) scale(1.04)`;
       }
 
-      if (glowRef1.current) {
-        const scrollOffset = scrollY * 0.08;
-        glowRef1.current.style.transform = `translate3d(${mx * 40}px, ${scrollOffset + my * 40}px, 0)`;
+      if (auroraRef.current) {
+        const shift = -Math.min(scrollY * 0.015, 72);
+        auroraRef.current.style.transform = `translate3d(0, ${shift}px, 0)`;
       }
-
-      if (glowRef2.current) {
-        const scrollOffset = -scrollY * 0.04;
-        glowRef2.current.style.transform = `translate3d(${mx * -60}px, ${scrollOffset + my * -60}px, 0)`;
-      }
-
-      // Specular Gloss Layer - follows mouse to simulate light reflecting off liquid glass
-      if (glossRef.current) {
-        const posX = (mx + 1) * 50; // 0 to 100%
-        const posY = (my + 1) * 50; // 0 to 100%
-        glossRef.current.style.background = `radial-gradient(circle at ${posX}% ${posY}%, rgba(255,255,255,0.08) 0%, transparent 60%)`;
-      }
-
-      ticking = false;
-      window.requestAnimationFrame(updateEffects);
     };
 
     const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(applyParallax);
       }
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    applyParallax();
     window.addEventListener('scroll', onScroll, { passive: true });
-    
-    const animationId = window.requestAnimationFrame(updateEffects);
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('scroll', onScroll);
-      window.cancelAnimationFrame(animationId);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [customBg]);
 
   return (
-    <div className={`fixed inset-0 -z-10 pointer-events-none overflow-hidden transition-colors duration-700 ${isDarkMode ? 'bg-obsidian' : 'bg-[#F8FAFC]'}`}>
-      
-      {/* 1. Base Grid Layer */}
-      <div className="absolute inset-0 grid-bg-light opacity-20"></div>
-
-      {/* 2. Deep Atmospheric Glows */}
+    <div
+      aria-hidden="true"
+      className={`fixed inset-0 -z-10 pointer-events-none overflow-hidden transition-colors duration-500 ${
+        isDarkMode ? 'bg-[#050508]' : 'bg-[#F8F9FC]'
+      }`}
+    >
+      {/* 1. Ambient Obsidian-Amethyst-Cyan Atmosphere (matched 1:1 with HQ v4) */}
       {!customBg ? (
-        <>
-          <div 
-            ref={glowRef1}
-            className={`absolute top-[-20%] left-[-10%] w-[90%] h-[90%] blur-[150px] rounded-full animate-pulse transition-colors duration-700 will-change-transform ${isDarkMode ? 'bg-amethyst/10' : 'bg-[#7B2CFF]/5'}`} 
-            style={{ animationDuration: '10s' }}
-          ></div>
-          <div 
-            ref={glowRef2}
-            className={`absolute bottom-[-20%] right-[-10%] w-[80%] h-[80%] blur-[130px] rounded-full animate-pulse transition-colors duration-700 will-change-transform ${isDarkMode ? 'bg-cyan/10' : 'bg-[#18E6FF]/5'}`} 
-            style={{ animationDuration: '15s' }}
-          ></div>
-        </>
-      ) : (
-        <div 
-          ref={parallaxRef}
-          className="absolute inset-x-0 -top-[5vh] bg-cover bg-center bg-no-repeat transition-opacity duration-700 will-change-transform"
-          style={{ 
-            backgroundImage: `url(${customBg})`,
-            opacity: bgOpacity,
-            height: '130vh',
-            width: '100%',
-            imageRendering: 'auto',
-          }}
-        ></div>
-      )}
-
-      {/* 3. Liquid Glass Overlay - The "Pop" Secret */}
-      <div className="absolute inset-0 overflow-hidden backdrop-blur-[6px] saturate-[140%]">
-        {/* Subtle specularity (Gloss) */}
-        <div 
-          ref={glossRef}
-          className="absolute inset-0 transition-opacity duration-500 opacity-60 mix-blend-overlay"
-        ></div>
-        
-        {/* Crystallized texture grain (inline SVG, zero external request) */}
         <div
-          className="absolute inset-0 opacity-[0.03] contrast-200 pointer-events-none"
+          ref={auroraRef}
+          className="absolute inset-0 will-change-transform transition-opacity duration-500"
           style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
+            background: isDarkMode
+              ? [
+                  'radial-gradient(ellipse 76% 44% at 12% -4%, rgba(168, 85, 247, 0.14), transparent 58%)',
+                  'radial-gradient(ellipse 62% 40% at 90% 4%, rgba(56, 189, 248, 0.10), transparent 54%)',
+                  'radial-gradient(ellipse 54% 38% at 50% 102%, rgba(123, 44, 255, 0.09), transparent 64%)',
+                ].join(', ')
+              : [
+                  'radial-gradient(ellipse 74% 44% at 12% -6%, rgba(123, 44, 255, 0.075), transparent 60%)',
+                  'radial-gradient(ellipse 60% 40% at 90% 2%, rgba(2, 132, 199, 0.065), transparent 56%)',
+                  'radial-gradient(ellipse 52% 38% at 50% 104%, rgba(123, 44, 255, 0.045), transparent 64%)',
+                ].join(', '),
           }}
-        ></div>
-      </div>
-
-      {/* 4. Atmospheric Particles */}
-      <div className="absolute inset-0 opacity-20">
-        {[...Array(25)].map((_, i) => (
-          <div 
-            key={i}
-            className={`absolute rounded-full opacity-40 transition-colors duration-700 ${isDarkMode ? 'bg-white' : 'bg-black'}`}
+        />
+      ) : (
+        <>
+          <div
+            ref={parallaxRef}
+            className="absolute inset-x-0 -top-[4vh] bg-cover bg-center bg-no-repeat transition-opacity duration-500 will-change-transform"
             style={{
-              width: (Math.random() * 1.5 + 0.5) + 'px',
-              height: (Math.random() * 1.5 + 0.5) + 'px',
-              top: (Math.random() * 100) + '%',
-              left: (Math.random() * 100) + '%',
-              animation: `pulse ${Math.random() * 4 + 3}s infinite ease-in-out`,
-              animationDelay: `${Math.random() * 5}s`
+              backgroundImage: `url(${customBg})`,
+              opacity: bgOpacity,
+              height: '124vh',
+              width: '100%',
             }}
           />
-        ))}
-      </div>
+          <div
+            className={`absolute inset-0 transition-colors duration-500 ${
+              isDarkMode ? 'bg-[#050508]/60' : 'bg-[#F8F9FC]/65'
+            }`}
+          />
+        </>
+      )}
 
-      {/* 5. Deep Cinematic Vignette - Drives focus to UI */}
-      <div className={`absolute inset-0 transition-opacity duration-700 ${
-        isDarkMode 
-          ? 'bg-[radial-gradient(circle_at_50%_40%,transparent_20%,rgba(5,7,13,0.85)_100%)]' 
-          : 'bg-[radial-gradient(circle_at_50%_40%,transparent_20%,rgba(248,250,252,0.7)_100%)]'
-      }`}></div>
+      {/* 2. Restrained Radial-Masked Architectural Grid */}
+      <div
+        className="absolute inset-0 grid-bg-light"
+        style={{
+          opacity: isDarkMode ? 0.42 : 0.35,
+          maskImage:
+            'radial-gradient(ellipse 78% 60% at 50% 20%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.22) 60%, transparent 100%)',
+          WebkitMaskImage:
+            'radial-gradient(ellipse 78% 60% at 50% 20%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.22) 60%, transparent 100%)',
+        }}
+      />
 
-      {/* SVG Liquid Filter Definition */}
-      <svg className="hidden">
-        <filter id="liquid-filter">
-          <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="15" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
+      {/* 3. Subtle Horizon Optical Sheen at Top Edge */}
+      <div
+        className="absolute top-0 inset-x-0 h-[1px]"
+        style={{
+          background: isDarkMode
+            ? 'linear-gradient(90deg, transparent 8%, rgba(168, 85, 247, 0.42) 35%, rgba(56, 189, 248, 0.36) 65%, transparent 92%)'
+            : 'linear-gradient(90deg, transparent 8%, rgba(123, 44, 255, 0.25) 35%, rgba(2, 132, 199, 0.22) 65%, transparent 92%)',
+        }}
+      />
+
+      {/* 4. Ultra-Fine Tactile Film Grain */}
+      <div className="absolute inset-0 film-grain-overlay" />
+
+      {/* 5. Calm Edge Vignette Focusing Attention on Content */}
+      <div
+        className="absolute inset-0 transition-opacity duration-500"
+        style={{
+          background: isDarkMode
+            ? 'radial-gradient(circle at 50% 35%, transparent 28%, rgba(5, 5, 8, 0.72) 100%)'
+            : 'radial-gradient(circle at 50% 35%, transparent 32%, rgba(241, 243, 249, 0.52) 100%)',
+        }}
+      />
     </div>
   );
 };

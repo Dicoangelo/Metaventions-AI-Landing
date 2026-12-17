@@ -269,7 +269,7 @@ export default async function handler(req: ReqLike, res: ResLike) {
     if (!upstream.ok) {
       const errText = await upstream.text();
       return res.status(502).json({
-        error: 'Failed to provision Gemini 4 Live ephemeral token.',
+        error: 'Failed to provision ephemeral voice session token.',
         detail: errText.slice(0, 240),
       });
     }
