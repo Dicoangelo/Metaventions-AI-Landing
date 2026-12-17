@@ -196,7 +196,7 @@ export class GeminiLiveSession {
 
   async connect(options: LiveConnectOptions): Promise<void> {
     this.disconnect();
-    this.callbacks.onStatus('connecting', 'Minting single-use Gemini 4 Live ephemeral token...');
+    this.callbacks.onStatus('connecting', 'Minting single-use Sovereign Voice Core token...');
 
     const tokenRes = await fetch('/api/live-token', {
       method: 'POST',
@@ -240,7 +240,7 @@ export class GeminiLiveSession {
         if (!settled) {
           settled = true;
           ws.close();
-          reject(new Error('Gemini 4 Live WebSocket setup timed out.'));
+          reject(new Error('Voice Core WebSocket setup timed out.'));
         }
       }, 10000);
 

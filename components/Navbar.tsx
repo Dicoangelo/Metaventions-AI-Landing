@@ -1,5 +1,4 @@
-
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 interface NavbarProps {
   onOpenSettings: () => void;
@@ -11,6 +10,27 @@ interface NavbarProps {
   toggleTheme: () => void;
 }
 
+const LIVE_PLATFORMS = [
+  {
+    label: 'Horizon',
+    href: 'https://horizon.metaventionsai.com/',
+    domain: 'horizon.metaventionsai.com',
+    featured: false,
+  },
+  {
+    label: 'Orchestrator',
+    href: 'https://hq.metaventionsai.com/orchestrator',
+    domain: 'hq.metaventionsai.com/orchestrator',
+    featured: true,
+  },
+  {
+    label: 'HQ',
+    href: 'https://hq.metaventionsai.com/',
+    domain: 'hq.metaventionsai.com',
+    featured: false,
+  },
+];
+
 const Navbar: React.FC<NavbarProps> = ({
   onOpenSettings,
   onOpenVision,
@@ -18,234 +38,359 @@ const Navbar: React.FC<NavbarProps> = ({
   onOpenContact,
   onOpenInvestors,
   isDarkMode,
-  toggleTheme
+  toggleTheme,
 }) => {
-  const [showConsole, setShowConsole] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const navLinks = [
-    { label: 'Home', action: () => { window.scrollTo({ top: 0, behavior: 'smooth' }); setIsMobileMenuOpen(false); } },
-    { label: 'Film', action: () => { document.getElementById('showcase')?.scrollIntoView({ behavior: 'smooth' }); setIsMobileMenuOpen(false); } },
-    { label: 'Voice', action: () => { document.getElementById('voice-core')?.scrollIntoView({ behavior: 'smooth' }); setIsMobileMenuOpen(false); } },
-    { label: 'Vision', action: () => { onOpenVision(); setIsMobileMenuOpen(false); } },
-    { label: 'Product', action: () => { onOpenProduct(); setIsMobileMenuOpen(false); } },
-    { label: 'Investors', action: () => { onOpenInvestors(); setIsMobileMenuOpen(false); }, isGold: true },
-    { label: 'Contact', action: () => { onOpenContact(); setIsMobileMenuOpen(false); } }
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isMobileMenuOpen]);
+
+  const modalLinks = [
+    {
+      label: 'Architecture',
+      action: () => {
+        onOpenProduct();
+        setIsMobileMenuOpen(false);
+      },
+      accent: false,
+    },
+    {
+      label: 'Thesis',
+      action: () => {
+        onOpenVision();
+        setIsMobileMenuOpen(false);
+      },
+      accent: false,
+    },
+    {
+      label: 'Investors',
+      action: () => {
+        onOpenInvestors();
+        setIsMobileMenuOpen(false);
+      },
+      accent: true,
+    },
+    {
+      label: 'Contact',
+      action: () => {
+        onOpenContact();
+        setIsMobileMenuOpen(false);
+      },
+      accent: false,
+    },
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-      {/* Liquid Glass Layer */}
-      <div className="absolute inset-0 glass-liquid-subtle pointer-events-none transition-all duration-500"></div>
-
-      <div className="w-full sm:w-[98%] mx-auto flex items-center justify-between gap-3 px-3 sm:px-2 py-3 sm:py-5 relative z-10">
-        <div className="flex items-center gap-4 lg:gap-7 xl:gap-10 min-w-0">
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="flex items-center gap-2 shrink-0 click-feedback group ml-0 p-1 cursor-pointer"
-          >
-            <div className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center">
-              <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M5 35L20 5L35 35H30L20 15L10 35H5Z" fill="url(#paint0_linear)" />
-                <path d="M15 35L20 25L25 35H15Z" fill="#18E6FF" />
-                <defs>
-                  <linearGradient id="paint0_linear" x1="5" y1="5" x2="35" y2="35" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#FF3DF2" />
-                    <stop offset="0.5" stopColor="#7B2CFF" />
-                    <stop offset="1" stopColor="#18E6FF" />
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-            <span className="mono font-black text-sm sm:text-base lg:text-lg xl:text-xl tracking-wider sm:tracking-widest text-[#0B1020] dark:text-white transition-colors duration-500 holo-text-pulse whitespace-nowrap">
-              METAVENTIONS<span className="text-[#18E6FF]"> AI</span>
-            </span>
-          </button>
-
-          <div className="hidden lg:flex items-center gap-4 xl:gap-7 shrink-0">
-            {navLinks.map((link) => (
-              <button
-                key={link.label}
-                onClick={link.action}
-                className={`nav-link whitespace-nowrap cursor-pointer ${link.isGold
-                    ? 'nav-link-gold text-gold font-black'
-                    : 'text-[#0B1020] dark:text-white font-black'
-                  } mono text-[10px] uppercase tracking-[0.18em] xl:tracking-[0.26em] transition-colors duration-500 click-feedback`}
-              >
-                {link.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="relative flex-grow h-6 overflow-hidden hidden 2xl:flex items-center ml-4">
-            <span className="animate-scroll-rtl text-crystallized mono text-[9px] uppercase tracking-[0.3em]">
-              Architected Intelligence // Deep Thinking // Let the invention be hidden in your vision //
-            </span>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 sm:gap-3 lg:gap-3.5 shrink-0 pr-0 sm:pr-2">
-          {/* Backdrop Settings Toggle */}
-          <button
-            onClick={onOpenSettings}
-            className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center rounded-sm glass-slab hover:border-amethyst/40 transition-all click-feedback group cursor-pointer"
-            aria-label="Backdrop Settings"
-            title="Studio Backdrop Settings"
-          >
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-midnight dark:text-white/80 group-hover:text-amethyst dark:group-hover:text-cyan transition-colors">
-              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-              <polyline points="2 17 12 22 22 17"></polyline>
-              <polyline points="2 12 12 17 22 12"></polyline>
-            </svg>
-          </button>
-
-          {/* Dark Mode Toggle */}
-          <button
-            onClick={toggleTheme}
-            className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center rounded-sm glass-slab hover:border-amethyst/30 transition-all click-feedback group cursor-pointer"
-            aria-label="Toggle Dark Mode"
-          >
-            {isDarkMode ? (
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-cyan sm:w-5 sm:h-5">
-                <circle cx="12" cy="12" r="5"></circle>
-                <line x1="12" y1="1" x2="12" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="23"></line>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                <line x1="1" y1="12" x2="3" y2="12"></line>
-                <line x1="21" y1="12" x2="23" y2="12"></line>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-              </svg>
-            ) : (
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-midnight sm:w-5 sm:h-5">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg>
-            )}
-          </button>
-
-          {/* D-ECOSYSTEM Button - Hidden on mobile */}
-          <button
-            onClick={() => document.getElementById('ecosystem')?.scrollIntoView({ behavior: 'smooth' })}
-            onDoubleClick={() => setShowConsole(true)}
-            className="hidden md:flex shrink-0 whitespace-nowrap group glass-slab px-3 lg:px-4 xl:px-6 py-2 lg:py-2.5 rounded-sm mono text-[11px] xl:text-xs font-black text-black dark:text-white hover:text-[#7B2CFF] transition-all uppercase tracking-[0.16em] xl:tracking-[0.28em] border border-black/5 dark:border-white/5 hover:border-[#7B2CFF]/30 hover:shadow-lg relative overflow-hidden click-feedback cursor-pointer"
-          >
-            <span className="relative z-10">THE D-ECOSYSTEM</span>
-            <span className="absolute bottom-0 left-0 w-0 h-[3px] bg-gradient-to-r from-[#FF3DF2] via-[#7B2CFF] to-[#18E6FF] transition-all duration-500 group-hover:w-full"></span>
-          </button>
-
-          {/* Mobile Hamburger Menu */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-sm glass-slab transition-all click-feedback"
-            aria-label="Toggle Menu"
-          >
-            {isMobileMenuOpen ? (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#0B1020] dark:text-white">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-            ) : (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#0B1020] dark:text-white">
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <line x1="3" y1="18" x2="21" y2="18"></line>
-              </svg>
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu Drawer */}
-      <div
-        className={`lg:hidden absolute top-full left-0 right-0 glass-modal border-t border-black/10 dark:border-white/10 transition-all duration-300 overflow-hidden ${isMobileMenuOpen ? 'max-h-[400px] opacity-100' : 'max-h-0 opacity-0'
-          }`}
-      >
-        <div className="p-4 sm:p-6 space-y-2">
-          {navLinks.map((link) => (
-            <button
-              key={link.label}
-              onClick={link.action}
-              className={`w-full text-left py-3 px-4 rounded-sm transition-all click-feedback ${link.isGold
-                  ? 'text-gold font-black bg-gold/5 hover:bg-gold/10'
-                  : 'text-[#0B1020] dark:text-white font-black hover:bg-black/5 dark:hover:bg-white/5'
-                } mono text-xs uppercase tracking-[0.3em]`}
-            >
-              {link.label}
-            </button>
-          ))}
-
-          {/* D-Ecosystem in mobile menu */}
-          <button
-            onClick={() => {
-              document.getElementById('ecosystem')?.scrollIntoView({ behavior: 'smooth' });
-              setIsMobileMenuOpen(false);
-            }}
-            className="w-full mt-4 py-3 px-4 rounded-sm glass-slab mono text-xs font-black text-black dark:text-white uppercase tracking-[0.3em] border border-black/10 dark:border-white/10 transition-all click-feedback text-center"
-          >
-            THE D-ECOSYSTEM
-          </button>
-        </div>
-      </div>
-
-      {/* Easter Egg Console - Golden Terminal */}
-      {showConsole && (
-        <div
-          className="fixed inset-0 z-[200] flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-md"
-          onClick={() => setShowConsole(false)}
+    <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 pt-3 pointer-events-none">
+      <div className="max-w-7xl mx-auto pointer-events-auto">
+        <nav
+          aria-label="Primary navigation"
+          className="relative surface-glass rounded-2xl border border-[#0B0D16]/10 dark:border-white/[0.10] shadow-[0_12px_36px_rgba(11,13,22,0.08)] dark:shadow-[0_18px_44px_rgba(0,0,0,0.55)] overflow-hidden"
         >
+          {/* Top specular amethyst-to-cyan hairline */}
           <div
-            className="w-full max-w-xl glass-gold rounded-sm p-6 sm:p-10 relative overflow-hidden shadow-[0_0_120px_rgba(215,178,109,0.4)] animate-in zoom-in-95 duration-200 ease-out"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Gold gradient top bar */}
-            <div className="absolute top-0 left-0 w-full h-[4px] bg-gradient-to-r from-[#D7B26D] via-[#F9D976] to-[#B38728]"></div>
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#A855F7]/55 to-[#38BDF8]/40"
+          />
 
-            {/* Close button */}
-            <button
-              onClick={() => setShowConsole(false)}
-              className="absolute top-4 right-4 sm:right-6 mono text-gold hover:text-white text-2xl transition-colors"
-            >
-              ×
-            </button>
+          <div className="flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-4 h-14 sm:h-[60px]">
+            {/* Left: Sculpted Crest Lockup + Modal Navigation */}
+            <div className="flex items-center gap-3 xl:gap-5 min-w-0">
+              <button
+                type="button"
+                onClick={() => {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                  setIsMobileMenuOpen(false);
+                }}
+                className="flex items-center gap-2.5 shrink-0 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A855F7] rounded-xl pr-1"
+                aria-label="Metaventions AI Home"
+              >
+                <span className="w-8 h-8 rounded-full p-[1.5px] bg-gradient-to-br from-[#A855F7]/80 via-[#C084FC]/45 to-[#38BDF8]/55 shadow-[0_0_16px_rgba(168,85,247,0.3)] group-hover:shadow-[0_0_22px_rgba(168,85,247,0.5)] transition-shadow shrink-0 flex items-center justify-center overflow-hidden">
+                  <img
+                    src="/black-amethyst/crest.webp"
+                    alt="Metaventions AI Crest"
+                    width={30}
+                    height={30}
+                    className="w-full h-full rounded-full object-cover bg-[#050508]"
+                  />
+                </span>
+                <span className="mono text-[11px] sm:text-xs font-semibold tracking-[0.16em] uppercase text-[#0B0D16] dark:text-[#F5F7FA] whitespace-nowrap">
+                  METAVENTIONS
+                  <span className="text-[#7B2CFF] dark:text-[#D8B4FE] ml-1.5">AI</span>
+                </span>
+              </button>
 
-            {/* Header */}
-            <div className="mb-6 sm:mb-8 text-center">
-              <span className="mono text-[8px] sm:text-[9px] font-black tracking-[0.6em] sm:tracking-[0.8em] text-gold uppercase block mb-4">CLASSIFIED</span>
-              <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tighter">
-                Internal <span className="gold-spectrum italic">Registry</span>
-              </h2>
+              <span
+                aria-hidden="true"
+                className="hidden lg:block h-5 w-px bg-[#0B0D16]/10 dark:bg-white/[0.11] shrink-0"
+              />
+
+              <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+                {modalLinks.map((link) => (
+                  <button
+                    key={link.label}
+                    type="button"
+                    onClick={link.action}
+                    className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                      link.accent
+                        ? 'text-[#9A7434] dark:text-[#D7B26D] hover:bg-[#D7B26D]/10'
+                        : 'text-[#334155] dark:text-[#CBD5E1] hover:text-[#0B0D16] dark:hover:text-[#F5F7FA] hover:bg-[#0B0D16]/[0.04] dark:hover:bg-white/[0.05]'
+                    }`}
+                  >
+                    {link.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            {/* Terminal content */}
-            <div className="bg-black/60 border border-gold/20 rounded-sm p-4 sm:p-6 font-mono text-xs sm:text-sm mb-6 overflow-x-auto">
-              <div className="flex items-center gap-2 mb-4 pb-3 border-b border-gold/20">
-                <div className="w-2 h-2 rounded-full bg-[#D7B26D]" />
-                <div className="w-2 h-2 rounded-full bg-[#F9D976]" />
-                <div className="w-2 h-2 rounded-full bg-[#B38728]" />
-                <span className="ml-3 text-gold/60 text-[10px] sm:text-xs">d-ecosystem://internal</span>
+            {/* Right: Live Platform Links + Controls */}
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              {/* Direct Live Platform Tray */}
+              <div
+                aria-label="Live platforms"
+                className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-[#F1F3F9]/90 dark:bg-[#05060C]/75 border border-[#0B0D16]/10 dark:border-white/[0.09]"
+              >
+                {LIVE_PLATFORMS.map((platform) => (
+                  <a
+                    key={platform.label}
+                    href={platform.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1 rounded-full mono text-[10.5px] font-medium tracking-[0.06em] uppercase transition-all whitespace-nowrap ${
+                      platform.featured
+                        ? 'bg-[#7B2CFF]/12 dark:bg-[#A855F7]/20 text-[#6D28D9] dark:text-[#E9D5FF] border border-[#7B2CFF]/25 dark:border-[#A855F7]/40 hover:bg-[#7B2CFF]/20 dark:hover:bg-[#A855F7]/30'
+                        : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#0B0D16] dark:hover:text-[#F5F7FA] hover:bg-white dark:hover:bg-white/[0.06] border border-transparent'
+                    }`}
+                  >
+                    {platform.featured && (
+                      <span className="status-dot-live !w-1.5 !h-1.5" aria-hidden="true" />
+                    )}
+                    <span>{platform.label}</span>
+                    <svg
+                      width="10"
+                      height="10"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      aria-hidden="true"
+                      className="opacity-65 shrink-0"
+                    >
+                      <path
+                        d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5"
+                        stroke="currentColor"
+                        strokeWidth="1.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </a>
+                ))}
               </div>
 
-              <div className="space-y-2 min-w-0">
-                <p className="text-gold/70">{'>'} ACCESSING REGISTRY...</p>
-                <p className="text-gold/70">{'>'} CLEARANCE: <span className="text-[#F9D976]">GRANTED</span></p>
-                <br />
-                <p className="text-gold font-bold">ACTIVE PROTOCOLS:</p>
-                <p className="text-white/80 text-[11px] sm:text-sm">  ◆ <span className="text-[#F9D976] font-bold">META-VENGINE</span> <span className="text-gold/40">[ARCHITECTING]</span></p>
-                <p className="text-white/80 text-[11px] sm:text-sm">  ◇ <span className="text-[#D7B26D]">D-PROTOCOL</span> <span className="text-gold/40">[PENDING]</span></p>
-                <p className="text-white/80 text-[11px] sm:text-sm">  ◆ <span className="text-[#F9D976] font-bold">GRAVITYWELL</span> <span className="text-gold/40">[ACTIVE]</span></p>
-                <p className="text-white/80 text-[11px] sm:text-sm">  ◇ <span className="text-gold/50">UCW-STANDARD</span> <span className="text-gold/40">[████████]</span></p>
+              {/* Theme Toggle */}
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#F1F3F9]/80 dark:bg-white/[0.04] border border-[#0B0D16]/10 dark:border-white/[0.10] text-[#334155] dark:text-[#CBD5E1] hover:text-[#7B2CFF] dark:hover:text-[#38BDF8] hover:border-[#7B2CFF]/35 dark:hover:border-[#A855F7]/40 transition-all cursor-pointer"
+                aria-label={isDarkMode ? 'Switch to Alabaster Light mode' : 'Switch to Black Amethyst Dark mode'}
+                title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              >
+                {isDarkMode ? (
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                  </svg>
+                ) : (
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                  </svg>
+                )}
+              </button>
+
+              {/* Subtle Settings Gear */}
+              <button
+                type="button"
+                onClick={onOpenSettings}
+                className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#F1F3F9]/80 dark:bg-white/[0.04] border border-[#0B0D16]/10 dark:border-white/[0.10] text-[#334155] dark:text-[#94A3B8] hover:text-[#0B0D16] dark:hover:text-[#F5F7FA] hover:border-[#7B2CFF]/35 dark:hover:border-[#A855F7]/40 transition-all cursor-pointer"
+                aria-label="Backdrop Settings"
+                title="Studio Backdrop Settings"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+              </button>
+
+              {/* Mobile Drawer Toggle */}
+              <button
+                type="button"
+                onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+                className="lg:hidden w-9 h-9 rounded-xl flex items-center justify-center bg-[#F1F3F9]/80 dark:bg-white/[0.04] border border-[#0B0D16]/10 dark:border-white/[0.10] text-[#0B0D16] dark:text-[#F5F7FA] transition-all cursor-pointer"
+                aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={isMobileMenuOpen}
+                aria-controls="mobile-nav-drawer"
+              >
+                {isMobileMenuOpen ? (
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                ) : (
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <line x1="4" y1="7" x2="20" y2="7" />
+                    <line x1="4" y1="12" x2="20" y2="12" />
+                    <line x1="4" y1="17" x2="20" y2="17" />
+                  </svg>
+                )}
+              </button>
+            </div>
+          </div>
+        </nav>
+
+        {/* Sleek Mobile Navigation Drawer (zero overflow on 390px screens) */}
+        <div
+          id="mobile-nav-drawer"
+          className={`lg:hidden mt-2 surface-glass rounded-2xl border border-[#0B0D16]/10 dark:border-white/[0.12] shadow-[0_24px_60px_rgba(0,0,0,0.22)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.72)] overflow-hidden transition-all duration-300 ${
+            isMobileMenuOpen
+              ? 'max-h-[460px] opacity-100 translate-y-0'
+              : 'max-h-0 opacity-0 -translate-y-1 pointer-events-none border-transparent'
+          }`}
+        >
+          <div className="p-4 space-y-4">
+            <div>
+              <p className="mono text-[10px] uppercase tracking-[0.18em] text-[#64748B] dark:text-[#94A3B8] px-1 mb-2">
+                Navigation
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                {modalLinks.map((link) => (
+                  <button
+                    key={link.label}
+                    type="button"
+                    onClick={link.action}
+                    className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium border transition-colors cursor-pointer ${
+                      link.accent
+                        ? 'text-[#9A7434] dark:text-[#D7B26D] bg-[#D7B26D]/10 border-[#D7B26D]/25'
+                        : 'text-[#0B0D16] dark:text-[#F5F7FA] bg-[#F1F3F9]/80 dark:bg-white/[0.04] border-[#0B0D16]/8 dark:border-white/[0.08] hover:border-[#7B2CFF]/40 dark:hover:border-[#A855F7]/40'
+                    }`}
+                  >
+                    {link.label}
+                  </button>
+                ))}
               </div>
             </div>
 
-            {/* Footer */}
-            <div className="text-center">
-              <p className="mono text-[8px] sm:text-[9px] text-gold/50 tracking-[0.3em] sm:tracking-[0.4em] uppercase">// the invention is hidden in your vision</p>
+            <div className="pt-3 border-t border-[#0B0D16]/10 dark:border-white/[0.08]">
+              <p className="mono text-[10px] uppercase tracking-[0.18em] text-[#64748B] dark:text-[#94A3B8] px-1 mb-2">
+                Live Platforms
+              </p>
+              <div className="space-y-2">
+                {LIVE_PLATFORMS.map((platform) => (
+                  <a
+                    key={platform.label}
+                    href={platform.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border transition-colors ${
+                      platform.featured
+                        ? 'bg-[#7B2CFF]/10 dark:bg-[#A855F7]/16 border-[#7B2CFF]/30 dark:border-[#A855F7]/40 text-[#6D28D9] dark:text-[#F5F7FA]'
+                        : 'bg-[#F1F3F9]/80 dark:bg-white/[0.03] border-[#0B0D16]/8 dark:border-white/[0.08] text-[#0B0D16] dark:text-[#CBD5E1]'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        {platform.featured && (
+                          <span className="status-dot-live !w-1.5 !h-1.5 shrink-0" aria-hidden="true" />
+                        )}
+                        <span className="mono text-xs font-semibold uppercase tracking-[0.1em]">
+                          {platform.label}
+                        </span>
+                      </div>
+                      <span className="block mono text-[10px] text-[#64748B] dark:text-[#94A3B8] truncate mt-0.5">
+                        {platform.domain}
+                      </span>
+                    </div>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      aria-hidden="true"
+                      className="shrink-0 opacity-75"
+                    >
+                      <path
+                        d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5"
+                        stroke="currentColor"
+                        strokeWidth="1.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
-      )}
-    </nav>
+      </div>
+    </header>
   );
 };
 

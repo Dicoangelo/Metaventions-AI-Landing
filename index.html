@@ -1,20 +1,44 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050508">
     <title>Metaventions AI | Architected Intelligence</title>
-    <meta name="description" content="Metaventions AI builds sovereign operating systems that synthesize data streams into human intent. Architected intelligence for the agentic age.">
+    <meta name="description" content="Metaventions AI builds sovereign multi-agent control planes, immune verification harnesses, and frontier constraint-architecture dispatches. Architected intelligence with zero vendor lock-in.">
     <link rel="canonical" href="https://www.metaventionsai.com/">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="apple-touch-icon" href="/black-amethyst/crest.webp">
+
+    <!-- Prevent light-mode flash: default to Black Amethyst dark unless light is explicitly stored -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('metaventions_theme');
+          var isDark = stored !== 'light';
+          var root = document.documentElement;
+          if (isDark) {
+            root.classList.add('dark');
+            root.style.backgroundColor = '#050508';
+            root.style.colorScheme = 'dark';
+          } else {
+            root.classList.remove('dark');
+            root.style.backgroundColor = '#F8F9FC';
+            root.style.colorScheme = 'light';
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.style.backgroundColor = '#050508';
+          document.documentElement.style.colorScheme = 'dark';
+        }
+      })();
+    </script>
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Metaventions AI">
     <meta property="og:title" content="Metaventions AI | Architected Intelligence">
-    <meta property="og:description" content="Sovereign operating systems that synthesize data streams into human intent. Building the infrastructure of the agentic age.">
+    <meta property="og:description" content="Sovereign multi-agent control planes, 8 hot-swappable core nodes, immune verification harnesses, and daily frontier constraint-architecture dispatches.">
     <meta property="og:url" content="https://www.metaventionsai.com/">
     <meta property="og:image" content="https://www.metaventionsai.com/og-image.png">
     <meta property="og:image:width" content="1200">
@@ -23,30 +47,61 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Metaventions AI | Architected Intelligence">
-    <meta name="twitter:description" content="Sovereign operating systems that synthesize data streams into human intent.">
+    <meta name="twitter:description" content="Sovereign multi-agent control planes, immune verification harnesses, and frontier constraint-architecture dispatches.">
     <meta name="twitter:image" content="https://www.metaventionsai.com/og-image.png">
     <meta name="twitter:creator" content="@dicoangelo">
 
-    <!-- JSON-LD -->
+    <!-- JSON-LD Organization & Live Ecosystem Surfaces -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "Metaventions AI",
-      "url": "https://metaventionsai.com",
-      "description": "Sovereign operating systems that synthesize data streams into human intent.",
+      "url": "https://www.metaventionsai.com/",
+      "logo": "https://www.metaventionsai.com/black-amethyst/crest.webp",
+      "description": "Metaventions AI builds sovereign multi-agent control planes, deterministic immune verification harnesses, and frontier constraint-architecture research.",
+      "founder": {
+        "@type": "Person",
+        "name": "Dico Angelo",
+        "url": "https://dicoangelo.metaventionsai.com/"
+      },
       "sameAs": [
+        "https://hq.metaventionsai.com/",
+        "https://horizon.metaventionsai.com/",
         "https://github.com/Dicoangelo",
         "https://x.com/dicoangelo"
+      ],
+      "hasPart": [
+        {
+          "@type": "WebApplication",
+          "name": "Convergence Conductor HQ",
+          "url": "https://hq.metaventionsai.com/",
+          "applicationCategory": "DeveloperApplication",
+          "description": "Sovereign multi-agent control plane with 5-stage DAG contracts, immune verification, and Hurst plus MAST telemetry."
+        },
+        {
+          "@type": "WebApplication",
+          "name": "8-Node Swappable Orchestrator",
+          "url": "https://hq.metaventionsai.com/orchestrator",
+          "applicationCategory": "DeveloperApplication",
+          "description": "Interactive 8-node hot-swappable deterministic orchestration studio with chained SHA-256 verification dossiers."
+        },
+        {
+          "@type": "Periodical",
+          "name": "The Convergence Horizon",
+          "url": "https://horizon.metaventionsai.com/",
+          "description": "Daily frontier constraint-architecture dispatches backed by a 13-feed SHA-256 signal radar."
+        }
       ]
     }
     </script>
 
+    <!-- Flagship Typography: Instrument Serif + Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..900&family=JetBrains+Mono:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="dark">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
 </body>

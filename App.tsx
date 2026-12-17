@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar';
@@ -17,10 +16,36 @@ import VisionModal from './components/VisionModal';
 import ProductModal, { ProtocolId } from './components/ProductModal';
 import InvestorsModal from './components/InvestorsModal';
 
+const getInitialDarkMode = (): boolean => {
+  try {
+    return localStorage.getItem('metaventions_theme') !== 'light';
+  } catch {
+    return true;
+  }
+};
+
+const syncDocumentTheme = (dark: boolean) => {
+  const root = document.documentElement;
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  if (dark) {
+    root.classList.add('dark');
+    document.body.classList.add('dark');
+    root.style.backgroundColor = '#050508';
+    root.style.colorScheme = 'dark';
+    if (themeColorMeta) themeColorMeta.setAttribute('content', '#050508');
+  } else {
+    root.classList.remove('dark');
+    document.body.classList.remove('dark');
+    root.style.backgroundColor = '#F8F9FC';
+    root.style.colorScheme = 'light';
+    if (themeColorMeta) themeColorMeta.setAttribute('content', '#F8F9FC');
+  }
+};
+
 const App: React.FC = () => {
   const [customBg, setCustomBg] = useState<string | null>(null);
   const [bgOpacity, setBgOpacity] = useState<number>(0.4);
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(getInitialDarkMode);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isSignUpOpen, setIsSignUpOpen] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
@@ -30,20 +55,16 @@ const App: React.FC = () => {
   const [isInvestorsOpen, setIsInvestorsOpen] = useState(false);
 
   useEffect(() => {
-    const storedBg = localStorage.getItem('metaventions_custom_bg');
-    const storedOpacity = localStorage.getItem('metaventions_bg_opacity');
-    const storedTheme = localStorage.getItem('metaventions_theme');
-    
-    if (storedBg) setCustomBg(storedBg);
-    if (storedOpacity) setBgOpacity(parseFloat(storedOpacity));
-
-    // Light mode is default; only switch to dark if explicitly stored
-    if (storedTheme === 'dark') {
-      setIsDarkMode(true);
-      document.body.classList.add('dark');
-    } else {
-      document.body.classList.remove('dark');
+    try {
+      const storedBg = localStorage.getItem('metaventions_custom_bg');
+      const storedOpacity = localStorage.getItem('metaventions_bg_opacity');
+      if (storedBg) setCustomBg(storedBg);
+      if (storedOpacity) setBgOpacity(parseFloat(storedOpacity));
+    } catch {
+      // Ignore storage read failures in restricted contexts
     }
+
+    syncDocumentTheme(isDarkMode);
 
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
@@ -53,18 +74,22 @@ const App: React.FC = () => {
       if (hash === 'investors') setIsInvestorsOpen(true);
     };
 
+    handleHashChange();
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  useEffect(() => {
+    syncDocumentTheme(isDarkMode);
+  }, [isDarkMode]);
+
   const setThemeMode = (dark: boolean) => {
     setIsDarkMode(dark);
-    if (dark) {
-      document.body.classList.add('dark');
-      localStorage.setItem('metaventions_theme', 'dark');
-    } else {
-      document.body.classList.remove('dark');
-      localStorage.setItem('metaventions_theme', 'light');
+    syncDocumentTheme(dark);
+    try {
+      localStorage.setItem('metaventions_theme', dark ? 'dark' : 'light');
+    } catch {
+      // Ignore storage write failures in restricted contexts
     }
   };
 
@@ -73,26 +98,41 @@ const App: React.FC = () => {
   };
 
   const handleUpdateBg = (newBg: string | null) => {
-    if (newBg && newBg.length < 4.5 * 1024 * 1024) {
-      try { localStorage.setItem('metaventions_custom_bg', newBg); } catch (e) {}
-    } else {
-      localStorage.removeItem('metaventions_custom_bg');
+    try {
+      if (newBg && newBg.length < 4.5 * 1024 * 1024) {
+        localStorage.setItem('metaventions_custom_bg', newBg);
+      } else {
+        localStorage.removeItem('metaventions_custom_bg');
+      }
+    } catch {
+      // Ignore storage quota errors
     }
     setCustomBg(newBg);
   };
 
   const handleUpdateOpacity = (opacity: number) => {
     setBgOpacity(opacity);
-    localStorage.setItem('metaventions_bg_opacity', opacity.toString());
+    try {
+      localStorage.setItem('metaventions_bg_opacity', opacity.toString());
+    } catch {
+      // Ignore storage write failures
+    }
   };
 
   return (
-    <div className={`relative min-h-screen selection:bg-[#7B2CFF]/30 overflow-x-hidden ${isDarkMode ? 'dark' : ''}`}>
-      <a href="#main-content" className="skip-to-content">Skip to main content</a>
+    <div
+      className={`relative min-h-screen text-[#0B0D16] dark:text-[#F5F7FA] selection:bg-[#A855F7]/30 selection:text-white overflow-x-clip transition-colors duration-500 ${
+        isDarkMode ? 'dark' : ''
+      }`}
+    >
+      <a href="#main-content" className="skip-to-content">
+        Skip to main content
+      </a>
 
       <BackgroundEffect customBg={customBg} bgOpacity={bgOpacity} isDarkMode={isDarkMode} />
-      <Navbar 
-        onOpenSettings={() => setIsSettingsOpen(true)} 
+
+      <Navbar
+        onOpenSettings={() => setIsSettingsOpen(true)}
         onOpenVision={() => setIsVisionOpen(true)}
         onOpenProduct={() => setIsProductOpen(true)}
         onOpenContact={() => setIsContactOpen(true)}
@@ -100,11 +140,27 @@ const App: React.FC = () => {
         isDarkMode={isDarkMode}
         toggleTheme={toggleTheme}
       />
-      
-      <main id="main-content" className="relative pt-20 px-4 max-w-7xl mx-auto">
+
+      <main
+        id="main-content"
+        className="relative z-10 pt-24 sm:pt-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col gap-6 sm:gap-10"
+      >
+        {/* Act 1: Architected Intelligence Positioning & Live Telemetry */}
         <Hero onOpenSignUp={() => setIsSignUpOpen(true)} />
+
+        <div className="section-divider" aria-hidden="true" />
+
+        {/* Act 2: Theory of Constraints & Sovereign Thesis */}
         <Mission onOpenVision={() => setIsVisionOpen(true)} />
+
+        <div className="section-divider" aria-hidden="true" />
+
+        {/* Act 3: Live Operating Surfaces, Dispatches & 8-Node Core Rack */}
         <BlackAmethystShowcase onOpenSettings={() => setIsSettingsOpen(true)} />
+
+        <div className="section-divider" aria-hidden="true" />
+
+        {/* Act 4: Interactive Voice-Directed Orchestration */}
         <VoiceCoreStudio
           onSetDarkMode={setThemeMode}
           onOpenModal={(modal, protocol) => {
@@ -119,12 +175,20 @@ const App: React.FC = () => {
             if (modal === 'settings') setIsSettingsOpen(true);
           }}
         />
+
+        <div className="section-divider" aria-hidden="true" />
+
+        {/* Act 5: Three-Pillar Sovereign Ecosystem */}
         <Ecosystem
           onOpenProduct={(protocolId) => {
             setActiveProtocol(protocolId ?? 'S-01');
             setIsProductOpen(true);
           }}
         />
+
+        <div className="section-divider" aria-hidden="true" />
+
+        {/* Act 6: Monumental Closing Thesis */}
         <Vision
           onOpenSignUp={() => setIsSignUpOpen(true)}
           onOpenVisionModal={() => setIsVisionOpen(true)}
@@ -133,34 +197,34 @@ const App: React.FC = () => {
 
       <Footer />
 
-      <SettingsModal 
-        isOpen={isSettingsOpen} 
-        onClose={() => setIsSettingsOpen(false)} 
+      <SettingsModal
+        isOpen={isSettingsOpen}
+        onClose={() => setIsSettingsOpen(false)}
         onUpdateBg={handleUpdateBg}
         currentBg={customBg}
         bgOpacity={bgOpacity}
         onUpdateOpacity={handleUpdateOpacity}
       />
 
-      <SignUpModal 
+      <SignUpModal
         isOpen={isSignUpOpen}
         onClose={() => setIsSignUpOpen(false)}
       />
 
-      <ContactModal 
+      <ContactModal
         isOpen={isContactOpen}
         onClose={() => setIsContactOpen(false)}
         isDarkMode={isDarkMode}
       />
 
-      <VisionModal 
+      <VisionModal
         isOpen={isVisionOpen}
         onClose={() => setIsVisionOpen(false)}
         onOpenSignUp={() => setIsSignUpOpen(true)}
         isDarkMode={isDarkMode}
       />
 
-      <ProductModal 
+      <ProductModal
         isOpen={isProductOpen}
         onClose={() => setIsProductOpen(false)}
         initialProtocol={activeProtocol}

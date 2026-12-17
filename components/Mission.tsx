@@ -1,104 +1,150 @@
-
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 
 interface MissionProps {
-  onOpenVision?: () => void;
+  onOpenVision: () => void;
 }
 
+const CONSTRAINT_PILLARS = [
+  {
+    kicker: '01 // THE COMPUTE TRAP',
+    stage: 'PROBLEM',
+    accentText: 'text-[#0284C7] dark:text-[#38BDF8]',
+    stagePill:
+      'bg-[#0284C7]/10 dark:bg-[#38BDF8]/12 text-[#0369A1] dark:text-[#7DD3FC] border-[#0284C7]/20 dark:border-[#38BDF8]/25',
+    title: 'Beyond the prompt window.',
+    body: 'Raw intelligence commoditized. Multi-agent failures now happen outside the prompt: handoff drift, context rot, and unprivileged self-review.',
+    specLabel: 'FAILURE SURFACE',
+    specValue: 'HANDOFF DRIFT / CONTEXT ROT',
+  },
+  {
+    kicker: '02 // IMMUNE CONTROL PLANES',
+    stage: 'CONSTRAINT SHIFT',
+    accentText: 'text-[#7B2CFF] dark:text-[#D8B4FE]',
+    stagePill:
+      'bg-[#7B2CFF]/10 dark:bg-[#A855F7]/15 text-[#6D28D9] dark:text-[#E9D5FF] border-[#7B2CFF]/25 dark:border-[#A855F7]/30',
+    title: 'Whole-graph deterministic contracts.',
+    body: 'Instead of trusting loose prompt chains, Metaventions AI compiles whole-graph contracts with blast-radius gates, Hurst and MAST circuit breakers, and Darwin-Immune hazard scanning.',
+    specLabel: 'ENFORCEMENT',
+    specValue: 'BLAST-RADIUS + HURST / MAST',
+  },
+  {
+    kicker: '03 // COGNITIVE EQUITY',
+    stage: 'PROOF',
+    accentText: 'text-[#059669] dark:text-[#10B981]',
+    stagePill:
+      'bg-[#059669]/10 dark:bg-[#10B981]/14 text-[#047857] dark:text-[#6EE7B7] border-[#059669]/20 dark:border-[#10B981]/28',
+    title: 'Local cryptographic ownership.',
+    body: 'Every research trail, audit receipt, and execution decision belongs to you locally, pinned by SHA-256 with zero vendor lock-in.',
+    specLabel: 'VERIFICATION',
+    specValue: 'SHA-256 LOCAL RECEIPTS',
+  },
+];
+
 const Mission: React.FC<MissionProps> = ({ onOpenVision }) => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.15 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section
-      ref={sectionRef}
-      className="py-16 sm:py-24 lg:py-40 relative overflow-hidden"
-    >
-      <div className="absolute top-0 right-1/4 w-px h-full bg-gradient-to-b from-transparent via-black/10 dark:via-white/10 to-transparent hidden lg:block"></div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 sm:gap-16 lg:gap-24 items-center relative z-10">
-        <div className={`space-y-6 sm:space-y-8 reveal-hidden ${isVisible ? 'reveal-visible' : ''}`} style={{ transitionDelay: '100ms' }}>
-          <div className="flex items-center gap-3 sm:gap-4">
-            <div className="w-6 sm:w-8 h-[1px] bg-[#7B2CFF]"></div>
-            <span className="mono text-[#7B2CFF] font-black tracking-[0.3em] sm:tracking-[0.4em] text-[9px] sm:text-[10px] uppercase">OPERATOR_BRIEF</span>
+    <section id="mission" className="section-shell relative">
+      {/* Editorial Section Header */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12 lg:mb-14">
+        <div className="lg:col-span-7">
+          <div className="eyebrow-mono mb-5">
+            <span>01 // THEORY OF CONSTRAINTS</span>
           </div>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter mb-6 sm:mb-8 lg:mb-10 leading-[0.95] sm:leading-[0.9] text-black dark:text-white transition-colors duration-500">
-            Architecting the <br /><span className="text-black/60 dark:text-white/60 italic">Agentic Age.</span>
+          <h2
+            className="font-editorial font-normal text-[#0B0D16] dark:text-[#F5F7FA] leading-[1.06] tracking-[-0.02em]"
+            style={{ fontSize: 'clamp(34px, 4.4vw, 56px)' }}
+          >
+            Intelligence commoditized.
+            <br />
+            <span className="italic text-[#7B2CFF] dark:text-[#D8B4FE]">
+              Control planes became the bottleneck.
+            </span>
           </h2>
-          <p className="text-lg sm:text-xl lg:text-2xl text-black dark:text-white/90 leading-relaxed font-light max-w-lg italic border-l-2 border-[#18E6FF] pl-6 sm:pl-8 lg:pl-10 transition-colors duration-500">
-            "We don't build tools. We architect intelligence."
+        </div>
+
+        <div className="lg:col-span-5 lg:pb-1">
+          <p className="text-[15px] sm:text-base leading-[1.68] text-[#334155] dark:text-[#94A3B8]">
+            Scaling model parameters solved single-turn generation. Reliable autonomous execution now depends on the deterministic architecture governing handoffs, memory boundaries, and verification.
           </p>
-          {onOpenVision && (
-            <button
-              type="button"
-              onClick={onOpenVision}
-              className="inline-flex items-center gap-3 px-4 py-2.5 glass-slab rounded-sm border border-black/15 dark:border-white/20 hover:border-[#7B2CFF]/60 mono text-[9px] sm:text-[10px] font-black uppercase tracking-[0.28em] text-black dark:text-white hover:text-[#7B2CFF] dark:hover:text-[#18E6FF] transition-all cursor-pointer click-feedback"
-            >
-              <span>Read Vision Manifesto</span>
-              <span aria-hidden="true">-&gt;</span>
-            </button>
-          )}
         </div>
+      </div>
 
-        <div className={`space-y-8 sm:space-y-10 lg:space-y-12 reveal-hidden ${isVisible ? 'reveal-visible' : ''}`} style={{ transitionDelay: '300ms' }}>
-          <div className="glass-slab-floating p-6 sm:p-8 lg:p-12 rounded-sm border-white/20 dark:border-white/10 relative overflow-hidden shadow-sm">
-            <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-[#18E6FF] to-[#7B2CFF]"></div>
-            <p className="text-base sm:text-lg lg:text-2xl text-black dark:text-white leading-relaxed font-light mb-4 sm:mb-6 lg:mb-8 tracking-tight transition-colors duration-500">
-              We are moving beyond simple automation. Metaventions AI architects <span className="compute-halo font-black">intelligent operating systems</span>, where vision becomes system, and system becomes invention.
-            </p>
-            <p className="text-sm sm:text-base lg:text-lg text-black/70 dark:text-white/70 leading-relaxed font-bold mb-6 sm:mb-8 transition-colors duration-500">
-              We focus on high-fidelity collaboration between human operators and autonomous agents, ensuring that technology serves as a direct extension of human agency.
-            </p>
-
-            {/* 3-Layer Sovereign Stack Telemetry */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-5 sm:pt-6 border-t border-black/10 dark:border-white/10">
-              {[
-                { idx: '01', label: 'SOVEREIGN RUNTIME', desc: 'Private stack control', color: '#18E6FF' },
-                { idx: '02', label: 'AGENTIC FLEET', desc: '12 specialized nodes', color: '#7B2CFF' },
-                { idx: '03', label: 'HUMAN INTENT', desc: 'Operator-first loop', color: '#FF3DF2' },
-              ].map((layer) => (
-                <div
-                  key={layer.idx}
-                  className="p-3 rounded-sm bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/10"
+      {/* Problem -> Constraint Shift -> Proof Pillar Triad */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6">
+        {CONSTRAINT_PILLARS.map((pillar) => (
+          <article
+            key={pillar.kicker}
+            className="specular-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-6 transition-all duration-300"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2 flex-nowrap mb-5">
+                <span
+                  className={`mono text-[9.5px] xl:text-[10px] font-semibold uppercase tracking-[0.07em] xl:tracking-[0.09em] whitespace-nowrap ${pillar.accentText}`}
                 >
-                  <div className="flex items-center gap-2 mb-1">
-                    <span
-                      className="w-1.5 h-1.5 rounded-full shrink-0"
-                      style={{ backgroundColor: layer.color, boxShadow: `0 0 8px ${layer.color}` }}
-                    ></span>
-                    <span className="mono text-[8px] font-black tracking-[0.2em] text-black/50 dark:text-white/50">
-                      L-{layer.idx}
-                    </span>
-                  </div>
-                  <div className="mono text-[9px] font-black tracking-[0.12em] text-black dark:text-white uppercase">
-                    {layer.label}
-                  </div>
-                  <div className="text-[11px] text-black/60 dark:text-white/60 mt-0.5">
-                    {layer.desc}
-                  </div>
-                </div>
-              ))}
+                  {pillar.kicker}
+                </span>
+                <span
+                  className={`mono text-[8.5px] xl:text-[9px] font-medium uppercase tracking-[0.07em] xl:tracking-[0.08em] px-2 py-0.5 rounded-full border whitespace-nowrap shrink-0 ${pillar.stagePill}`}
+                >
+                  {pillar.stage}
+                </span>
+              </div>
+
+              <h3 className="font-editorial text-[27px] sm:text-[30px] font-normal leading-[1.12] tracking-[-0.015em] text-[#0B0D16] dark:text-[#F5F7FA] mb-3.5">
+                {pillar.title}
+              </h3>
+
+              <p className="text-[14.5px] sm:text-[15px] leading-[1.66] text-[#334155] dark:text-[#CBD5E1]">
+                {pillar.body}
+              </p>
             </div>
-          </div>
+
+            <div className="surface-inset rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2 border border-[#0B0D16]/8 dark:border-white/[0.06]">
+              <span className="mono text-[9px] uppercase tracking-[0.12em] text-[#64748B] shrink-0">
+                {pillar.specLabel}
+              </span>
+              <span className="mono text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.06em] text-[#0B0D16] dark:text-[#E2E8F0] sm:text-right">
+                {pillar.specValue}
+              </span>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {/* Sovereign Thesis Closing Bar */}
+      <div className="mt-6 sm:mt-8 surface-obsidian rounded-2xl p-5 sm:p-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+        <div className="flex items-start sm:items-center gap-4">
+          <span
+            aria-hidden="true"
+            className="w-0.5 h-10 rounded-full bg-gradient-to-b from-[#A855F7] to-[#38BDF8] shrink-0"
+          />
+          <p className="font-editorial italic text-xl sm:text-2xl text-[#0B0D16] dark:text-[#F5F7FA] leading-snug">
+            "We do not ship chat wrappers. We compile sovereign operating systems."
+          </p>
         </div>
+
+        <button
+          type="button"
+          onClick={onOpenVision}
+          className="btn-ghost-obsidian inline-flex items-center gap-2.5 px-5 py-3 rounded-xl text-[13.5px] sm:text-[14px] font-medium whitespace-nowrap cursor-pointer shrink-0"
+        >
+          <span>Read the Sovereign Thesis</span>
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+            className="shrink-0"
+          >
+            <path
+              d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
       </div>
     </section>
   );
