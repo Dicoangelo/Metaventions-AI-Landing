@@ -1,13 +1,27 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 interface MissionProps {
   onOpenVision: () => void;
 }
 
-const CONSTRAINT_PILLARS = [
+type MissionIconId = 'flow' | 'immune' | 'kernel';
+
+interface ConstraintPillar {
+  kicker: string;
+  stage: string;
+  icon: MissionIconId;
+  accentVar: string;
+  title: string;
+  body: string;
+  specLabel: string;
+  specValue: string;
+}
+
+const CONSTRAINT_PILLARS: ConstraintPillar[] = [
   {
     kicker: '01 // THE COMPUTE TRAP',
     stage: 'PROBLEM',
+    icon: 'flow',
     accentVar: 'var(--accent-cyan)',
     title: 'Beyond the prompt window.',
     body: 'Raw intelligence commoditized. Multi-agent failures now happen outside the prompt: handoff drift, context rot, and unprivileged self-review.',
@@ -17,6 +31,7 @@ const CONSTRAINT_PILLARS = [
   {
     kicker: '02 // IMMUNE CONTROL PLANES',
     stage: 'CONSTRAINT SHIFT',
+    icon: 'immune',
     accentVar: 'var(--accent-amethyst)',
     title: 'Whole-graph deterministic contracts.',
     body: 'Instead of trusting loose prompt chains, Metaventions AI compiles whole-graph contracts with blast-radius gates, Hurst and MAST circuit breakers, and Darwin-Immune hazard scanning.',
@@ -26,6 +41,7 @@ const CONSTRAINT_PILLARS = [
   {
     kicker: '03 // COGNITIVE EQUITY',
     stage: 'PROOF',
+    icon: 'kernel',
     accentVar: 'var(--accent-teal)',
     title: 'Local cryptographic ownership.',
     body: 'Every research trail, audit receipt, and execution decision belongs to you locally, pinned by SHA-256 with zero vendor lock-in.',
@@ -56,6 +72,21 @@ const STACK_LAYERS = [
 ];
 
 const Mission: React.FC<MissionProps> = ({ onOpenVision }) => {
+  const [activePillarKicker, setActivePillarKicker] = useState<string | null>(null);
+  const [failedAnimatedIcons, setFailedAnimatedIcons] = useState<Record<string, boolean>>({});
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (event: MediaQueryListEvent) => setPrefersReducedMotion(event.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, []);
+
   return (
     <section id="mission" className="section-shell relative overflow-hidden">
       {/* Structural Vertical Hairline Planes (895bc12 architectural DNA) */}
@@ -179,58 +210,100 @@ const Mission: React.FC<MissionProps> = ({ onOpenVision }) => {
 
       {/* Bottom Band: 3-Pillar Theory of Constraints Narrative */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6 relative z-10">
-        {CONSTRAINT_PILLARS.map((pillar) => (
-          <article
-            key={pillar.kicker}
-            className="plane-card group rounded-[3px] p-6 flex flex-col justify-between gap-6 relative overflow-hidden hover:-translate-y-0.5"
-          >
-            {/* Silky left architectural refraction beam */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-0 w-[2px] h-full opacity-75 group-hover:opacity-100 transition-opacity duration-300"
-              style={{ backgroundColor: pillar.accentVar }}
-            />
+        {CONSTRAINT_PILLARS.map((pillar) => {
+          const isActive = activePillarKicker === pillar.kicker;
+          const useAnimatedIcon =
+            isActive && !prefersReducedMotion && !failedAnimatedIcons[pillar.icon];
+          const iconSrc = useAnimatedIcon
+            ? `/black-amethyst/icons/animated/${pillar.icon}.webp`
+            : `/black-amethyst/icons/${pillar.icon}.webp`;
 
-            <div>
-              {/* Header Kicker + Stage Tag (no mid-word wrap on 390px, aligned on 1440px) */}
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-                <span className="inline-flex items-center gap-2 min-w-0">
+          return (
+            <article
+              key={pillar.kicker}
+              tabIndex={0}
+              onMouseEnter={() => setActivePillarKicker(pillar.kicker)}
+              onMouseLeave={() =>
+                setActivePillarKicker((prev) => (prev === pillar.kicker ? null : prev))
+              }
+              onFocus={() => setActivePillarKicker(pillar.kicker)}
+              onBlur={() =>
+                setActivePillarKicker((prev) => (prev === pillar.kicker ? null : prev))
+              }
+              className="plane-card group rounded-[3px] p-6 flex flex-col justify-between gap-6 relative overflow-hidden hover:-translate-y-0.5 focus-visible:outline-none focus-visible:border-[var(--border-accent)]"
+            >
+              {/* Silky left architectural refraction beam */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-0 w-[2px] h-full opacity-75 group-hover:opacity-100 transition-opacity duration-300"
+                style={{ backgroundColor: pillar.accentVar }}
+              />
+
+              <div>
+                {/* Fixed-height 28px Sculpted Icon Tile + Stage Plate (aligned H3 baseline across 1440px, zero truncation on 390px) */}
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <div
+                    className="amethyst-icon-tile rounded-[3px] shrink-0"
+                    style={{ width: 28, height: 28 }}
+                  >
+                    <img
+                      src={iconSrc}
+                      alt=""
+                      aria-hidden="true"
+                      width={28}
+                      height={28}
+                      loading="lazy"
+                      decoding="async"
+                      onError={() => {
+                        if (useAnimatedIcon) {
+                          setFailedAnimatedIcons((prev) =>
+                            prev[pillar.icon] ? prev : { ...prev, [pillar.icon]: true }
+                          );
+                        }
+                      }}
+                      className="amethyst-icon-img select-none"
+                    />
+                  </div>
+                  <span className="plane-inset rounded-sm px-2 py-0.5 mono text-[8.5px] font-bold uppercase tracking-[0.12em] text-[var(--ink-secondary)] whitespace-nowrap shrink-0">
+                    {pillar.stage}
+                  </span>
+                </div>
+
+                {/* Single-line Architectural Kicker */}
+                <div className="flex items-center gap-2 mb-3">
                   <span
                     aria-hidden="true"
                     className="w-3 h-[1.5px] shrink-0"
                     style={{ backgroundColor: pillar.accentVar }}
                   />
                   <span
-                    className="mono text-[9.5px] xl:text-[10px] font-bold uppercase tracking-[0.1em]"
+                    className="mono text-[9.5px] xl:text-[10px] font-bold uppercase tracking-[0.1em] leading-none"
                     style={{ color: pillar.accentVar }}
                   >
                     {pillar.kicker}
                   </span>
-                </span>
-                <span className="plane-inset rounded-sm px-2 py-0.5 mono text-[8.5px] font-bold uppercase tracking-[0.12em] text-[var(--ink-secondary)] whitespace-nowrap shrink-0">
-                  {pillar.stage}
-                </span>
+                </div>
+
+                <h3 className="text-[22px] sm:text-[24px] font-black tracking-[-0.03em] leading-[1.12] text-[var(--ink-primary)] mb-3">
+                  {pillar.title}
+                </h3>
+
+                <p className="text-[14px] sm:text-[14.5px] leading-[1.65] text-[var(--ink-secondary)]">
+                  {pillar.body}
+                </p>
               </div>
 
-              <h3 className="text-[22px] sm:text-[24px] font-black tracking-[-0.03em] leading-[1.12] text-[var(--ink-primary)] mb-3">
-                {pillar.title}
-              </h3>
-
-              <p className="text-[14px] sm:text-[14.5px] leading-[1.65] text-[var(--ink-secondary)]">
-                {pillar.body}
-              </p>
-            </div>
-
-            <div className="plane-inset rounded-sm px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2">
-              <span className="mono text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)] shrink-0">
-                {pillar.specLabel}
-              </span>
-              <span className="mono text-[9.5px] font-bold uppercase tracking-[0.08em] text-[var(--ink-primary)] sm:text-right break-words">
-                {pillar.specValue}
-              </span>
-            </div>
-          </article>
-        ))}
+              <div className="plane-inset rounded-sm px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2">
+                <span className="mono text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)] shrink-0">
+                  {pillar.specLabel}
+                </span>
+                <span className="mono text-[9.5px] font-bold uppercase tracking-[0.08em] text-[var(--ink-primary)] sm:text-right break-words">
+                  {pillar.specValue}
+                </span>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

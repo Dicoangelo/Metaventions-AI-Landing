@@ -11,11 +11,24 @@ interface SignUpModalProps {
 const SignUpModal: React.FC<SignUpModalProps> = ({ isOpen, onClose }) => {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success'>('idle');
   const [error, setError] = useState<string | null>(null);
+  const [headerAnimFailed, setHeaderAnimFailed] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
   const modalRef = useModalA11y(isOpen, onClose);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [organization, setOrganization] = useState('');
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (event: MediaQueryListEvent) => setPrefersReducedMotion(event.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, []);
 
   useEffect(() => {
     if (isOpen) {
@@ -25,6 +38,11 @@ const SignUpModal: React.FC<SignUpModalProps> = ({ isOpen, onClose }) => {
   }, [isOpen]);
 
   if (!isOpen) return null;
+
+  const useAnimatedHeader = !prefersReducedMotion && !headerAnimFailed;
+  const headerIconSrc = useAnimatedHeader
+    ? '/black-amethyst/icons/animated/orchestrator.webp'
+    : '/black-amethyst/icons/orchestrator.webp';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -114,10 +132,29 @@ const SignUpModal: React.FC<SignUpModalProps> = ({ isOpen, onClose }) => {
         ) : (
           <div>
             <div className="mb-7 pr-10">
-              <span className="arch-kicker rounded-sm inline-flex items-center gap-2.5 mb-3.5">
-                <span className="arch-dash" aria-hidden="true" />
-                EARLY ACCESS // OPERATOR QUEUE
-              </span>
+              <div className="flex items-center gap-2.5 sm:gap-3 mb-3.5">
+                <span
+                  className="amethyst-icon-tile rounded-[3px] shrink-0"
+                  style={{ width: 34, height: 34 }}
+                >
+                  <img
+                    src={headerIconSrc}
+                    alt=""
+                    aria-hidden="true"
+                    width={34}
+                    height={34}
+                    decoding="async"
+                    onError={() => {
+                      if (useAnimatedHeader) setHeaderAnimFailed(true);
+                    }}
+                    className="amethyst-icon-img select-none"
+                  />
+                </span>
+                <span className="arch-kicker rounded-sm inline-flex items-center gap-1.5 sm:gap-2 !px-2 sm:!px-3 !text-[8.5px] sm:!text-[10px] !tracking-[0.06em] sm:!tracking-[0.15em] min-w-0 whitespace-nowrap">
+                  <span className="arch-dash !w-2.5 sm:!w-4" aria-hidden="true" />
+                  <span>EARLY ACCESS // OPERATOR QUEUE</span>
+                </span>
+              </div>
               <h2 className="font-black tracking-tighter text-3xl sm:text-4xl text-[var(--ink-primary)] leading-[1.02] mb-2">
                 Request Architecture <span className="sovereign-spectrum">Access.</span>
               </h2>

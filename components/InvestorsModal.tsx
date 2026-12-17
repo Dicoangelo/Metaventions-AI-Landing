@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useModalA11y } from '../hooks/useModalA11y';
 
 interface InvestorsModalProps {
@@ -10,8 +10,26 @@ interface InvestorsModalProps {
 
 const InvestorsModal: React.FC<InvestorsModalProps> = ({ isOpen, onClose, onOpenContact }) => {
   const modalRef = useModalA11y(isOpen, onClose);
+  const [headerAnimFailed, setHeaderAnimFailed] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (event: MediaQueryListEvent) => setPrefersReducedMotion(event.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, []);
 
   if (!isOpen) return null;
+
+  const useAnimatedHeader = !prefersReducedMotion && !headerAnimFailed;
+  const headerIconSrc = useAnimatedHeader
+    ? '/black-amethyst/icons/animated/ventures.webp'
+    : '/black-amethyst/icons/ventures.webp';
 
   return (
     <div
@@ -48,21 +66,32 @@ const InvestorsModal: React.FC<InvestorsModalProps> = ({ isOpen, onClose, onOpen
           </svg>
         </button>
 
-        {/* Header */}
+        {/* Header with 34px Sculpted Ventures Emblem */}
         <div className="mb-8 text-center flex flex-col items-center pt-1">
-          <div className="arch-kicker rounded-sm inline-flex items-center gap-2.5 border-[#8B6214]/35 dark:border-[#E2C27E]/35 mb-4">
-            <span className="amethyst-icon-tile w-5 h-5 rounded-sm shrink-0">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 mb-4 px-8 sm:px-12">
+            <span
+              className="amethyst-icon-tile rounded-[3px] shrink-0 border-[#8B6214]/45 dark:border-[#E2C27E]/40"
+              style={{ width: 34, height: 34 }}
+            >
               <img
-                src="/black-amethyst/icons/ventures.webp"
+                src={headerIconSrc}
                 alt=""
                 aria-hidden="true"
-                className="amethyst-icon-img"
+                width={34}
+                height={34}
+                decoding="async"
+                onError={() => {
+                  if (useAnimatedHeader) setHeaderAnimFailed(true);
+                }}
+                className="amethyst-icon-img select-none"
               />
             </span>
-            <span className="w-4 h-[1px] bg-[var(--accent-gold)] shrink-0" aria-hidden="true" />
-            <span className="mono text-[10px] font-semibold tracking-[0.22em] text-[var(--accent-gold)] uppercase">
-              STRATEGIC PARTNERS // SOVEREIGN TIER
-            </span>
+            <div className="arch-kicker rounded-sm inline-flex items-center gap-2.5 border-[#8B6214]/35 dark:border-[#E2C27E]/35">
+              <span className="w-4 h-[1px] bg-[var(--accent-gold)] shrink-0" aria-hidden="true" />
+              <span className="mono text-[10px] font-semibold tracking-[0.22em] text-[var(--accent-gold)] uppercase">
+                STRATEGIC PARTNERS // SOVEREIGN TIER
+              </span>
+            </div>
           </div>
 
           <h2 className="font-black tracking-tighter text-3xl sm:text-5xl text-[var(--ink-primary)] leading-[1.02]">

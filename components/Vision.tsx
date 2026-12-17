@@ -1,13 +1,25 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 interface VisionProps {
   onOpenSignUp?: () => void;
   onOpenVisionModal?: () => void;
 }
 
-const PRINCIPLES = [
+type PrincipleIconId = 'control-plane' | 'graph' | 'ventures';
+
+interface SovereignPrinciple {
+  code: string;
+  icon: PrincipleIconId;
+  label: string;
+  title: string;
+  accentVar: string;
+  body: string;
+}
+
+const PRINCIPLES: SovereignPrinciple[] = [
   {
     code: '01',
+    icon: 'control-plane',
     label: 'HUMAN AGENCY',
     title: 'Architected Over Prompted',
     accentVar: 'var(--accent-amethyst)',
@@ -15,6 +27,7 @@ const PRINCIPLES = [
   },
   {
     code: '02',
+    icon: 'graph',
     label: 'IMMUNE INTEGRITY',
     title: 'Verified Before Execution',
     accentVar: 'var(--accent-cyan)',
@@ -22,6 +35,7 @@ const PRINCIPLES = [
   },
   {
     code: '03',
+    icon: 'ventures',
     label: 'COGNITIVE EQUITY',
     title: 'Owned Locally, Proven Offline',
     accentVar: 'var(--accent-teal)',
@@ -30,6 +44,21 @@ const PRINCIPLES = [
 ];
 
 const Vision: React.FC<VisionProps> = ({ onOpenSignUp, onOpenVisionModal }) => {
+  const [activeCode, setActiveCode] = useState<string | null>(null);
+  const [failedAnimatedIcons, setFailedAnimatedIcons] = useState<Record<string, boolean>>({});
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (event: MediaQueryListEvent) => setPrefersReducedMotion(event.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, []);
+
   return (
     <section id="vision" className="section-shell relative">
       {/* Sharp-Edged Architectural Monolith Slab */}
@@ -116,29 +145,74 @@ const Vision: React.FC<VisionProps> = ({ onOpenSignUp, onOpenVisionModal }) => {
         {/* 3-Column Sovereign Principles Matrix */}
         <div className="relative z-10 border-t border-[var(--border-hairline)] bg-[var(--plane-inset)]">
           <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border-hairline)]">
-            {PRINCIPLES.map((item) => (
-              <div key={item.code} className="p-6 sm:p-8 lg:p-9 text-left relative">
-                <div className="flex items-center gap-2.5 mb-3.5">
-                  <span
-                    aria-hidden="true"
-                    className="w-5 h-[2px] shrink-0"
-                    style={{ backgroundColor: item.accentVar }}
-                  />
-                  <span
-                    className="mono metric-tabular text-[10px] font-bold tracking-[0.2em] uppercase"
-                    style={{ color: item.accentVar }}
-                  >
-                    {item.code} // {item.label}
-                  </span>
+            {PRINCIPLES.map((item) => {
+              const isActive = activeCode === item.code;
+              const useAnimatedIcon =
+                isActive && !prefersReducedMotion && !failedAnimatedIcons[item.icon];
+              const iconSrc = useAnimatedIcon
+                ? `/black-amethyst/icons/animated/${item.icon}.webp`
+                : `/black-amethyst/icons/${item.icon}.webp`;
+
+              return (
+                <div
+                  key={item.code}
+                  tabIndex={0}
+                  onMouseEnter={() => setActiveCode(item.code)}
+                  onMouseLeave={() =>
+                    setActiveCode((prev) => (prev === item.code ? null : prev))
+                  }
+                  onFocus={() => setActiveCode(item.code)}
+                  onBlur={() =>
+                    setActiveCode((prev) => (prev === item.code ? null : prev))
+                  }
+                  className="group p-6 sm:p-8 lg:p-9 text-left relative transition-colors duration-200 hover:bg-[var(--plane-elevated)]/40 focus-visible:bg-[var(--plane-elevated)]/40 focus-visible:outline-none"
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <div
+                      className="amethyst-icon-tile rounded-[3px] shrink-0"
+                      style={{ width: 26, height: 26 }}
+                    >
+                      <img
+                        src={iconSrc}
+                        alt=""
+                        aria-hidden="true"
+                        width={26}
+                        height={26}
+                        loading="lazy"
+                        decoding="async"
+                        onError={() => {
+                          if (useAnimatedIcon) {
+                            setFailedAnimatedIcons((prev) =>
+                              prev[item.icon] ? prev : { ...prev, [item.icon]: true }
+                            );
+                          }
+                        }}
+                        className="amethyst-icon-img select-none"
+                      />
+                    </div>
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span
+                        aria-hidden="true"
+                        className="w-3.5 h-[1.5px] shrink-0"
+                        style={{ backgroundColor: item.accentVar }}
+                      />
+                      <span
+                        className="mono metric-tabular text-[9.5px] lg:text-[10px] font-bold tracking-[0.15em] lg:tracking-[0.18em] uppercase"
+                        style={{ color: item.accentVar }}
+                      >
+                        {item.code} // {item.label}
+                      </span>
+                    </div>
+                  </div>
+                  <h3 className="text-xl sm:text-[22px] font-extrabold leading-tight tracking-[-0.025em] text-[var(--ink-primary)] mb-2.5">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    {item.body}
+                  </p>
                 </div>
-                <h3 className="text-xl sm:text-[22px] font-extrabold leading-tight tracking-[-0.025em] text-[var(--ink-primary)] mb-2.5">
-                  {item.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                  {item.body}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useModalA11y } from '../hooks/useModalA11y';
 
 interface VisionModalProps {
@@ -8,32 +8,42 @@ interface VisionModalProps {
   isDarkMode?: boolean;
 }
 
-const PILLARS = [
+type VisionPillarIconId = 'control-plane' | 'horizon' | 'immune' | 'orchestrator';
+
+interface VisionPillar {
+  idx: string;
+  title: string;
+  iconKey: VisionPillarIconId;
+  accentVar: string;
+  body: string;
+}
+
+const PILLARS: VisionPillar[] = [
   {
     idx: '01',
     title: 'Human Agency',
-    icon: '/black-amethyst/icons/control-plane.webp',
+    iconKey: 'control-plane',
     accentVar: 'var(--accent-amethyst)',
     body: 'Autonomous fleets operate under explicit operator authority. Every execution stage is inspectable, scope-fenced, and gated by human approval before irreversible action.',
   },
   {
     idx: '02',
     title: 'Cognitive Equity',
-    icon: '/black-amethyst/icons/horizon.webp',
+    iconKey: 'horizon',
     accentVar: 'var(--accent-cyan)',
     body: 'Your memory, research lineage, and audit receipts compound on infrastructure you own. Local-first storage and SHA-256 provenance eliminate quiet vendor lock-in.',
   },
   {
     idx: '03',
     title: 'Privileged Verification',
-    icon: '/black-amethyst/icons/immune.webp',
+    iconKey: 'immune',
     accentVar: 'var(--accent-teal)',
     body: 'Unprivileged model self-review echoes shared blind spots. Real reliability requires external ground truth, immune hazard scanning, and deterministic circuit breakers.',
   },
   {
     idx: '04',
     title: 'Deterministic Choreography',
-    icon: '/black-amethyst/icons/orchestrator.webp',
+    iconKey: 'orchestrator',
     accentVar: 'var(--accent-gold)',
     body: 'Loose prompt loops fracture at multi-agent scale. Whole-graph DAG contracts and hot-swappable specialist nodes turn shifting intent into reproducible systems.',
   },
@@ -62,8 +72,28 @@ const HORIZON = [
 
 const VisionModal: React.FC<VisionModalProps> = ({ isOpen, onClose, onOpenSignUp }) => {
   const modalRef = useModalA11y(isOpen, onClose);
+  const [headerAnimFailed, setHeaderAnimFailed] = useState(false);
+  const [activePillarIdx, setActivePillarIdx] = useState<string | null>(null);
+  const [failedPillarIcons, setFailedPillarIcons] = useState<Record<string, boolean>>({});
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (event: MediaQueryListEvent) => setPrefersReducedMotion(event.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, []);
 
   if (!isOpen) return null;
+
+  const useAnimatedHeader = !prefersReducedMotion && !headerAnimFailed;
+  const headerIconSrc = useAnimatedHeader
+    ? '/black-amethyst/icons/animated/synthesis.webp'
+    : '/black-amethyst/icons/synthesis.webp';
 
   return (
     <div
@@ -97,19 +127,30 @@ const VisionModal: React.FC<VisionModalProps> = ({ isOpen, onClose, onOpenSignUp
           </svg>
         </button>
 
-        {/* Header with Sculpted Emblem */}
+        {/* Header with 34px Sculpted Synthesis Emblem */}
         <div className="flex flex-col items-center text-center mb-8 sm:mb-10 pt-2">
-          <div className="arch-kicker rounded-sm inline-flex items-center gap-2.5 mb-5">
-            <span className="amethyst-icon-tile w-5 h-5 rounded-sm shrink-0">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 mb-5 px-8 sm:px-12">
+            <span
+              className="amethyst-icon-tile rounded-[3px] shrink-0"
+              style={{ width: 34, height: 34 }}
+            >
               <img
-                src="/black-amethyst/icons/conductor.webp"
+                src={headerIconSrc}
                 alt=""
                 aria-hidden="true"
-                className="amethyst-icon-img"
+                width={34}
+                height={34}
+                decoding="async"
+                onError={() => {
+                  if (useAnimatedHeader) setHeaderAnimFailed(true);
+                }}
+                className="amethyst-icon-img select-none"
               />
             </span>
-            <span className="arch-dash" aria-hidden="true" />
-            <span>SOVEREIGN THESIS // EST. 2025</span>
+            <div className="arch-kicker rounded-sm inline-flex items-center gap-2.5">
+              <span className="arch-dash" aria-hidden="true" />
+              <span>SOVEREIGN THESIS // EST. 2025</span>
+            </div>
           </div>
 
           <h2 className="font-black tracking-tighter text-4xl sm:text-5xl lg:text-[54px] text-[var(--ink-primary)] leading-[0.98] mb-4">
@@ -123,42 +164,71 @@ const VisionModal: React.FC<VisionModalProps> = ({ isOpen, onClose, onOpenSignUp
 
         {/* 4 Sovereign Pillars */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-          {PILLARS.map((pillar) => (
-            <div
-              key={pillar.idx}
-              className="group plane-card rounded-sm p-5 sm:p-6 transition-colors"
-            >
-              <div className="flex items-center gap-3 mb-3.5">
-                <span className="amethyst-icon-tile w-9 h-9 rounded-sm shrink-0">
-                  <img
-                    src={pillar.icon}
-                    alt=""
-                    aria-hidden="true"
-                    className="amethyst-icon-img"
-                  />
-                </span>
-                <div className="flex items-center gap-2 min-w-0">
-                  <span
-                    className="w-4 h-[1px] shrink-0"
-                    style={{ backgroundColor: pillar.accentVar }}
-                    aria-hidden="true"
-                  />
-                  <span
-                    className="mono text-[10px] font-semibold tracking-[0.2em] uppercase"
-                    style={{ color: pillar.accentVar }}
-                  >
-                    AXIOM {pillar.idx}
+          {PILLARS.map((pillar) => {
+            const isActive = activePillarIdx === pillar.idx;
+            const useAnimatedPillar =
+              isActive && !prefersReducedMotion && !failedPillarIcons[pillar.iconKey];
+            const pillarIconSrc = useAnimatedPillar
+              ? `/black-amethyst/icons/animated/${pillar.iconKey}.webp`
+              : `/black-amethyst/icons/${pillar.iconKey}.webp`;
+
+            return (
+              <div
+                key={pillar.idx}
+                tabIndex={0}
+                onMouseEnter={() => setActivePillarIdx(pillar.idx)}
+                onMouseLeave={() =>
+                  setActivePillarIdx((prev) => (prev === pillar.idx ? null : prev))
+                }
+                onFocus={() => setActivePillarIdx(pillar.idx)}
+                onBlur={() =>
+                  setActivePillarIdx((prev) => (prev === pillar.idx ? null : prev))
+                }
+                className="group plane-card rounded-sm p-5 sm:p-6 transition-colors focus-visible:outline-none focus-visible:border-[var(--border-accent)]"
+              >
+                <div className="flex items-center gap-3 mb-3.5">
+                  <span className="amethyst-icon-tile w-9 h-9 rounded-sm shrink-0">
+                    <img
+                      src={pillarIconSrc}
+                      alt=""
+                      aria-hidden="true"
+                      width={36}
+                      height={36}
+                      loading="lazy"
+                      decoding="async"
+                      onError={() => {
+                        if (useAnimatedPillar) {
+                          setFailedPillarIcons((prev) =>
+                            prev[pillar.iconKey] ? prev : { ...prev, [pillar.iconKey]: true }
+                          );
+                        }
+                      }}
+                      className="amethyst-icon-img select-none"
+                    />
                   </span>
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span
+                      className="w-4 h-[1px] shrink-0"
+                      style={{ backgroundColor: pillar.accentVar }}
+                      aria-hidden="true"
+                    />
+                    <span
+                      className="mono text-[10px] font-semibold tracking-[0.2em] uppercase"
+                      style={{ color: pillar.accentVar }}
+                    >
+                      AXIOM {pillar.idx}
+                    </span>
+                  </div>
                 </div>
+                <h3 className="font-extrabold tracking-tight text-xl text-[var(--ink-primary)] leading-snug mb-2">
+                  {pillar.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
+                  {pillar.body}
+                </p>
               </div>
-              <h3 className="font-extrabold tracking-tight text-xl text-[var(--ink-primary)] leading-snug mb-2">
-                {pillar.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
-                {pillar.body}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Architectural Horizon (2025 - 2027) */}
