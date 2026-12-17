@@ -3,32 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#050508">
+    <meta name="theme-color" content="#05070D">
     <title>Metaventions AI | Architected Intelligence</title>
     <meta name="description" content="Metaventions AI builds sovereign multi-agent control planes, immune verification harnesses, and frontier constraint-architecture dispatches. Architected intelligence with zero vendor lock-in.">
     <link rel="canonical" href="https://www.metaventionsai.com/">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="apple-touch-icon" href="/black-amethyst/crest.webp">
 
-    <!-- Prevent light-mode flash: default to Black Amethyst dark unless light is explicitly stored -->
+    <!-- Pre-paint polarity guard: default to Black Amethyst obsidian unless light is explicitly stored -->
     <script>
       (function () {
         try {
           var stored = localStorage.getItem('metaventions_theme');
           var isDark = stored !== 'light';
           var root = document.documentElement;
+          var meta = document.querySelector('meta[name="theme-color"]');
           if (isDark) {
             root.classList.add('dark');
-            root.style.backgroundColor = '#050508';
+            root.style.backgroundColor = '#05070D';
             root.style.colorScheme = 'dark';
+            if (meta) meta.setAttribute('content', '#05070D');
           } else {
             root.classList.remove('dark');
-            root.style.backgroundColor = '#F8F9FC';
+            root.style.backgroundColor = '#F4F5F9';
             root.style.colorScheme = 'light';
+            if (meta) meta.setAttribute('content', '#F4F5F9');
           }
         } catch (e) {
           document.documentElement.classList.add('dark');
-          document.documentElement.style.backgroundColor = '#050508';
+          document.documentElement.style.backgroundColor = '#05070D';
           document.documentElement.style.colorScheme = 'dark';
         }
       })();
@@ -96,12 +99,12 @@
     }
     </script>
 
-    <!-- Flagship Typography: Instrument Serif + Inter + JetBrains Mono -->
+    <!-- Precision Architectural Typography: Inter (300..900) + JetBrains Mono (400..800) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..900&family=JetBrains+Mono:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..900&family=JetBrains+Mono:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 </head>
-<body class="dark">
+<body>
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
 </body>

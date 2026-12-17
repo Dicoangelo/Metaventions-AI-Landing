@@ -5,14 +5,17 @@ interface BlackAmethystShowcaseProps {
   onOpenSettings?: () => void;
 }
 
+type SurfaceIconId = 'orchestrator' | 'control-plane' | 'horizon';
+
 interface LiveSurface {
   id: string;
+  icon: SurfaceIconId;
   tag: string;
   title: string;
   image: string;
   imageAlt: string;
   objectPosition: string;
-  metrics: { label: string; tone?: 'amethyst' | 'cyan' | 'emerald' }[];
+  metrics: { label: string; tone?: 'amethyst' | 'cyan' | 'teal' }[];
   summary: string;
   ctaLabel: string;
   href: string;
@@ -47,22 +50,15 @@ interface ApiHorizonArticle {
 const STUDIO_SCORE_URL =
   'https://horizon.metaventionsai.com/horizon/media/2026-12-16-privileged-verification-immune-harness/score.mp3';
 
-const PORTRAITS = {
-  obsidian: {
-    label: 'Obsidian',
-    video: '/black-amethyst/dico-obsidian-loop.mp4',
-    poster: '/black-amethyst/dico-obsidian-poster.webp',
-  },
-  neon: {
-    label: 'Neon',
-    video: '/black-amethyst/dico-neon-loop.mp4',
-    poster: '/black-amethyst/dico-neon-poster.webp',
-  },
+const FOUNDER_PORTRAIT = {
+  video: '/black-amethyst/dico-obsidian-loop.mp4',
+  poster: '/black-amethyst/dico-obsidian-poster.webp',
 };
 
 const LIVE_SURFACES: LiveSurface[] = [
   {
     id: 'orchestrator',
+    icon: 'orchestrator',
     tag: 'SURFACE 01 // ORCHESTRATOR',
     title: '8-Node Swappable Orchestrator',
     image: '/black-amethyst/orchestrator-hero.webp',
@@ -80,6 +76,7 @@ const LIVE_SURFACES: LiveSurface[] = [
   },
   {
     id: 'hq',
+    icon: 'control-plane',
     tag: 'SURFACE 02 // CONTROL PLANE',
     title: 'Convergence Conductor HQ',
     image: '/black-amethyst/hq-hero.webp',
@@ -87,7 +84,7 @@ const LIVE_SURFACES: LiveSurface[] = [
       'Monolithic faceted matte-black obsidian prism refracting royal amethyst and optical cyan planes',
     objectPosition: 'object-[85%_50%]',
     metrics: [
-      { label: '-60.11% TOKENS', tone: 'emerald' },
+      { label: '-60.11% TOKENS', tone: 'teal' },
       { label: 'R0 → 0.00', tone: 'cyan' },
       { label: '5/5 IMMUNE', tone: 'amethyst' },
     ],
@@ -98,6 +95,7 @@ const LIVE_SURFACES: LiveSurface[] = [
   },
   {
     id: 'horizon',
+    icon: 'horizon',
     tag: 'SURFACE 03 // DISPATCHES',
     title: 'The Convergence Horizon',
     image: '/black-amethyst/horizon-issue3.webp',
@@ -106,7 +104,7 @@ const LIVE_SURFACES: LiveSurface[] = [
     objectPosition: 'object-center',
     metrics: [
       { label: '13-FEED RADAR', tone: 'cyan' },
-      { label: 'IMMUNE GATE 10/10', tone: 'emerald' },
+      { label: 'IMMUNE GATE 10/10', tone: 'teal' },
     ],
     summary:
       'Daily frontier constraint-architecture dispatches backed by a 13-feed SHA-256 signal radar, primary arXiv citations, and working proof receipts.',
@@ -206,8 +204,21 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
 
   const [dispatches, setDispatches] = useState<HorizonDispatch[]>(FALLBACK_DISPATCHES);
   const [isLiveHydrated, setIsLiveHydrated] = useState<boolean>(false);
-  const [portraitStyle, setPortraitStyle] = useState<'obsidian' | 'neon'>('obsidian');
   const [isThemePlaying, setIsThemePlaying] = useState<boolean>(false);
+  const [hoveredSurfaceId, setHoveredSurfaceId] = useState<string | null>(null);
+  const [failedAnimatedIcons, setFailedAnimatedIcons] = useState<Record<string, boolean>>({});
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (event: MediaQueryListEvent) => setPrefersReducedMotion(event.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, []);
 
   // Hydrate live Convergence Horizon dispatches with instant static fallback
   useEffect(() => {
@@ -286,8 +297,6 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
     }
   };
 
-  const activePortrait = PORTRAITS[portraitStyle];
-
   return (
     <section
       id="showcase"
@@ -305,24 +314,22 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
       />
 
       {/* Section Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12 pb-8 border-b border-[#0B0D16]/[0.09] dark:border-white/[0.09]">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12 pb-8 border-b border-[var(--border-hairline)]">
         <div className="max-w-3xl">
-          <div className="eyebrow-mono mb-4">
-            <span className="status-dot-live" aria-hidden="true" />
+          <div className="arch-kicker mb-4">
+            <span className="arch-dash" aria-hidden="true" />
             <span>02 // LIVE OPERATING SURFACES</span>
           </div>
 
           <h2
             id="live-surfaces-heading"
-            className="font-editorial font-normal text-4xl sm:text-5xl lg:text-[56px] leading-[1.06] tracking-[-0.02em] text-[#0B0D16] dark:text-[#F5F7FA]"
+            className="text-4xl sm:text-5xl lg:text-[54px] font-black leading-[1.0] tracking-[-0.035em] text-[var(--ink-primary)]"
           >
             Not slideware.{' '}
-            <span className="italic text-[#7B2CFF] dark:text-[#D8B4FE]">
-              Three live sovereign surfaces.
-            </span>
+            <span className="sovereign-spectrum">Three live sovereign surfaces.</span>
           </h2>
 
-          <p className="mt-4 text-[15px] sm:text-base text-[#334155] dark:text-[#CBD5E1] leading-relaxed max-w-2xl">
+          <p className="mt-4 text-[15px] sm:text-base text-[var(--ink-secondary)] leading-relaxed max-w-2xl">
             Inspect the production orchestrator, verify deterministic immune proofs in real time, and
             read daily constraint-architecture dispatches backed by SHA-256 receipts.
           </p>
@@ -330,9 +337,9 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
 
         {/* Right Telemetry Posture + Subtle Backdrop Control */}
         <div className="flex flex-wrap lg:flex-col items-start lg:items-end gap-2.5 shrink-0">
-          <div className="surface-inset inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl">
-            <span className="status-dot-live" aria-hidden="true" />
-            <span className="mono metric-tabular text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0B0D16] dark:text-[#F5F7FA]">
+          <div className="plane-inset inline-flex items-center gap-2.5 px-3.5 py-2 rounded-sm border-l-2 border-l-[var(--accent-cyan)]">
+            <span className="arch-tick" aria-hidden="true" />
+            <span className="mono metric-tabular text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--ink-primary)]">
               DUAL-CLOUD PRODUCTION // SHA-256 PINNED
             </span>
           </div>
@@ -340,7 +347,7 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
             <button
               type="button"
               onClick={onOpenSettings}
-              className="mono text-[10px] font-medium uppercase tracking-[0.16em] text-[#64748B] dark:text-[#94A3B8] hover:text-[#7B2CFF] dark:hover:text-[#D8B4FE] transition-colors cursor-pointer"
+              className="mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--ink-muted)] hover:text-[var(--accent-amethyst)] transition-colors cursor-pointer"
             >
               Customize Surface Backdrop -&gt;
             </button>
@@ -350,94 +357,147 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
 
       {/* 1. Three-Surface Live Platform Showcase Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {LIVE_SURFACES.map((surface) => (
-          <article
-            key={surface.id}
-            className="specular-card rounded-2xl flex flex-col group"
-          >
-            {/* 4K-Derived Architectural Plate */}
-            <a
-              href={surface.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative aspect-[16/10] w-full bg-[#050508] overflow-hidden block border-b border-[#0B0D16]/[0.08] dark:border-white/[0.08]"
+        {LIVE_SURFACES.map((surface) => {
+          const isHovered = hoveredSurfaceId === surface.id;
+          const useAnimatedIcon =
+            isHovered && !prefersReducedMotion && !failedAnimatedIcons[surface.icon];
+          const iconSrc = useAnimatedIcon
+            ? `/black-amethyst/icons/animated/${surface.icon}.webp`
+            : `/black-amethyst/icons/${surface.icon}.webp`;
+
+          return (
+            <article
+              key={surface.id}
+              onMouseEnter={() => setHoveredSurfaceId(surface.id)}
+              onMouseLeave={() =>
+                setHoveredSurfaceId((prev) => (prev === surface.id ? null : prev))
+              }
+              onFocus={() => setHoveredSurfaceId(surface.id)}
+              onBlur={() => setHoveredSurfaceId((prev) => (prev === surface.id ? null : prev))}
+              className="plane-card glass-slab-floating rounded-sm flex flex-col group transition-transform duration-300 hover:-translate-y-0.5"
             >
-              <img
-                src={surface.image}
-                alt={surface.imageAlt}
-                loading="lazy"
-                className={`w-full h-full object-cover ${surface.objectPosition} group-hover:scale-[1.03] transition-transform duration-500 ease-out`}
-              />
-              {/* Restrained dark edge vignette for pill legibility */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#050508]/75 via-[#050508]/10 to-[#050508]/35 pointer-events-none"
-              />
-
-              {/* Top-left Surface Tag */}
-              <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#050508]/80 backdrop-blur-md border border-white/15">
-                <span
-                  aria-hidden="true"
-                  className="w-1.5 h-1.5 rounded-full bg-[#10B981] shadow-[0_0_8px_rgba(16,185,129,0.9)]"
+              {/* 4K-Derived Architectural Plate */}
+              <a
+                href={surface.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative aspect-[16/10] w-full bg-[#05070D] overflow-hidden block border-b border-[var(--border-hairline)]"
+              >
+                <img
+                  src={surface.image}
+                  alt={surface.imageAlt}
+                  loading="lazy"
+                  className={`w-full h-full object-cover ${surface.objectPosition} group-hover:scale-[1.03] transition-transform duration-500 ease-out`}
                 />
-                <span className="mono text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F5F7FA]">
-                  {surface.tag}
-                </span>
-              </div>
+                {/* Restrained dark edge vignette for technical overlay legibility */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#05070D]/80 via-[#05070D]/15 to-[#05070D]/40 pointer-events-none"
+                />
 
-              {/* Bottom-left Metric Pills */}
-              <div className="absolute bottom-3 left-3.5 right-3.5 flex flex-wrap items-center gap-1.5">
-                {surface.metrics.map((metric) => {
-                  const toneClasses =
-                    metric.tone === 'emerald'
-                      ? 'text-[#34D399] border-[#10B981]/35 bg-[#050508]/80'
-                      : metric.tone === 'cyan'
-                        ? 'text-[#38BDF8] border-[#38BDF8]/35 bg-[#050508]/80'
-                        : 'text-[#D8B4FE] border-[#A855F7]/40 bg-[#050508]/80';
-                  return (
-                    <span
-                      key={metric.label}
-                      className={`mono metric-tabular text-[9px] font-semibold uppercase tracking-[0.12em] px-2 py-0.5 rounded-md border backdrop-blur-md ${toneClasses}`}
-                    >
-                      {metric.label}
-                    </span>
-                  );
-                })}
-              </div>
-            </a>
-
-            {/* Surface Narrative & Launch CTA */}
-            <div className="p-6 flex flex-col flex-1">
-              <h3 className="font-editorial font-normal text-[28px] leading-[1.12] tracking-[-0.015em] text-[#0B0D16] dark:text-[#F5F7FA]">
-                {surface.title}
-              </h3>
-
-              <p className="mt-3 text-[14px] text-[#334155] dark:text-[#CBD5E1] leading-relaxed flex-1">
-                {surface.summary}
-              </p>
-
-              <div className="mt-6 pt-4 border-t border-[#0B0D16]/[0.08] dark:border-white/[0.08] flex items-center justify-between gap-3">
-                <a
-                  href={surface.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7B2CFF] dark:text-[#38BDF8] group-hover:text-[#0B0D16] dark:group-hover:text-[#F5F7FA] transition-colors"
-                >
-                  <span>{surface.ctaLabel}</span>
+                {/* Top-left Surface Tag (Sharp 2px Plate + Hairline Dash, Zero Dots) */}
+                <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-2 px-2.5 py-1 rounded-sm bg-[#05070D]/85 backdrop-blur-md border border-white/15">
                   <span
                     aria-hidden="true"
-                    className="transition-transform duration-200 group-hover:translate-x-0.5"
-                  >
-                    -&gt;
+                    className="w-2.5 h-[1.5px] bg-[#18E6FF] shrink-0"
+                  />
+                  <span className="mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#F5F7FA]">
+                    {surface.tag}
                   </span>
-                </a>
-                <span className="mono text-[9px] uppercase tracking-[0.14em] text-[#64748B] dark:text-[#94A3B8]">
-                  LIVE
-                </span>
+                </div>
+
+                {/* Bottom-left Metric Chips */}
+                <div className="absolute bottom-3 left-3.5 right-3.5 flex flex-wrap items-center gap-1.5">
+                  {surface.metrics.map((metric) => {
+                    const toneClasses =
+                      metric.tone === 'teal'
+                        ? 'text-[#00FFC6] border-[#00FFC6]/35 bg-[#05070D]/85'
+                        : metric.tone === 'cyan'
+                          ? 'text-[#18E6FF] border-[#18E6FF]/35 bg-[#05070D]/85'
+                          : 'text-[#D8B4FE] border-[#9D5CFF]/45 bg-[#05070D]/85';
+                    return (
+                      <span
+                        key={metric.label}
+                        className={`mono metric-tabular text-[9px] font-bold uppercase tracking-[0.12em] px-2 py-0.5 rounded-sm border backdrop-blur-md ${toneClasses}`}
+                      >
+                        {metric.label}
+                      </span>
+                    );
+                  })}
+                </div>
+              </a>
+
+              {/* Surface Narrative & Launch CTA */}
+              <div className="p-6 flex flex-col flex-1 relative">
+                {/* Crisp Left Prismatic Accent Hairline on Hover */}
+                <div
+                  aria-hidden="true"
+                  className="absolute left-0 top-6 bottom-6 w-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  style={{
+                    background:
+                      'linear-gradient(180deg, var(--accent-cyan) 0%, var(--accent-amethyst) 100%)',
+                  }}
+                />
+
+                {/* Surface Header with 28px Sculpted Black Amethyst Icon Tile */}
+                <div className="flex items-start gap-3">
+                  <div
+                    className="amethyst-icon-tile rounded-sm overflow-hidden shrink-0 flex items-center justify-center mt-0.5"
+                    style={{ width: 28, height: 28 }}
+                  >
+                    <img
+                      src={iconSrc}
+                      alt={`${surface.title} sculpted architectural emblem`}
+                      width={28}
+                      height={28}
+                      loading="lazy"
+                      decoding="async"
+                      onError={() => {
+                        if (useAnimatedIcon) {
+                          setFailedAnimatedIcons((prev) =>
+                            prev[surface.icon] ? prev : { ...prev, [surface.icon]: true }
+                          );
+                        }
+                      }}
+                      className="amethyst-icon-img w-full h-full object-cover select-none"
+                    />
+                  </div>
+                  <h3 className="text-[22px] sm:text-[24px] font-extrabold leading-[1.12] tracking-[-0.025em] text-[var(--ink-primary)] group-hover:text-[var(--accent-amethyst)] transition-colors">
+                    {surface.title}
+                  </h3>
+                </div>
+
+                <p className="mt-3 text-[14px] text-[var(--ink-secondary)] leading-relaxed flex-1">
+                  {surface.summary}
+                </p>
+
+                <div className="mt-6 pt-4 border-t border-[var(--border-hairline)] flex items-center justify-between gap-3">
+                  <a
+                    href={surface.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 mono text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent-amethyst)] group-hover:text-[var(--accent-cyan)] transition-colors"
+                  >
+                    <span>{surface.ctaLabel}</span>
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:translate-x-0.5"
+                    >
+                      -&gt;
+                    </span>
+                  </a>
+                  <span className="inline-flex items-center gap-1.5 mono text-[9px] font-bold uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+                    <span
+                      aria-hidden="true"
+                      className="w-[2px] h-2.5 bg-[var(--accent-teal)]"
+                    />
+                    LIVE
+                  </span>
+                </div>
               </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
 
       {/* 2. Interactive 8-Node Sculpted Hardware Rack */}
@@ -447,13 +507,30 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
 
       {/* 3. Live Convergence Horizon Dispatches Strip */}
       <div className="mt-8 sm:mt-10">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-[var(--border-hairline)]">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0B0D16] dark:text-[#F5F7FA]">
+            <div
+              className="amethyst-icon-tile rounded-sm overflow-hidden shrink-0 flex items-center justify-center"
+              style={{ width: 24, height: 24 }}
+            >
+              <img
+                src="/black-amethyst/icons/horizon.webp"
+                alt="The Convergence Horizon emblem"
+                width={24}
+                height={24}
+                loading="lazy"
+                decoding="async"
+                className="amethyst-icon-img w-full h-full object-cover select-none"
+              />
+            </div>
+            <span className="mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--ink-primary)]">
               THE CONVERGENCE HORIZON // RECENT DISPATCHES
             </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-[#059669]/30 dark:border-[#10B981]/30 bg-[#059669]/[0.07] dark:bg-[#10B981]/10 mono text-[9px] font-semibold uppercase tracking-[0.14em] text-[#059669] dark:text-[#10B981]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm border border-[var(--border-hairline)] bg-[var(--plane-inset)] mono text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--accent-teal)]">
+              <span
+                className="w-2 h-[1.5px] bg-[var(--accent-teal)] shrink-0"
+                aria-hidden="true"
+              />
               {isLiveHydrated ? 'LIVE API SYNC' : 'VERIFIED ARCHIVE'}
             </span>
           </div>
@@ -462,7 +539,7 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
             href="https://horizon.metaventionsai.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7B2CFF] dark:text-[#D8B4FE] hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors"
+            className="mono text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent-amethyst)] hover:text-[var(--accent-cyan)] transition-colors"
           >
             All Issues &amp; Signal Radar -&gt;
           </a>
@@ -475,39 +552,39 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
               href={`https://horizon.metaventionsai.com/horizon/${issue.slug}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="specular-card rounded-2xl p-5 sm:p-6 flex flex-col group"
+              className="plane-card glass-slab rounded-sm p-5 sm:p-6 flex flex-col group transition-transform duration-200 hover:-translate-y-0.5"
             >
               {/* Issue Number & Date */}
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="mono metric-tabular text-[10px] font-semibold uppercase tracking-[0.16em] px-2 py-0.5 rounded-md border border-[#7B2CFF]/25 dark:border-[#A855F7]/35 bg-[#7B2CFF]/[0.07] dark:bg-[#A855F7]/12 text-[#7B2CFF] dark:text-[#D8B4FE]">
+                <span className="mono metric-tabular text-[10px] font-bold uppercase tracking-[0.16em] px-2 py-0.5 rounded-sm border border-[var(--border-accent)] bg-[var(--plane-inset)] text-[var(--accent-amethyst)]">
                   ISSUE #{String(issue.issueNumber).padStart(3, '0')}
                 </span>
-                <span className="mono metric-tabular text-[10px] uppercase tracking-[0.12em] text-[#64748B] dark:text-[#94A3B8]">
+                <span className="mono metric-tabular text-[10px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
                   {issue.dateLabel}
                 </span>
               </div>
 
-              {/* Editorial Dispatch Title */}
-              <h3 className="font-editorial font-normal text-[22px] sm:text-[24px] leading-[1.16] tracking-[-0.015em] text-[#0B0D16] dark:text-[#F5F7FA] group-hover:text-[#7B2CFF] dark:group-hover:text-[#D8B4FE] transition-colors">
+              {/* Architectural Dispatch Title */}
+              <h3 className="text-[19px] sm:text-[21px] font-extrabold leading-[1.18] tracking-[-0.025em] text-[var(--ink-primary)] group-hover:text-[var(--accent-amethyst)] transition-colors">
                 {issue.title}
               </h3>
 
               {/* Snapped Bottleneck Summary */}
-              <div className="surface-inset mt-4 p-3.5 rounded-xl flex-1">
-                <div className="mono text-[9px] font-semibold uppercase tracking-[0.16em] text-[#0284C7] dark:text-[#38BDF8] mb-1.5">
+              <div className="plane-inset mt-4 p-3.5 rounded-sm border-l-2 border-l-[var(--accent-cyan)] flex-1">
+                <div className="mono text-[9px] font-bold uppercase tracking-[0.16em] text-[var(--accent-cyan)] mb-1.5">
                   SNAPPED BOTTLENECK
                 </div>
-                <p className="text-[12.5px] sm:text-[13px] text-[#334155] dark:text-[#CBD5E1] leading-relaxed">
+                <p className="text-[12.5px] sm:text-[13px] text-[var(--ink-secondary)] leading-relaxed">
                   {issue.snappedBottleneck}
                 </p>
               </div>
 
               {/* Footer Metadata & Read Link */}
-              <div className="mt-4 pt-3.5 border-t border-[#0B0D16]/[0.08] dark:border-white/[0.08] flex items-center justify-between gap-2">
-                <span className="mono metric-tabular text-[9px] uppercase tracking-[0.12em] text-[#64748B] dark:text-[#94A3B8]">
+              <div className="mt-4 pt-3.5 border-t border-[var(--border-hairline)] flex items-center justify-between gap-2">
+                <span className="mono metric-tabular text-[9px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
                   {issue.readingTimeMin} MIN · {issue.citationCount} CITES · {issue.gateStatus}
                 </span>
-                <span className="mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0284C7] dark:text-[#38BDF8] group-hover:translate-x-0.5 transition-transform">
+                <span className="mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--accent-cyan)] group-hover:translate-x-0.5 transition-transform">
                   Read -&gt;
                 </span>
               </div>
@@ -516,15 +593,14 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
         </div>
       </div>
 
-      {/* 4. Founder & Origin Spotlight (Restrained 2-Column Editorial Card) */}
-      <div className="mt-8 sm:mt-10 specular-card rounded-2xl">
+      {/* 4. Founder & Origin Spotlight (Restrained 2-Column Architectural Slab) */}
+      <div className="mt-8 sm:mt-10 plane-card glass-slab-floating rounded-sm">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          {/* Portrait Column */}
-          <div className="lg:col-span-5 relative bg-[#050508] min-h-[260px] sm:min-h-[300px] lg:min-h-[340px] border-b lg:border-b-0 lg:border-r border-[#0B0D16]/[0.08] dark:border-white/[0.08] overflow-hidden">
+          {/* Portrait Column (Obsidian Founder Portrait Only) */}
+          <div className="lg:col-span-5 relative bg-[#05070D] min-h-[260px] sm:min-h-[300px] lg:min-h-[340px] border-b lg:border-b-0 lg:border-r border-[var(--border-hairline)] overflow-hidden">
             <video
-              key={portraitStyle}
-              src={activePortrait.video}
-              poster={activePortrait.poster}
+              src={FOUNDER_PORTRAIT.video}
+              poster={FOUNDER_PORTRAIT.poster}
               autoPlay
               loop
               muted
@@ -533,81 +609,72 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#050508]/65 via-transparent to-[#050508]/20 pointer-events-none"
+              className="absolute inset-0 bg-gradient-to-t from-[#05070D]/72 via-transparent to-[#05070D]/22 pointer-events-none"
             />
 
-            {/* Top-left Founder Tag */}
-            <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#050508]/80 backdrop-blur-md border border-white/15">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" aria-hidden="true" />
-              <span className="mono text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F5F7FA]">
+            {/* Top-left Founder Tag (Sharp 2px Plate + Hairline Dash) */}
+            <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-2.5 py-1 rounded-sm bg-[#05070D]/85 backdrop-blur-md border border-white/15">
+              <span className="w-2.5 h-[1.5px] bg-[#18E6FF] shrink-0" aria-hidden="true" />
+              <span className="mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#F5F7FA]">
                 FOUNDER // ORIGIN
               </span>
             </div>
-
-            {/* Subtle Obsidian / Neon Lighting Selector */}
-            <div className="absolute bottom-4 right-4 inline-flex items-center rounded-lg border border-white/15 bg-[#050508]/80 backdrop-blur-md p-0.5">
-              {(['obsidian', 'neon'] as const).map((styleKey) => (
-                <button
-                  key={styleKey}
-                  type="button"
-                  onClick={() => setPortraitStyle(styleKey)}
-                  className={`mono text-[9px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
-                    portraitStyle === styleKey
-                      ? 'bg-[#7B2CFF] text-white'
-                      : 'text-white/65 hover:text-white'
-                  }`}
-                >
-                  {PORTRAITS[styleKey].label}
-                </button>
-              ))}
-            </div>
           </div>
 
-          {/* Editorial Bio & Links Column */}
-          <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
-            <div>
+          {/* Bio & Links Column */}
+          <div className="lg:col-span-7 relative p-6 sm:p-8 lg:p-10 flex flex-col justify-between overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 opacity-80"
+              style={{
+                background:
+                  'radial-gradient(circle, var(--plane-glow) 0%, transparent 70%)',
+              }}
+            />
+            <div className="relative z-10">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span className="mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7B2CFF] dark:text-[#D8B4FE]">
+                <span className="inline-flex items-center gap-2.5 mono text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--accent-amethyst)]">
+                  <span className="arch-dash" aria-hidden="true" />
                   FOUNDER &amp; CONVERGENCE ARCHITECT
                 </span>
-                <span className="mono text-[10px] uppercase tracking-[0.16em] text-[#64748B] dark:text-[#94A3B8]">
+                <span className="mono metric-tabular text-[10px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
                   NEW YORK · EST. 2025
                 </span>
               </div>
 
-              <h3 className="font-editorial font-normal text-3xl sm:text-4xl leading-tight tracking-[-0.02em] text-[#0B0D16] dark:text-[#F5F7FA]">
+              <h3 className="text-3xl sm:text-4xl font-black leading-tight tracking-[-0.035em] text-[var(--ink-primary)]">
                 Dico Angelo
               </h3>
 
-              <p className="mt-3.5 text-[15px] text-[#334155] dark:text-[#CBD5E1] leading-relaxed max-w-2xl">
+              <p className="mt-3.5 text-[15px] text-[var(--ink-secondary)] leading-relaxed max-w-2xl">
                 Architecting sovereign multi-agent control planes, immune harness compilers, and
                 cryptographically verifiable intelligence infrastructure. Built from first principles
                 so operators keep permanent ownership of their operational lineage and proof bundles.
               </p>
 
               {/* Calm Architectural Telemetry Bar */}
-              <div className="surface-inset mt-6 grid grid-cols-3 gap-3 p-4 rounded-xl">
+              <div className="plane-inset mt-6 grid grid-cols-3 gap-3 p-4 rounded-sm">
                 <div>
-                  <div className="mono metric-tabular text-lg font-semibold text-[#0B0D16] dark:text-[#F5F7FA]">
+                  <div className="mono metric-tabular text-lg font-bold text-[var(--ink-primary)]">
                     08
                   </div>
-                  <div className="mono text-[9px] uppercase tracking-[0.14em] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
+                  <div className="mono text-[9px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)] mt-0.5">
                     Core Nodes
                   </div>
                 </div>
-                <div className="border-x border-[#0B0D16]/[0.08] dark:border-white/[0.08] px-3">
-                  <div className="mono metric-tabular text-lg font-semibold text-[#7B2CFF] dark:text-[#D8B4FE]">
+                <div className="border-x border-[var(--border-hairline)] px-3">
+                  <div className="mono metric-tabular text-lg font-bold text-[var(--accent-amethyst)]">
                     03
                   </div>
-                  <div className="mono text-[9px] uppercase tracking-[0.14em] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
+                  <div className="mono text-[9px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)] mt-0.5">
                     Live Surfaces
                   </div>
                 </div>
                 <div className="pl-1">
-                  <div className="mono metric-tabular text-lg font-semibold text-[#0284C7] dark:text-[#38BDF8]">
+                  <div className="mono metric-tabular text-lg font-bold text-[var(--accent-cyan)]">
                     SHA-256
                   </div>
-                  <div className="mono text-[9px] uppercase tracking-[0.14em] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
+                  <div className="mono text-[9px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)] mt-0.5">
                     Receipt Proof
                   </div>
                 </div>
@@ -615,13 +682,13 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
             </div>
 
             {/* Action Links + Ambient Studio Score Preview */}
-            <div className="mt-6 pt-5 border-t border-[#0B0D16]/[0.08] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+            <div className="relative z-10 mt-6 pt-5 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-3">
                 <a
                   href="https://dicoangelo.metaventionsai.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary-amethyst inline-flex items-center gap-2 px-4 py-2.5 rounded-xl mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.15em] click-feedback"
+                  className="btn-inverse-primary inline-flex items-center gap-2 px-4 py-2.5 rounded-sm mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.15em] click-feedback"
                 >
                   <span>Portfolio</span>
                   <span aria-hidden="true">-&gt;</span>
@@ -630,7 +697,7 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
                   href="https://horizon.metaventionsai.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-ghost-obsidian inline-flex items-center gap-2 px-4 py-2.5 rounded-xl mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.15em] click-feedback"
+                  className="btn-plane-ghost inline-flex items-center gap-2 px-4 py-2.5 rounded-sm mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.15em] click-feedback"
                 >
                   <span>The Convergence Horizon</span>
                   <span aria-hidden="true">-&gt;</span>
@@ -640,18 +707,37 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
               <button
                 type="button"
                 onClick={toggleStudioScore}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#0B0D16]/[0.1] dark:border-white/[0.12] bg-[#F8F9FC] dark:bg-white/[0.04] hover:border-[#7B2CFF]/50 dark:hover:border-[#38BDF8]/50 text-[#334155] dark:text-[#CBD5E1] hover:text-[#0B0D16] dark:hover:text-[#F5F7FA] transition-colors cursor-pointer click-feedback"
+                className="btn-plane-ghost inline-flex items-center gap-2.5 px-3.5 py-2 rounded-sm cursor-pointer click-feedback"
                 aria-pressed={isThemePlaying}
               >
+                {/* 3-Bar Architectural Audio Equalizer Indicator (Zero Dots) */}
                 <span
                   aria-hidden="true"
-                  className={`w-2 h-2 rounded-full ${
-                    isThemePlaying
-                      ? 'bg-[#38BDF8] shadow-[0_0_8px_#38BDF8] animate-pulse'
-                      : 'bg-[#94A3B8] dark:bg-white/40'
-                  }`}
-                />
-                <span className="mono text-[10px] font-semibold uppercase tracking-[0.14em]">
+                  className="inline-flex items-end gap-[2px] h-3"
+                >
+                  <span
+                    className={`w-[2px] transition-all ${
+                      isThemePlaying
+                        ? 'h-3 bg-[var(--accent-cyan)] animate-pulse'
+                        : 'h-1.5 bg-[var(--ink-muted)]'
+                    }`}
+                  />
+                  <span
+                    className={`w-[2px] transition-all ${
+                      isThemePlaying
+                        ? 'h-2 bg-[var(--accent-amethyst)] animate-pulse'
+                        : 'h-2.5 bg-[var(--ink-muted)]'
+                    }`}
+                  />
+                  <span
+                    className={`w-[2px] transition-all ${
+                      isThemePlaying
+                        ? 'h-3 bg-[var(--accent-cyan)] animate-pulse'
+                        : 'h-1.5 bg-[var(--ink-muted)]'
+                    }`}
+                  />
+                </span>
+                <span className="mono text-[10px] font-bold uppercase tracking-[0.14em]">
                   {isThemePlaying ? 'Pause Studio Score' : 'Preview Studio Score'}
                 </span>
               </button>

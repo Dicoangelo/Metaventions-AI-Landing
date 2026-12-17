@@ -8,9 +8,7 @@ const CONSTRAINT_PILLARS = [
   {
     kicker: '01 // THE COMPUTE TRAP',
     stage: 'PROBLEM',
-    accentText: 'text-[#0284C7] dark:text-[#38BDF8]',
-    stagePill:
-      'bg-[#0284C7]/10 dark:bg-[#38BDF8]/12 text-[#0369A1] dark:text-[#7DD3FC] border-[#0284C7]/20 dark:border-[#38BDF8]/25',
+    accentVar: 'var(--accent-cyan)',
     title: 'Beyond the prompt window.',
     body: 'Raw intelligence commoditized. Multi-agent failures now happen outside the prompt: handoff drift, context rot, and unprivileged self-review.',
     specLabel: 'FAILURE SURFACE',
@@ -19,9 +17,7 @@ const CONSTRAINT_PILLARS = [
   {
     kicker: '02 // IMMUNE CONTROL PLANES',
     stage: 'CONSTRAINT SHIFT',
-    accentText: 'text-[#7B2CFF] dark:text-[#D8B4FE]',
-    stagePill:
-      'bg-[#7B2CFF]/10 dark:bg-[#A855F7]/15 text-[#6D28D9] dark:text-[#E9D5FF] border-[#7B2CFF]/25 dark:border-[#A855F7]/30',
+    accentVar: 'var(--accent-amethyst)',
     title: 'Whole-graph deterministic contracts.',
     body: 'Instead of trusting loose prompt chains, Metaventions AI compiles whole-graph contracts with blast-radius gates, Hurst and MAST circuit breakers, and Darwin-Immune hazard scanning.',
     specLabel: 'ENFORCEMENT',
@@ -30,9 +26,7 @@ const CONSTRAINT_PILLARS = [
   {
     kicker: '03 // COGNITIVE EQUITY',
     stage: 'PROOF',
-    accentText: 'text-[#059669] dark:text-[#10B981]',
-    stagePill:
-      'bg-[#059669]/10 dark:bg-[#10B981]/14 text-[#047857] dark:text-[#6EE7B7] border-[#059669]/20 dark:border-[#10B981]/28',
+    accentVar: 'var(--accent-teal)',
     title: 'Local cryptographic ownership.',
     body: 'Every research trail, audit receipt, and execution decision belongs to you locally, pinned by SHA-256 with zero vendor lock-in.',
     specLabel: 'VERIFICATION',
@@ -40,111 +34,203 @@ const CONSTRAINT_PILLARS = [
   },
 ];
 
+const STACK_LAYERS = [
+  {
+    idx: 'L-01',
+    label: 'SOVEREIGN RUNTIME',
+    desc: 'Private stack control',
+    accentVar: 'var(--accent-cyan)',
+  },
+  {
+    idx: 'L-02',
+    label: 'IMMUNE HARNESS',
+    desc: 'Blast-radius circuit gates',
+    accentVar: 'var(--accent-amethyst)',
+  },
+  {
+    idx: 'L-03',
+    label: 'HUMAN INTENT',
+    desc: 'Operator-first control loop',
+    accentVar: 'var(--accent-magenta)',
+  },
+];
+
 const Mission: React.FC<MissionProps> = ({ onOpenVision }) => {
   return (
-    <section id="mission" className="section-shell relative">
-      {/* Editorial Section Header */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12 lg:mb-14">
-        <div className="lg:col-span-7">
-          <div className="eyebrow-mono mb-5">
-            <span>01 // THEORY OF CONSTRAINTS</span>
+    <section id="mission" className="section-shell relative overflow-hidden">
+      {/* Structural Vertical Hairline Planes (895bc12 architectural DNA) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 right-1/4 w-px h-full bg-gradient-to-b from-transparent via-[var(--border-hairline)] to-transparent hidden lg:block"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-[3%] w-px h-full bg-gradient-to-b from-transparent via-[var(--border-hairline)] to-transparent hidden xl:block"
+      />
+
+      {/* Top Band: 2-Column Architectural Editorial + Floating Beam Slab */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10 mb-12 lg:mb-14">
+        <div className="lg:col-span-6 space-y-6">
+          <div className="flex items-center gap-3">
+            <span className="arch-dash" aria-hidden="true" />
+            <span
+              className="mono font-black text-[10px] uppercase tracking-[0.24em]"
+              style={{ color: 'var(--accent-amethyst)' }}
+            >
+              01 // THEORY OF CONSTRAINTS
+            </span>
           </div>
+
           <h2
-            className="font-editorial font-normal text-[#0B0D16] dark:text-[#F5F7FA] leading-[1.06] tracking-[-0.02em]"
-            style={{ fontSize: 'clamp(34px, 4.4vw, 56px)' }}
+            className="font-black tracking-[-0.04em] leading-[0.94] text-[var(--ink-primary)] transition-colors duration-300"
+            style={{ fontSize: 'clamp(34px, 4.4vw, 58px)' }}
           >
             Intelligence commoditized.
             <br />
-            <span className="italic text-[#7B2CFF] dark:text-[#D8B4FE]">
+            <span className="sovereign-spectrum italic pr-1">
               Control planes became the bottleneck.
             </span>
           </h2>
+
+          <p
+            className="text-lg sm:text-xl text-[var(--ink-primary)] leading-snug font-light max-w-xl italic border-l-2 pl-5 sm:pl-7 transition-colors duration-300"
+            style={{ borderColor: 'var(--accent-cyan)' }}
+          >
+            "We do not ship chat wrappers. We compile sovereign operating systems."
+          </p>
+
+          <div>
+            <button
+              type="button"
+              onClick={onOpenVision}
+              className="btn-plane-ghost inline-flex items-center gap-2.5 px-5 py-3 rounded-sm mono text-[10.5px] font-bold uppercase tracking-[0.18em] whitespace-nowrap cursor-pointer click-feedback group"
+            >
+              <span>READ THE SOVEREIGN THESIS</span>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+                className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+              >
+                <path
+                  d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
         </div>
 
-        <div className="lg:col-span-5 lg:pb-1">
-          <p className="text-[15px] sm:text-base leading-[1.68] text-[#334155] dark:text-[#94A3B8]">
-            Scaling model parameters solved single-turn generation. Reliable autonomous execution now depends on the deterministic architecture governing handoffs, memory boundaries, and verification.
-          </p>
+        {/* Right Architectural Floating Plane with Luminous Vertical Prismatic Edge Beam */}
+        <div className="lg:col-span-6">
+          <div className="glass-slab-floating rounded-[3px] p-6 sm:p-8 lg:p-10 relative overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 left-0 w-1 h-full z-10"
+              style={{ background: 'var(--edge-beam-v)' }}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 left-0 w-12 h-full blur-2xl opacity-14 dark:opacity-22"
+              style={{ background: 'var(--edge-beam-v)' }}
+            />
+
+            <p className="text-base sm:text-lg lg:text-[21px] text-[var(--ink-primary)] leading-[1.45] font-light tracking-[-0.015em] mb-4 sm:mb-5">
+              Scaling model parameters solved single-turn generation. Reliable autonomous execution now depends on{' '}
+              <span className="compute-halo font-black">deterministic control planes</span>{' '}
+              governing handoffs, memory boundaries, and cryptographic verification.
+            </p>
+
+            <p className="text-sm sm:text-[15px] text-[var(--ink-secondary)] leading-[1.65] font-medium mb-6">
+              Metaventions AI builds operator-owned multi-agent infrastructure where architectural constraints replace fragile prompt chains, turning high-stakes execution into verifiable engineering.
+            </p>
+
+            {/* 3-Layer Sovereign Stack Readout (zero colored dots, machined hairlines only) */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-5 border-t border-[var(--border-hairline)]">
+              {STACK_LAYERS.map((layer) => (
+                <div key={layer.idx} className="plane-inset rounded-sm p-3">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span
+                      aria-hidden="true"
+                      className="w-3.5 h-[1.5px] shrink-0"
+                      style={{ backgroundColor: layer.accentVar }}
+                    />
+                    <span className="mono text-[9px] font-bold tracking-[0.16em] text-[var(--ink-muted)]">
+                      {layer.idx}
+                    </span>
+                  </div>
+                  <div className="mono text-[9.5px] font-black tracking-[0.12em] text-[var(--ink-primary)] uppercase">
+                    {layer.label}
+                  </div>
+                  <div className="text-[11px] text-[var(--ink-secondary)] mt-0.5 leading-snug">
+                    {layer.desc}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Problem -> Constraint Shift -> Proof Pillar Triad */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6">
+      {/* Bottom Band: 3-Pillar Theory of Constraints Narrative */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6 relative z-10">
         {CONSTRAINT_PILLARS.map((pillar) => (
           <article
             key={pillar.kicker}
-            className="specular-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-6 transition-all duration-300"
+            className="plane-card group rounded-[3px] p-6 flex flex-col justify-between gap-6 relative overflow-hidden hover:-translate-y-0.5"
           >
+            {/* Silky left architectural refraction beam */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 left-0 w-[2px] h-full opacity-75 group-hover:opacity-100 transition-opacity duration-300"
+              style={{ backgroundColor: pillar.accentVar }}
+            />
+
             <div>
-              <div className="flex items-center justify-between gap-2 flex-nowrap mb-5">
-                <span
-                  className={`mono text-[9.5px] xl:text-[10px] font-semibold uppercase tracking-[0.07em] xl:tracking-[0.09em] whitespace-nowrap ${pillar.accentText}`}
-                >
-                  {pillar.kicker}
+              {/* Header Kicker + Stage Tag (no mid-word wrap on 390px, aligned on 1440px) */}
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <span className="inline-flex items-center gap-2 min-w-0">
+                  <span
+                    aria-hidden="true"
+                    className="w-3 h-[1.5px] shrink-0"
+                    style={{ backgroundColor: pillar.accentVar }}
+                  />
+                  <span
+                    className="mono text-[9.5px] xl:text-[10px] font-bold uppercase tracking-[0.1em]"
+                    style={{ color: pillar.accentVar }}
+                  >
+                    {pillar.kicker}
+                  </span>
                 </span>
-                <span
-                  className={`mono text-[8.5px] xl:text-[9px] font-medium uppercase tracking-[0.07em] xl:tracking-[0.08em] px-2 py-0.5 rounded-full border whitespace-nowrap shrink-0 ${pillar.stagePill}`}
-                >
+                <span className="plane-inset rounded-sm px-2 py-0.5 mono text-[8.5px] font-bold uppercase tracking-[0.12em] text-[var(--ink-secondary)] whitespace-nowrap shrink-0">
                   {pillar.stage}
                 </span>
               </div>
 
-              <h3 className="font-editorial text-[27px] sm:text-[30px] font-normal leading-[1.12] tracking-[-0.015em] text-[#0B0D16] dark:text-[#F5F7FA] mb-3.5">
+              <h3 className="text-[22px] sm:text-[24px] font-black tracking-[-0.03em] leading-[1.12] text-[var(--ink-primary)] mb-3">
                 {pillar.title}
               </h3>
 
-              <p className="text-[14.5px] sm:text-[15px] leading-[1.66] text-[#334155] dark:text-[#CBD5E1]">
+              <p className="text-[14px] sm:text-[14.5px] leading-[1.65] text-[var(--ink-secondary)]">
                 {pillar.body}
               </p>
             </div>
 
-            <div className="surface-inset rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2 border border-[#0B0D16]/8 dark:border-white/[0.06]">
-              <span className="mono text-[9px] uppercase tracking-[0.12em] text-[#64748B] shrink-0">
+            <div className="plane-inset rounded-sm px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2">
+              <span className="mono text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)] shrink-0">
                 {pillar.specLabel}
               </span>
-              <span className="mono text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.06em] text-[#0B0D16] dark:text-[#E2E8F0] sm:text-right">
+              <span className="mono text-[9.5px] font-bold uppercase tracking-[0.08em] text-[var(--ink-primary)] sm:text-right break-words">
                 {pillar.specValue}
               </span>
             </div>
           </article>
         ))}
-      </div>
-
-      {/* Sovereign Thesis Closing Bar */}
-      <div className="mt-6 sm:mt-8 surface-obsidian rounded-2xl p-5 sm:p-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-        <div className="flex items-start sm:items-center gap-4">
-          <span
-            aria-hidden="true"
-            className="w-0.5 h-10 rounded-full bg-gradient-to-b from-[#A855F7] to-[#38BDF8] shrink-0"
-          />
-          <p className="font-editorial italic text-xl sm:text-2xl text-[#0B0D16] dark:text-[#F5F7FA] leading-snug">
-            "We do not ship chat wrappers. We compile sovereign operating systems."
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={onOpenVision}
-          className="btn-ghost-obsidian inline-flex items-center gap-2.5 px-5 py-3 rounded-xl text-[13.5px] sm:text-[14px] font-medium whitespace-nowrap cursor-pointer shrink-0"
-        >
-          <span>Read the Sovereign Thesis</span>
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 16 16"
-            fill="none"
-            aria-hidden="true"
-            className="shrink-0"
-          >
-            <path
-              d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </button>
       </div>
     </section>
   );
