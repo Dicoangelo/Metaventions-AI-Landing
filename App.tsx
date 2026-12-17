@@ -30,15 +30,15 @@ const syncDocumentTheme = (dark: boolean) => {
   if (dark) {
     root.classList.add('dark');
     document.body.classList.add('dark');
-    root.style.backgroundColor = '#050508';
+    root.style.backgroundColor = '#05070D';
     root.style.colorScheme = 'dark';
-    if (themeColorMeta) themeColorMeta.setAttribute('content', '#050508');
+    if (themeColorMeta) themeColorMeta.setAttribute('content', '#05070D');
   } else {
     root.classList.remove('dark');
     document.body.classList.remove('dark');
-    root.style.backgroundColor = '#F8F9FC';
+    root.style.backgroundColor = '#F4F5F9';
     root.style.colorScheme = 'light';
-    if (themeColorMeta) themeColorMeta.setAttribute('content', '#F8F9FC');
+    if (themeColorMeta) themeColorMeta.setAttribute('content', '#F4F5F9');
   }
 };
 
@@ -121,7 +121,7 @@ const App: React.FC = () => {
 
   return (
     <div
-      className={`relative min-h-screen text-[#0B0D16] dark:text-[#F5F7FA] selection:bg-[#A855F7]/30 selection:text-white overflow-x-clip transition-colors duration-500 ${
+      className={`relative min-h-screen text-[var(--ink-primary)] selection:bg-[#9D5CFF]/30 selection:text-white overflow-x-clip transition-colors duration-500 ${
         isDarkMode ? 'dark' : ''
       }`}
     >
@@ -143,8 +143,14 @@ const App: React.FC = () => {
 
       <main
         id="main-content"
-        className="relative z-10 pt-24 sm:pt-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col gap-6 sm:gap-10"
+        className="relative z-10 pt-24 sm:pt-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col gap-8 sm:gap-12"
       >
+        {/* Outer Architectural Frame Hairlines (Whisper-Soft Desktop Structural Rails) */}
+        <div
+          aria-hidden="true"
+          className="hidden xl:block pointer-events-none fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-7xl border-x border-[var(--border-hairline)] opacity-35 -z-10"
+        />
+
         {/* Act 1: Architected Intelligence Positioning & Live Telemetry */}
         <Hero onOpenSignUp={() => setIsSignUpOpen(true)} />
 

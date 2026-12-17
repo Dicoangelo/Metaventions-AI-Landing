@@ -17,45 +17,61 @@ const CHANNELS = [
 
 const Footer: React.FC = () => {
   return (
-    <footer className="relative mt-12 sm:mt-16 border-t border-[#0B0D16]/10 dark:border-white/[0.085] bg-[#F8F9FC]/90 dark:bg-[#050508]/95 backdrop-blur-xl transition-colors duration-500">
+    <footer className="relative mt-12 sm:mt-16 glass-liquid-subtle border-t border-[var(--border-hairline)] transition-colors duration-500">
+      {/* Sharp 1px Prismatic Top Border Beam */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-[1px] pointer-events-none"
+        style={{ background: 'var(--edge-beam)' }}
+      />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-18 pb-10 sm:pb-12">
         {/* 3-Column Architectural Ecosystem Map */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 sm:pb-14">
           {/* Column 1: Brand Lockup & Sign-off */}
           <div className="md:col-span-6 flex flex-col justify-between gap-6">
             <div>
-              <div className="flex items-center gap-3.5 mb-5">
-                <img
-                  src="/black-amethyst/crest.webp"
-                  alt="Metaventions AI Crest"
-                  className="w-9 h-9 rounded-lg object-cover border border-[#7B2CFF]/30 dark:border-[#A855F7]/35 shadow-[0_0_20px_rgba(168,85,247,0.2)] bg-[#050508]"
-                />
+              <div className="flex items-center gap-3.5 mb-6">
+                <div
+                  className="amethyst-icon-tile rounded-sm overflow-hidden shrink-0 flex items-center justify-center"
+                  style={{ width: 40, height: 40 }}
+                >
+                  <img
+                    src="/black-amethyst/crest.webp"
+                    alt="Metaventions AI Crest"
+                    width={40}
+                    height={40}
+                    loading="lazy"
+                    decoding="async"
+                    className="amethyst-icon-img w-full h-full object-cover select-none"
+                  />
+                </div>
                 <div>
-                  <div className="mono text-sm font-bold tracking-[0.22em] uppercase text-[#0B0D16] dark:text-[#F5F7FA]">
-                    METAVENTIONS <span className="text-[#7B2CFF] dark:text-[#A855F7]">AI</span>
+                  <div className="mono text-sm font-black tracking-[0.22em] uppercase text-[var(--ink-primary)]">
+                    METAVENTIONS <span className="sovereign-spectrum">AI</span>
                   </div>
-                  <div className="mono text-[10px] tracking-[0.16em] uppercase text-[#64748B] dark:text-[#94A3B8]">
+                  <div className="mono text-[10px] font-semibold tracking-[0.16em] uppercase text-[var(--ink-muted)]">
                     Architected Intelligence · Manhattan, NY
                   </div>
                 </div>
               </div>
 
-              <p className="font-editorial italic text-2xl sm:text-[28px] leading-snug text-[#0B0D16] dark:text-[#F5F7FA] max-w-md mb-5">
+              <p className="text-xl sm:text-2xl font-extrabold leading-snug tracking-[-0.03em] text-[var(--ink-primary)] max-w-md mb-6 border-l-2 border-[var(--accent-amethyst)] pl-4">
                 &ldquo;Let the invention be hidden in your vision.&rdquo;
               </p>
 
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#475569] dark:text-[#94A3B8]">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--ink-muted)]">
                 <a
                   href="https://dicoangelo.metaventionsai.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mono text-[11px] uppercase tracking-[0.14em] font-medium text-[#0B0D16] dark:text-[#CBD5E1] hover:text-[#7B2CFF] dark:hover:text-[#D8B4FE] transition-colors"
+                  className="mono text-[11px] uppercase tracking-[0.14em] font-bold text-[var(--ink-primary)] hover:text-[var(--accent-amethyst)] transition-colors"
                 >
                   Dico Angelo · Founder
                 </a>
                 <a
                   href="mailto:dicoangelo@metaventionsai.com"
-                  className="mono text-[11px] tracking-[0.06em] hover:text-[#7B2CFF] dark:hover:text-[#38BDF8] transition-colors"
+                  className="mono text-[11px] font-medium tracking-[0.06em] text-[var(--ink-secondary)] hover:text-[var(--accent-cyan)] transition-colors"
                 >
                   dicoangelo@metaventionsai.com
                 </a>
@@ -65,8 +81,9 @@ const Footer: React.FC = () => {
 
           {/* Column 2: Live Surfaces */}
           <div className="md:col-span-3">
-            <h3 className="mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#64748B] dark:text-[#94A3B8] mb-4">
-              Live Surfaces
+            <h3 className="mono text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--ink-muted)] mb-4 flex items-center gap-2">
+              <span className="w-3 h-[1px] bg-[var(--accent-cyan)]" aria-hidden="true" />
+              <span>Live Surfaces</span>
             </h3>
             <ul className="space-y-2.5">
               {LIVE_SURFACES.map((item) => (
@@ -75,12 +92,12 @@ const Footer: React.FC = () => {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 text-sm text-[#334155] dark:text-[#CBD5E1] hover:text-[#7B2CFF] dark:hover:text-[#F5F7FA] transition-colors"
+                    className="group inline-flex items-center gap-2 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors"
                   >
                     <span>{item.label}</span>
                     <span
                       aria-hidden="true"
-                      className="mono text-[11px] text-[#64748B] dark:text-[#64748B] group-hover:text-[#7B2CFF] dark:group-hover:text-[#38BDF8] group-hover:translate-x-0.5 transition-all"
+                      className="mono text-[11px] text-[var(--ink-muted)] group-hover:text-[var(--accent-cyan)] group-hover:translate-x-0.5 transition-all"
                     >
                       -&gt;
                     </span>
@@ -93,8 +110,9 @@ const Footer: React.FC = () => {
           {/* Column 3: Channels */}
           <div className="md:col-span-3 flex flex-col justify-between gap-6">
             <div>
-              <h3 className="mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#64748B] dark:text-[#94A3B8] mb-4">
-                Channels
+              <h3 className="mono text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--ink-muted)] mb-4 flex items-center gap-2">
+                <span className="w-3 h-[1px] bg-[var(--accent-amethyst)]" aria-hidden="true" />
+                <span>Channels</span>
               </h3>
               <ul className="space-y-2.5">
                 {CHANNELS.map((item) => (
@@ -103,12 +121,12 @@ const Footer: React.FC = () => {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-2 text-sm text-[#334155] dark:text-[#CBD5E1] hover:text-[#7B2CFF] dark:hover:text-[#F5F7FA] transition-colors"
+                      className="group inline-flex items-center gap-2 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors"
                     >
                       <span>{item.label}</span>
                       <span
                         aria-hidden="true"
-                        className="mono text-[11px] text-[#64748B] group-hover:text-[#7B2CFF] dark:group-hover:text-[#D8B4FE] group-hover:translate-x-0.5 transition-all"
+                        className="mono text-[11px] text-[var(--ink-muted)] group-hover:text-[var(--accent-amethyst)] group-hover:translate-x-0.5 transition-all"
                       >
                         -&gt;
                       </span>
@@ -118,9 +136,9 @@ const Footer: React.FC = () => {
               </ul>
             </div>
 
-            <div className="surface-inset rounded-lg px-3.5 py-2.5 inline-flex items-center gap-2.5 w-fit border border-[#0B0D16]/10 dark:border-white/[0.085]">
-              <span className="status-dot-live shrink-0" aria-hidden="true" />
-              <span className="mono text-[10px] uppercase tracking-[0.16em] text-[#334155] dark:text-[#CBD5E1]">
+            <div className="plane-inset rounded-sm px-3.5 py-2.5 inline-flex items-center gap-2.5 w-fit border-l-2 border-l-[var(--accent-teal)]">
+              <span className="arch-tick shrink-0" aria-hidden="true" />
+              <span className="mono text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--ink-primary)]">
                 Sovereign Dual-Cloud Active
               </span>
             </div>
@@ -128,11 +146,11 @@ const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Copyright & Sovereign Posture Bar */}
-        <div className="pt-6 border-t border-[#0B0D16]/10 dark:border-white/[0.085] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <p className="mono text-[10px] tracking-[0.14em] uppercase text-[#64748B] dark:text-[#94A3B8]">
+        <div className="pt-6 border-t border-[var(--border-hairline)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <p className="mono metric-tabular text-[10px] font-medium tracking-[0.14em] uppercase text-[var(--ink-muted)]">
             &copy; 2026 Metaventions AI. All rights reserved.
           </p>
-          <p className="mono text-[10px] tracking-[0.14em] uppercase text-[#64748B] dark:text-[#94A3B8]">
+          <p className="mono text-[10px] font-medium tracking-[0.14em] uppercase text-[var(--ink-muted)]">
             Sovereign Control Planes · Deterministic Contracts · Zero Vendor Lock-In
           </p>
         </div>

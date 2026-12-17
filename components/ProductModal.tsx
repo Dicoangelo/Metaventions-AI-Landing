@@ -14,11 +14,13 @@ interface ProductModalProps {
 
 interface ProtocolSpec {
   id: CanonicalProtocolId;
+  iconKey: 'orchestrator' | 'immune' | 'horizon';
   kicker: string;
   title: string;
   shortTitle: string;
   tagline: string;
-  accent: string;
+  accentVar: string;
+  overlayAccent: string;
   status: string;
   image: string;
   fallbackImage: string;
@@ -37,11 +39,13 @@ const normalizeProtocolId = (id?: ProtocolId | string): CanonicalProtocolId => {
 const PROTOCOLS: Record<CanonicalProtocolId, ProtocolSpec> = {
   'S-01': {
     id: 'S-01',
+    iconKey: 'orchestrator',
     kicker: 'CONTROL PLANE',
     title: 'Convergence Conductor & 8-Node Orchestrator',
     shortTitle: '8-Node Orchestrator',
     tagline: 'Deterministic multi-agent choreography with hot-swappable cartridges and chained SHA-256 receipts.',
-    accent: '#A855F7',
+    accentVar: 'var(--accent-amethyst)',
+    overlayAccent: '#9D5CFF',
     status: 'LIVE // 8 HOT-SWAPPABLE NODES',
     image: '/black-amethyst/orchestrator-hero.webp',
     fallbackImage: '/black-amethyst/eco-structura.webp',
@@ -69,11 +73,13 @@ const PROTOCOLS: Record<CanonicalProtocolId, ProtocolSpec> = {
   },
   'S-02': {
     id: 'S-02',
+    iconKey: 'immune',
     kicker: 'IMMUNE HARNESS',
     title: 'Darwin-Immune Verification & Telemetry',
     shortTitle: 'Darwin-Immune Verification',
     tagline: 'Privileged external verification, harness evolution, and continuous queue-stability gating.',
-    accent: '#38BDF8',
+    accentVar: 'var(--accent-cyan)',
+    overlayAccent: '#18E6FF',
     status: 'CERTIFIED // 5/5 RED-TEAM PASS',
     image: '/black-amethyst/hq-hero.webp',
     fallbackImage: '/black-amethyst/eco-weaver.webp',
@@ -101,11 +107,13 @@ const PROTOCOLS: Record<CanonicalProtocolId, ProtocolSpec> = {
   },
   'S-03': {
     id: 'S-03',
+    iconKey: 'horizon',
     kicker: 'FRONTIER DISPATCHES',
     title: 'Convergence Horizon & 13-Feed Radar',
     shortTitle: 'Convergence Horizon',
     tagline: 'Daily constraint-architecture dispatches grounded in a 13-feed SHA-256 signal radar.',
-    accent: '#10B981',
+    accentVar: 'var(--accent-teal)',
+    overlayAccent: '#00FFC6',
     status: 'LIVE // 13-FEED SIGNAL RADAR',
     image: '/black-amethyst/horizon-issue3.webp',
     fallbackImage: '/black-amethyst/eco-labs.webp',
@@ -142,6 +150,8 @@ const ProductModal: React.FC<ProductModalProps> = ({
   onRequestAccess,
 }) => {
   const [selected, setSelected] = useState<CanonicalProtocolId>(() => normalizeProtocolId(initialProtocol));
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(false);
+  const [animatedFallback, setAnimatedFallback] = useState<Record<string, boolean>>({});
   const modalRef = useModalA11y(isOpen, onClose);
 
   useEffect(() => {
@@ -150,9 +160,22 @@ const ProductModal: React.FC<ProductModalProps> = ({
     }
   }, [isOpen, initialProtocol]);
 
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setPrefersReducedMotion(mq.matches);
+    const onChange = (event: MediaQueryListEvent) => setPrefersReducedMotion(event.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   if (!isOpen) return null;
 
   const active = PROTOCOLS[selected];
+  const useAnimatedEmblem = !prefersReducedMotion && !animatedFallback[active.iconKey];
+  const activeEmblemSrc = useAnimatedEmblem
+    ? `/black-amethyst/icons/animated/${active.iconKey}.webp`
+    : `/black-amethyst/icons/${active.iconKey}.webp`;
 
   return (
     <div
@@ -161,20 +184,17 @@ const ProductModal: React.FC<ProductModalProps> = ({
       aria-modal="true"
       aria-label="Metaventions AI Protocol Architecture"
       onClick={onClose}
-      className="fixed inset-0 z-[110] flex items-center justify-center p-4 sm:p-6 bg-[#050508]/78 dark:bg-[#050508]/84 backdrop-blur-xl transition-opacity duration-200"
+      className="fixed inset-0 z-[110] flex items-center justify-center p-4 sm:p-6 bg-[#05070D]/58 dark:bg-[#05070D]/84 backdrop-blur-xl transition-opacity duration-200"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-5xl glass-modal rounded-xl p-6 sm:p-8 lg:p-11 relative overflow-y-auto max-h-[90vh] animate-in fade-in zoom-in-95 duration-200 ease-out"
+        className="w-full max-w-5xl glass-modal rounded-sm p-6 sm:p-8 lg:p-11 relative overflow-y-auto max-h-[90vh] animate-in fade-in zoom-in-95 duration-200 ease-out"
       >
-        {/* 1px Specular Hairline */}
+        {/* 1px Prismatic Top Edge Beam */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-0 left-0 right-0 h-[1px]"
-          style={{
-            background:
-              'linear-gradient(90deg, transparent 4%, rgba(168,85,247,0.72) 34%, rgba(56,189,248,0.62) 68%, transparent 96%)',
-          }}
+          style={{ background: 'var(--edge-beam)' }}
         />
 
         {/* High-Contrast Close Button */}
@@ -182,7 +202,7 @@ const ProductModal: React.FC<ProductModalProps> = ({
           type="button"
           onClick={onClose}
           aria-label="Close protocol specification"
-          className="absolute top-4 right-4 sm:top-6 sm:right-6 w-9 h-9 rounded-lg flex items-center justify-center bg-[#0B0D16]/[0.05] dark:bg-white/[0.06] border border-[#0B0D16]/12 dark:border-white/[0.12] text-[#0B0D16]/75 dark:text-[#CBD5E1] hover:text-[#0B0D16] dark:hover:text-white hover:border-[#7B2CFF]/50 dark:hover:border-[#A855F7]/60 hover:bg-[#7B2CFF]/10 dark:hover:bg-[#A855F7]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A855F7] transition-all click-feedback z-30 cursor-pointer"
+          className="absolute top-4 right-4 sm:top-6 sm:right-6 w-9 h-9 rounded-sm flex items-center justify-center bg-[var(--plane-inset)] border border-[var(--border-hairline)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--border-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-amethyst)] transition-all click-feedback z-30 cursor-pointer"
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
             <path d="M18 6L6 18M6 6l12 12" />
@@ -192,8 +212,8 @@ const ProductModal: React.FC<ProductModalProps> = ({
         {/* Protocol Selector Tabs */}
         <div className="mb-7 pr-12">
           <div className="mb-4">
-            <span className="eyebrow-mono inline-flex items-center gap-2">
-              <span className="status-dot-live" aria-hidden="true" />
+            <span className="arch-kicker rounded-sm inline-flex items-center gap-2.5">
+              <span className="arch-dash" aria-hidden="true" />
               SOVEREIGN ARCHITECTURE // LIVE PROTOCOLS
             </span>
           </div>
@@ -208,29 +228,42 @@ const ProductModal: React.FC<ProductModalProps> = ({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setSelected(id)}
-                  className={`p-3.5 rounded-lg border text-left transition-all cursor-pointer click-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A855F7] ${
+                  className={`group relative p-3.5 rounded-sm border text-left transition-all cursor-pointer click-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-amethyst)] ${
                     isSelected
-                      ? 'bg-[#0B0D16] dark:bg-[#10111B] text-[#F5F7FA] border-[#7B2CFF]/70 dark:border-[#A855F7]/70 shadow-[0_8px_28px_rgba(168,85,247,0.18)]'
-                      : 'bg-[#F8F9FC] dark:bg-white/[0.03] border-[#0B0D16]/10 dark:border-white/[0.09] text-[#0B0D16] dark:text-[#CBD5E1] hover:border-[#7B2CFF]/45 dark:hover:border-[#A855F7]/45'
+                      ? 'bg-[var(--plane-elevated)] text-[var(--ink-primary)] border-[var(--border-strong)] shadow-sm'
+                      : 'bg-[var(--plane-inset)] border-[var(--border-hairline)] text-[var(--ink-secondary)] hover:border-[var(--border-accent)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-1.5">
+                  {isSelected && (
                     <span
-                      className={`mono text-[10px] font-medium tracking-[0.18em] ${
-                        isSelected ? 'text-[#D8B4FE]' : 'text-[#64748B] dark:text-[#94A3B8]'
-                      }`}
-                    >
-                      {proto.id} // {proto.kicker}
-                    </span>
-                    <span
-                      className="w-2 h-2 rounded-full shrink-0"
-                      style={{
-                        backgroundColor: proto.accent,
-                        boxShadow: isSelected ? `0 0 10px ${proto.accent}` : 'none',
-                      }}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-0 left-0 right-0 h-[2px]"
+                      style={{ backgroundColor: proto.accentVar }}
                     />
+                  )}
+                  <div className="flex items-center gap-3">
+                    <span className="amethyst-icon-tile w-8 h-8 rounded-sm shrink-0">
+                      <img
+                        src={`/black-amethyst/icons/${proto.iconKey}.webp`}
+                        alt=""
+                        aria-hidden="true"
+                        className="amethyst-icon-img"
+                      />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5 mb-0.5">
+                        <span
+                          className="mono text-[10px] font-semibold tracking-[0.16em] uppercase truncate"
+                          style={{ color: isSelected ? proto.accentVar : 'var(--ink-muted)' }}
+                        >
+                          {proto.id} // {proto.kicker}
+                        </span>
+                      </div>
+                      <div className="text-sm font-bold tracking-tight text-[var(--ink-primary)] truncate">
+                        {proto.shortTitle}
+                      </div>
+                    </div>
                   </div>
-                  <div className="text-sm font-semibold tracking-tight truncate">{proto.shortTitle}</div>
                 </button>
               );
             })}
@@ -239,7 +272,7 @@ const ProductModal: React.FC<ProductModalProps> = ({
 
         {/* Active Protocol Hero Panel */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-7 items-center">
-          <div className="lg:col-span-5 rounded-xl overflow-hidden border border-[#0B0D16]/12 dark:border-white/[0.11] bg-[#050508] relative aspect-video shadow-lg">
+          <div className="lg:col-span-5 rounded-sm overflow-hidden border border-[var(--border-hairline)] bg-[#050508] relative aspect-video shadow-lg">
             <img
               src={active.image}
               alt={active.title}
@@ -251,32 +284,55 @@ const ProductModal: React.FC<ProductModalProps> = ({
               }}
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050508]/88 via-[#050508]/20 to-transparent pointer-events-none" />
-            <div className="absolute bottom-3 left-3 inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#050508]/85 backdrop-blur-md border border-white/15">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#05070D]/90 via-[#05070D]/20 to-transparent pointer-events-none" />
+            <div className="absolute bottom-3 left-3 inline-flex items-center gap-2 px-2.5 py-1 rounded-sm bg-[#05070D]/90 backdrop-blur-md border border-white/15">
               <span
-                className="w-1.5 h-1.5 rounded-full"
-                style={{ backgroundColor: active.accent, boxShadow: `0 0 8px ${active.accent}` }}
+                className="w-3 h-[1px] shrink-0"
+                style={{ backgroundColor: active.overlayAccent }}
+                aria-hidden="true"
               />
-              <span className="mono text-[10px] font-medium tracking-[0.16em] uppercase text-[#F5F7FA]">
+              <span className="mono text-[10px] font-semibold tracking-[0.16em] uppercase text-[#F5F7FA]">
                 {active.status}
               </span>
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <span
-              className="mono text-[11px] font-medium tracking-[0.2em] uppercase block mb-2.5"
-              style={{ color: active.accent }}
-            >
-              PROTOCOL {active.id} // {active.kicker}
-            </span>
-            <h2 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#0B0D16] dark:text-[#F5F7FA] tracking-[-0.02em] leading-[1.08] mb-3">
-              {active.title}
-            </h2>
-            <p className="text-sm sm:text-[15px] text-[#334155] dark:text-[#E2E8F0] font-medium mb-3 leading-snug">
+            <div className="flex items-start gap-4 mb-3">
+              <div className="amethyst-icon-tile w-12 h-12 sm:w-14 sm:h-14 rounded-sm shrink-0">
+                <img
+                  key={`${active.iconKey}-${useAnimatedEmblem ? 'anim' : 'static'}`}
+                  src={activeEmblemSrc}
+                  alt={`${active.shortTitle} emblem`}
+                  onError={() => {
+                    if (useAnimatedEmblem) {
+                      setAnimatedFallback((prev) => ({ ...prev, [active.iconKey]: true }));
+                    }
+                  }}
+                  className="amethyst-icon-img"
+                />
+              </div>
+              <div className="min-w-0">
+                <span
+                  className="mono text-[11px] font-semibold tracking-[0.2em] uppercase inline-flex items-center gap-2 mb-1.5"
+                  style={{ color: active.accentVar }}
+                >
+                  <span
+                    className="w-4 h-[1px] shrink-0"
+                    style={{ backgroundColor: active.accentVar }}
+                    aria-hidden="true"
+                  />
+                  PROTOCOL {active.id} // {active.kicker}
+                </span>
+                <h2 className="font-black tracking-tighter text-2xl sm:text-3xl lg:text-[36px] text-[var(--ink-primary)] leading-[1.04]">
+                  {active.title}
+                </h2>
+              </div>
+            </div>
+            <p className="text-sm sm:text-[15px] text-[var(--ink-primary)] font-semibold mb-2.5 leading-snug">
               {active.tagline}
             </p>
-            <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+            <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
               {active.overview}
             </p>
           </div>
@@ -287,15 +343,22 @@ const ProductModal: React.FC<ProductModalProps> = ({
           {active.modules.map((mod) => (
             <div
               key={mod.name}
-              className="surface-inset p-5 rounded-xl"
+              className="plane-inset p-5 rounded-sm"
             >
-              <span className="mono text-[10px] font-medium tracking-[0.18em] text-[#64748B] dark:text-[#94A3B8] block mb-2">
-                {mod.code}
-              </span>
-              <h3 className="text-[15px] font-semibold text-[#0B0D16] dark:text-[#F5F7FA] mb-2 tracking-tight">
+              <div className="flex items-center gap-2 mb-2.5">
+                <span
+                  className="w-3.5 h-[1px] shrink-0"
+                  style={{ backgroundColor: active.accentVar }}
+                  aria-hidden="true"
+                />
+                <span className="mono text-[10px] font-semibold tracking-[0.18em] text-[var(--ink-muted)]">
+                  {mod.code}
+                </span>
+              </div>
+              <h3 className="text-[15px] font-bold text-[var(--ink-primary)] mb-2 tracking-tight">
                 {mod.name}
               </h3>
-              <p className="text-xs sm:text-[13px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+              <p className="text-xs sm:text-[13px] text-[var(--ink-secondary)] leading-relaxed">
                 {mod.spec}
               </p>
             </div>
@@ -303,13 +366,13 @@ const ProductModal: React.FC<ProductModalProps> = ({
         </div>
 
         {/* Live Proof & Action Bar */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-5 border-t border-[#0B0D16]/10 dark:border-white/[0.09]">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-5 border-t border-[var(--border-hairline)]">
           <div className="flex flex-wrap items-center gap-3">
             <a
               href={active.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-ghost-obsidian px-4 py-2.5 rounded-lg mono text-[11px] uppercase tracking-[0.14em]"
+              className="btn-plane-ghost px-4 py-2.5 rounded-sm mono text-[11px] font-semibold uppercase tracking-[0.14em]"
             >
               <span>{active.liveLabel}</span>
               <span aria-hidden="true">-&gt;</span>
@@ -318,7 +381,7 @@ const ProductModal: React.FC<ProductModalProps> = ({
               href="https://hq.metaventionsai.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#64748B] dark:text-[#94A3B8] hover:text-[#7B2CFF] dark:hover:text-[#D8B4FE] transition-colors px-1 py-1"
+              className="mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)] hover:text-[var(--accent-amethyst)] transition-colors px-1 py-1"
             >
               HQ Telemetry
             </a>
@@ -326,7 +389,7 @@ const ProductModal: React.FC<ProductModalProps> = ({
               href="https://horizon.metaventionsai.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#64748B] dark:text-[#94A3B8] hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors px-1 py-1"
+              className="mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)] hover:text-[var(--accent-cyan)] transition-colors px-1 py-1"
             >
               Horizon Index
             </a>
@@ -338,7 +401,7 @@ const ProductModal: React.FC<ProductModalProps> = ({
               onClose();
               if (onRequestAccess) onRequestAccess();
             }}
-            className="btn-primary-amethyst px-6 py-3 rounded-lg mono text-[11px] font-medium tracking-[0.18em] uppercase text-white cursor-pointer click-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A855F7]"
+            className="btn-inverse-primary px-6 py-3 rounded-sm mono text-[11px] font-bold tracking-[0.18em] uppercase cursor-pointer click-feedback focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-amethyst)]"
           >
             Request Architecture Access
           </button>
