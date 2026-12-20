@@ -3,8 +3,10 @@ import React from 'react';
 const LIVE_SURFACES = [
   { label: 'HQ Control Plane', href: 'https://hq.metaventionsai.com/' },
   { label: '8-Node Orchestrator', href: 'https://hq.metaventionsai.com/orchestrator' },
+  { label: 'Zero-Upload Browser Auditor', href: 'https://hq.metaventionsai.com/audit' },
+  { label: 'Harness Index', href: 'https://index.metaventionsai.com/' },
   { label: 'Convergence Horizon', href: 'https://horizon.metaventionsai.com/' },
-  { label: 'Frontier Alpha', href: 'https://frontier-alpha.metaventionsai.com/' },
+  { label: 'Frontier Alpha v2.0.0', href: 'https://frontier-alpha.metaventionsai.com/boundary' },
   { label: 'Portfolio', href: 'https://dicoangelo.metaventionsai.com/' },
 ];
 

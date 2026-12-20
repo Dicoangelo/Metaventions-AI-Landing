@@ -63,6 +63,58 @@ const PILLARS: PillarCard[] = [
   },
 ];
 
+interface OpenSurfaceCard {
+  id: string;
+  kicker: string;
+  title: string;
+  description: string;
+  specs: string[];
+  accentVar: string;
+  primaryLabel: string;
+  primaryHref: string;
+  secondaryLinks?: { label: string; href: string }[];
+}
+
+const OPEN_SURFACES: OpenSurfaceCard[] = [
+  {
+    id: 'harness-index',
+    kicker: 'OPEN INDEX // ED25519',
+    title: 'Harness Index',
+    description:
+      'Model-7 Frontier Agent Harness Index and Ed25519-Signed Lite-Graph spanning 70 primary-source specs and 331 typed edges, served with Remote /mcp and Scalar /docs/.',
+    specs: ['70 Primary Specs', '331 Typed Edges', 'Remote /mcp', 'Scalar /docs/'],
+    accentVar: 'var(--accent-cyan)',
+    primaryLabel: 'Open Index',
+    primaryHref: 'https://index.metaventionsai.com/',
+    secondaryLinks: [
+      { label: '/mcp', href: 'https://index.metaventionsai.com/mcp' },
+      { label: '/docs/', href: 'https://index.metaventionsai.com/docs/' },
+    ],
+  },
+  {
+    id: 'browser-auditor',
+    kicker: 'CLIENT-SIDE // ZERO UPLOAD',
+    title: 'Zero-Upload Browser Auditor',
+    description:
+      '100% client-side SIGTHRASH v2 and KEEL trace auditor enforced under CSP: connect-src \'none\', verifying agent traces locally with zero network egress.',
+    specs: ['SIGTHRASH v2', 'KEEL Auditor', "CSP: connect-src 'none'"],
+    accentVar: 'var(--accent-amethyst)',
+    primaryLabel: 'Launch Auditor',
+    primaryHref: 'https://hq.metaventionsai.com/audit',
+  },
+  {
+    id: 'frontier-alpha',
+    kicker: 'BOUNDARYCORE // v2.0.0',
+    title: 'Frontier Alpha',
+    description:
+      'Institutional-grade cognitive factor intelligence v2.0.0 paired with BoundaryCore v0.5.0 Spectral Contagion Radar and Ed25519 forensic seals.',
+    specs: ['v2.0.0', 'Spectral Contagion Radar', 'Ed25519 Seals'],
+    accentVar: 'var(--accent-teal)',
+    primaryLabel: 'Open Boundary',
+    primaryHref: 'https://frontier-alpha.metaventionsai.com/boundary',
+  },
+];
+
 const Ecosystem: React.FC<EcosystemProps> = ({ onOpenProduct }) => {
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
@@ -270,6 +322,82 @@ const Ecosystem: React.FC<EcosystemProps> = ({ onOpenProduct }) => {
             </article>
           );
         })}
+      </div>
+
+      {/* Open Index & Live Verifiers Strip */}
+      <div className="mt-8 sm:mt-10 pt-8 border-t border-[var(--border-hairline)]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div className="arch-kicker">
+            <span className="arch-dash" aria-hidden="true" />
+            <span>LIVE VERIFIERS &amp; OPEN INDEX</span>
+          </div>
+          <span className="mono text-[10px] font-semibold tracking-[0.14em] uppercase text-[var(--ink-muted)]">
+            Zero-Dependency Verification · Canonical Domains
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+          {OPEN_SURFACES.map((surface) => (
+            <article
+              key={surface.id}
+              className="plane-card glass-slab-floating relative rounded-sm p-5 sm:p-6 flex flex-col transition-all duration-300 hover:-translate-y-0.5"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-0 right-0 h-[1.5px] opacity-85"
+                style={{ backgroundColor: surface.accentVar }}
+              />
+              <div className="mono text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--ink-muted)] mb-2">
+                {surface.kicker}
+              </div>
+              <h3 className="text-[19px] font-extrabold leading-[1.18] tracking-[-0.02em] text-[var(--ink-primary)] mb-2.5">
+                {surface.title}
+              </h3>
+              <p className="text-[13px] leading-relaxed text-[var(--ink-secondary)] mb-4">
+                {surface.description}
+              </p>
+
+              <div className="flex flex-wrap gap-1.5 mb-5">
+                {surface.specs.map((spec) => (
+                  <span
+                    key={spec}
+                    className="plane-inset mono metric-tabular text-[10px] font-semibold tracking-[0.05em] px-2 py-1 rounded-sm text-[var(--ink-secondary)]"
+                  >
+                    {spec}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-auto pt-3.5 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2.5">
+                <a
+                  href={surface.primaryHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 mono text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--ink-primary)] hover:text-[var(--accent-cyan)] transition-colors py-1"
+                >
+                  <span>{surface.primaryLabel}</span>
+                  <span aria-hidden="true">-&gt;</span>
+                </a>
+
+                {surface.secondaryLinks && (
+                  <div className="flex items-center gap-3">
+                    {surface.secondaryLinks.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mono text-[10px] font-semibold tracking-[0.1em] text-[var(--ink-muted)] hover:text-[var(--accent-amethyst)] transition-colors py-1"
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
