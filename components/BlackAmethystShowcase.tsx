@@ -89,7 +89,7 @@ const LIVE_SURFACES: LiveSurface[] = [
       { label: '5/5 IMMUNE', tone: 'amethyst' },
     ],
     summary:
-      '5-stage DAG compiler, Darwin-Immune 5/5 red-team and Mind-Virus scanner (-60.11% context tokens, R0 → 0.00), plus Hurst + MAST circuit breaker.',
+      '5-stage DAG compiler, Metaventions BoundaryCore 5/5 red-team and Mind-Virus scanner (-60.11% context tokens, R0 → 0.00), mlock-lease v0.1.0 with SIGTHRASH v2, plus Hurst + MAST circuit breaker.',
     ctaLabel: 'Open Control Plane',
     href: 'https://hq.metaventionsai.com/',
   },

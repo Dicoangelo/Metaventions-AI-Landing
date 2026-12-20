@@ -60,7 +60,7 @@ const HORIZON = [
     phase: 'PHASE 02 // CONTROL PLANE',
     status: 'LIVE',
     accentVar: 'var(--accent-cyan)',
-    summary: '8-node hot-swappable orchestrator, 5-stage DAG contracts, Darwin-Immune scanning, and Hurst plus MAST telemetry.',
+    summary: '8-node hot-swappable orchestrator, 5-stage DAG contracts, BoundaryCore verification (mlock-lease v0.1.0 + SIGTHRASH v2), and Hurst plus MAST telemetry.',
   },
   {
     phase: 'PHASE 03 // CONVERGENCE OS',

@@ -34,7 +34,7 @@ const CONSTRAINT_PILLARS: ConstraintPillar[] = [
     icon: 'immune',
     accentVar: 'var(--accent-amethyst)',
     title: 'Whole-graph deterministic contracts.',
-    body: 'Instead of trusting loose prompt chains, Metaventions AI compiles whole-graph contracts with blast-radius gates, Hurst and MAST circuit breakers, and Darwin-Immune hazard scanning.',
+    body: 'Instead of trusting loose prompt chains, Metaventions AI compiles whole-graph contracts with blast-radius gates, Hurst and MAST circuit breakers, and Metaventions BoundaryCore verification (mlock-lease + SIGTHRASH v2).',
     specLabel: 'ENFORCEMENT',
     specValue: 'BLAST-RADIUS + HURST / MAST',
   },

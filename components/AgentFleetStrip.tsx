@@ -118,7 +118,7 @@ const CORE_NODES: CoreNodeSpec[] = [
       'Compiles scope-fenced DAG contracts, audits Mind-Virus and Colosseum hazards, and verifies pinned SHA-256 proofs.',
     capabilities: [
       '5-stage-dag-contract',
-      'darwin-immune-hazard-scan',
+      'boundarycore-hazard-scan',
       'mind-virus-r0-detector',
       'scope-fence-enforcement',
     ],

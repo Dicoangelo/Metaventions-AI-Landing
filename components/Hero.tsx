@@ -11,6 +11,7 @@ interface HeroTelemetry {
   feedsTotal: number;
   immuneIntercepted: number;
   immuneTotal: number;
+  mlockDetail: string;
   receiptDigestShort: string;
 }
 
@@ -31,6 +32,7 @@ const DEFAULT_TELEMETRY: HeroTelemetry = {
   feedsTotal: 13,
   immuneIntercepted: 5,
   immuneTotal: 5,
+  mlockDetail: 'MLOCK v0.1.0 · 290T',
   receiptDigestShort: 'PINNED RECEIPTS',
 };
 
@@ -56,12 +58,16 @@ const Hero: React.FC<HeroProps> = ({ onOpenSignUp }) => {
 
     const fetchTelemetry = async () => {
       try {
-        const [radarRes, immuneRes] = await Promise.allSettled([
+        const [radarRes, immuneRes, mlockRes] = await Promise.allSettled([
           fetch('https://hq.metaventionsai.com/api/horizon/radar', {
             signal: controller.signal,
             headers: { Accept: 'application/json' },
           }),
           fetch('https://hq.metaventionsai.com/api/benchmarks/darwin-immune', {
+            signal: controller.signal,
+            headers: { Accept: 'application/json' },
+          }),
+          fetch('https://hq.metaventionsai.com/api/boundary/mlock', {
             signal: controller.signal,
             headers: { Accept: 'application/json' },
           }),
@@ -95,6 +101,19 @@ const Hero: React.FC<HeroProps> = ({ onOpenSignUp }) => {
           if (typeof immuneData?.content_sha256 === 'string' && immuneData.content_sha256.length >= 8) {
             next.receiptDigestShort = `HASH ${immuneData.content_sha256.slice(0, 8).toUpperCase()}`;
           }
+        }
+
+        if (mlockRes.status === 'fulfilled' && mlockRes.value.ok) {
+          const mlockData = await mlockRes.value.json();
+          const mlockVer =
+            typeof mlockData?.version === 'string' && mlockData.version.length > 0
+              ? mlockData.version
+              : '0.1.0';
+          const totalTasks =
+            typeof mlockData?.total_tasks === 'number' && mlockData.total_tasks > 0
+              ? mlockData.total_tasks
+              : 290;
+          next.mlockDetail = `MLOCK v${mlockVer} · ${totalTasks}T`;
         }
 
         if (active) {
@@ -138,10 +157,10 @@ const Hero: React.FC<HeroProps> = ({ onOpenSignUp }) => {
     {
       id: 'immune',
       icon: 'immune',
-      kicker: 'IMMUNE HARNESS',
+      kicker: 'BOUNDARYCORE',
       value: `${telemetry.immuneIntercepted} / ${telemetry.immuneTotal}`,
-      label: 'Red-Team Immune',
-      detail: 'DARWIN BENCHMARK',
+      label: 'Red-Team + mlock-lease',
+      detail: telemetry.mlockDetail,
       accentVar: 'var(--accent-magenta)',
     },
     {
@@ -239,7 +258,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenSignUp }) => {
       <p className="max-w-2xl text-[15.5px] sm:text-lg lg:text-[19px] leading-[1.64] text-[var(--ink-secondary)] font-normal tracking-[-0.01em] mb-9 sm:mb-10 px-1">
         Metaventions AI builds{' '}
         <span className="text-[var(--ink-primary)] font-semibold">Architected Intelligence</span>:
-        sovereign control planes orchestrating eight hot-swappable core nodes under Darwin-Immune verification and cryptographic receipts. Engineered alongside daily constraint-architecture dispatches from Convergence Horizon.
+        sovereign control planes orchestrating eight hot-swappable core nodes under Metaventions BoundaryCore verification (with mlock-lease v0.1.0 and SIGTHRASH v2) and cryptographic receipts. Engineered alongside daily constraint-architecture dispatches from Convergence Horizon.
       </p>
 
       {/* Polarity-Inverting Primary CTA Bar + Secondary Architectural Glass Slab + Tertiary Brief */}

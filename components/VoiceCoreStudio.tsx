@@ -167,7 +167,7 @@ const VoiceCoreStudio: React.FC<VoiceCoreStudioProps> = ({ onSetDarkMode, onOpen
         activeNodes: 8,
         protocols: [
           'S-01 Convergence Conductor & 8-Node Orchestrator',
-          'S-02 Darwin-Immune Verification & Telemetry',
+          'S-02 Metaventions BoundaryCore Verification & Telemetry',
           'S-03 The Convergence Horizon & ResearchGravity',
         ],
         liveProperties: [

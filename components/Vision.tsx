@@ -31,7 +31,7 @@ const PRINCIPLES: SovereignPrinciple[] = [
     label: 'IMMUNE INTEGRITY',
     title: 'Verified Before Execution',
     accentVar: 'var(--accent-cyan)',
-    body: 'Autonomous handoffs clear scope fences, Hurst and MAST stability gates, and Darwin-Immune hazard scans before touching production state.',
+    body: 'Autonomous handoffs clear scope fences, Hurst and MAST stability gates, and Metaventions BoundaryCore hazard scans before touching production state.',
   },
   {
     code: '03',

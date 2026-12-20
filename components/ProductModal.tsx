@@ -75,9 +75,9 @@ const PROTOCOLS: Record<CanonicalProtocolId, ProtocolSpec> = {
     id: 'S-02',
     iconKey: 'immune',
     kicker: 'IMMUNE HARNESS',
-    title: 'Darwin-Immune Verification & Telemetry',
-    shortTitle: 'Darwin-Immune Verification',
-    tagline: 'Privileged external verification, harness evolution, and continuous queue-stability gating.',
+    title: 'Metaventions BoundaryCore Verification & Telemetry',
+    shortTitle: 'BoundaryCore Verification',
+    tagline: 'Privileged external verification, runtime memory locking, and continuous queue-stability gating.',
     accentVar: 'var(--accent-cyan)',
     overlayAccent: '#18E6FF',
     status: 'CERTIFIED // 5/5 RED-TEAM PASS',
@@ -86,12 +86,12 @@ const PROTOCOLS: Record<CanonicalProtocolId, ProtocolSpec> = {
     liveUrl: 'https://hq.metaventionsai.com/',
     liveLabel: 'Inspect HQ Control Plane',
     overview:
-      'Unprivileged model self-review amplifies shared blind spots. Metaventions AI pairs multi-objective harness evolution with Mind-Virus quarantine, SHA-256 blinded judge auditing, and Hurst plus MAST circuit breakers running live at HQ.',
+      'Unprivileged model self-review amplifies shared blind spots. Metaventions BoundaryCore pairs multi-objective harness evolution with mlock-lease v0.1.0 memory locking, SIGTHRASH v2 loop guards, Mind-Virus quarantine, SHA-256 blinded judge auditing, and Hurst plus MAST circuit breakers running live at HQ.',
     modules: [
       {
         code: 'MOD_01',
-        name: 'Darwin-Immune Evolution',
-        spec: '25-generation multi-objective pruning that cuts always-on context bloat by 60.11% while preserving 127/127 grounded rules.',
+        name: 'BoundaryCore Evolution & mlock-lease',
+        spec: '25-generation multi-objective pruning (-60.11% context bloat, 127/127 grounded rules) paired with mlock-lease v0.1.0 offset-0 pinning and SIGTHRASH v2 loop gating (0/50 silent loops, 0/200 false halts across 290 deterministic tasks).',
       },
       {
         code: 'MOD_02',
