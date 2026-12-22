@@ -32,7 +32,7 @@ const DEFAULT_TELEMETRY: HeroTelemetry = {
   feedsTotal: 13,
   immuneIntercepted: 5,
   immuneTotal: 5,
-  mlockDetail: 'MLOCK v0.1.0 · 290T',
+  mlockDetail: 'MLOCK v0.3.1 · 290T',
   receiptDigestShort: 'PINNED RECEIPTS',
 };
 
@@ -258,7 +258,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenSignUp }) => {
       <p className="max-w-2xl text-[15.5px] sm:text-lg lg:text-[19px] leading-[1.64] text-[var(--ink-secondary)] font-normal tracking-[-0.01em] mb-9 sm:mb-10 px-1">
         Metaventions AI builds{' '}
         <span className="text-[var(--ink-primary)] font-semibold">Architected Intelligence</span>:
-        sovereign control planes orchestrating eight hot-swappable core nodes under Metaventions BoundaryCore verification (with mlock-lease v0.1.0 and SIGTHRASH v2) and cryptographic receipts. Engineered alongside daily constraint-architecture dispatches from Convergence Horizon.
+        sovereign control planes orchestrating eight hot-swappable core nodes under Metaventions BoundaryCore v0.8.1 verification (with mlock-lease v0.3.1 and SIGTHRASH v2) and cryptographic receipts. Engineered alongside daily constraint-architecture dispatches from Convergence Horizon.
       </p>
 
       {/* Polarity-Inverting Primary CTA Bar + Secondary Architectural Glass Slab + Tertiary Brief */}

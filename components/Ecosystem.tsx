@@ -40,8 +40,8 @@ const PILLARS: PillarCard[] = [
     icon: 'immune',
     layer: 'IMMUNE VERIFICATION',
     title: 'Metaventions BoundaryCore & Telemetry',
-    text: 'Multi-objective harness evolution, mlock-lease v0.1.0 offset-0 memory locking, SIGTHRASH v2 loop gating, Mind-Virus quarantine, Colosseum blind-judge auditing, and Hurst + MAST circuit breakers.',
-    specs: ['5/5 Red-Team', 'mlock-lease v0.1.0', 'SIGTHRASH v2'],
+    text: 'Multi-objective harness evolution, BoundaryCore v0.8.1 spectral & interface-drift gates, mlock-lease v0.3.1 offset-0 memory locking, SIGTHRASH v2 loop gating, Mind-Virus quarantine, Colosseum blind-judge auditing, and Hurst + MAST circuit breakers.',
+    specs: ['BoundaryCore v0.8.1', 'mlock-lease v0.3.1', 'SIGTHRASH v2'],
     accentVar: 'var(--accent-cyan)',
     poster: '/black-amethyst/eco-weaver.webp',
     motion: '/black-amethyst/eco-weaver.mp4',
@@ -78,17 +78,18 @@ interface OpenSurfaceCard {
 const OPEN_SURFACES: OpenSurfaceCard[] = [
   {
     id: 'harness-index',
-    kicker: 'OPEN INDEX // ED25519',
+    kicker: 'OPEN INDEX // v0.3.1 · ED25519',
     title: 'Harness Index',
     description:
-      'Model-7 Frontier Agent Harness Index and Ed25519-Signed Lite-Graph spanning 70 primary-source specs and 331 typed edges, served with Remote /mcp and Scalar /docs/.',
-    specs: ['70 Primary Specs', '331 Typed Edges', 'Remote /mcp', 'Scalar /docs/'],
+      'Model-7 Frontier Agent Harness Index and Ed25519-Signed Lite-Graph spanning 78 primary-source specs, 414 typed edges, and 89/89 live-verified citations, served with 14 Remote /mcp tools and Scalar /docs/.',
+    specs: ['78 Primary Specs', '414 Typed Edges', '14 MCP Tools', 'Zenodo DOI'],
     accentVar: 'var(--accent-cyan)',
     primaryLabel: 'Open Index',
     primaryHref: 'https://index.metaventionsai.com/',
     secondaryLinks: [
       { label: '/mcp', href: 'https://index.metaventionsai.com/mcp' },
       { label: '/docs/', href: 'https://index.metaventionsai.com/docs/' },
+      { label: 'DOI', href: 'https://doi.org/10.5281/zenodo.25546563' },
     ],
   },
   {
@@ -104,11 +105,11 @@ const OPEN_SURFACES: OpenSurfaceCard[] = [
   },
   {
     id: 'frontier-alpha',
-    kicker: 'BOUNDARYCORE // v2.0.0',
+    kicker: 'BOUNDARYCORE // v2.1.0',
     title: 'Frontier Alpha',
     description:
-      'Institutional-grade cognitive factor intelligence v2.0.0 paired with BoundaryCore v0.5.0 Spectral Contagion Radar and Ed25519 forensic seals.',
-    specs: ['v2.0.0', 'Spectral Contagion Radar', 'Ed25519 Seals'],
+      'Institutional-grade cognitive factor intelligence v2.1.0 (76 factors, IRMV allocator, Martingale-CEGAR SupFDR) paired with BoundaryCore v0.8.1 Spectral Contagion Radar and Ed25519 forensic seals.',
+    specs: ['v2.1.0', '76 Factors', 'BoundaryCore v0.8.1', 'Ed25519 Seals'],
     accentVar: 'var(--accent-teal)',
     primaryLabel: 'Open Boundary',
     primaryHref: 'https://frontier-alpha.metaventionsai.com/boundary',

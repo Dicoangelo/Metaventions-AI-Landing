@@ -6,12 +6,14 @@ const LIVE_SURFACES = [
   { label: 'Zero-Upload Browser Auditor', href: 'https://hq.metaventionsai.com/audit' },
   { label: 'Harness Index', href: 'https://index.metaventionsai.com/' },
   { label: 'Convergence Horizon', href: 'https://horizon.metaventionsai.com/' },
-  { label: 'Frontier Alpha v2.0.0', href: 'https://frontier-alpha.metaventionsai.com/boundary' },
+  { label: 'Frontier Alpha v2.1.0', href: 'https://frontier-alpha.metaventionsai.com/boundary' },
   { label: 'Portfolio', href: 'https://dicoangelo.metaventionsai.com/' },
 ];
 
 const CHANNELS = [
   { label: 'GitHub', href: 'https://github.com/Dicoangelo' },
+  { label: 'ORCID', href: 'https://orcid.org/0009-0001-6291-7311' },
+  { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=zT3WqY8AAAAJ' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dico-angelo/' },
   { label: 'X', href: 'https://x.com/dicoangelo' },
   { label: 'Substack', href: 'https://substack.com/@thedicoangelo' },

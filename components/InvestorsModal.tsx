@@ -138,7 +138,7 @@ const InvestorsModal: React.FC<InvestorsModalProps> = ({ isOpen, onClose, onOpen
                 </h3>
               </div>
               <p className="text-[var(--ink-secondary)] text-sm leading-relaxed">
-                Deterministic 5-stage DAG contracts, hot-swappable specialist cartridges, Metaventions BoundaryCore verification (with mlock-lease v0.1.0 and SIGTHRASH v2), and offline-verifiable SHA-256 receipts designed for zero vendor lock-in.
+                Deterministic 5-stage DAG contracts, hot-swappable specialist cartridges, Metaventions BoundaryCore verification (with mlock-lease v0.3.1 and SIGTHRASH v2), and offline-verifiable SHA-256 receipts designed for zero vendor lock-in.
               </p>
             </div>
 
