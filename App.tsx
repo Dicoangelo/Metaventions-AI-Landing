@@ -6,6 +6,7 @@ import Mission from './components/Mission';
 import BlackAmethystShowcase from './components/BlackAmethystShowcase';
 import VoiceCoreStudio from './components/VoiceCoreStudio';
 import Ecosystem from './components/Ecosystem';
+import ResearchBridge from './components/ResearchBridge';
 import Vision from './components/Vision';
 import Footer from './components/Footer';
 import BackgroundEffect from './components/BackgroundEffect';
@@ -194,7 +195,12 @@ const App: React.FC = () => {
 
         <div className="section-divider" aria-hidden="true" />
 
-        {/* Act 6: Monumental Closing Thesis */}
+        {/* Act 6: Research & Publications Canonical Bridge */}
+        <ResearchBridge />
+
+        <div className="section-divider" aria-hidden="true" />
+
+        {/* Act 7: Monumental Closing Thesis */}
         <Vision
           onOpenSignUp={() => setIsSignUpOpen(true)}
           onOpenVisionModal={() => setIsVisionOpen(true)}

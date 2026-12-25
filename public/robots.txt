@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Host: https://www.metaventionsai.com
+Sitemap: https://www.metaventionsai.com/sitemap.xml
+Sitemap: https://horizon.metaventionsai.com/sitemap.xml
+Sitemap: https://hq.metaventionsai.com/sitemap.xml

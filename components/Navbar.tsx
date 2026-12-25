@@ -18,16 +18,22 @@ const LIVE_PLATFORMS = [
     featured: false,
   },
   {
-    label: 'ORCHESTRATOR',
-    href: 'https://hq.metaventionsai.com/orchestrator',
-    domain: 'hq.metaventionsai.com/orchestrator',
-    featured: true,
+    label: 'INDEX',
+    href: 'https://index.metaventionsai.com/',
+    domain: 'index.metaventionsai.com',
+    featured: false,
   },
   {
     label: 'HQ',
     href: 'https://hq.metaventionsai.com/',
     domain: 'hq.metaventionsai.com',
     featured: false,
+  },
+  {
+    label: 'ORCHESTRATOR',
+    href: 'https://hq.metaventionsai.com/orchestrator',
+    domain: 'hq.metaventionsai.com/orchestrator',
+    featured: true,
   },
 ];
 
@@ -143,13 +149,19 @@ const Navbar: React.FC<NavbarProps> = ({
             className="hidden lg:block w-px h-5 bg-[var(--border-hairline)] shrink-0"
           />
 
-          <div className="hidden lg:flex items-center gap-5 xl:gap-7">
+          <div className="hidden lg:flex items-center gap-3.5 xl:gap-6">
+            <a
+              href="#research"
+              className="nav-link mono text-[10px] xl:text-[11px] font-bold uppercase tracking-[0.16em] xl:tracking-[0.22em] whitespace-nowrap cursor-pointer click-feedback transition-colors duration-300 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+            >
+              Research
+            </a>
             {modalLinks.map((link) => (
               <button
                 key={link.label}
                 type="button"
                 onClick={link.action}
-                className={`nav-link mono text-[10px] xl:text-[11px] font-bold uppercase tracking-[0.18em] xl:tracking-[0.22em] whitespace-nowrap cursor-pointer click-feedback transition-colors duration-300 ${
+                className={`nav-link mono text-[10px] xl:text-[11px] font-bold uppercase tracking-[0.16em] xl:tracking-[0.22em] whitespace-nowrap cursor-pointer click-feedback transition-colors duration-300 ${
                   link.isGold
                     ? 'nav-link-gold'
                     : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -174,7 +186,7 @@ const Navbar: React.FC<NavbarProps> = ({
                 href={platform.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`relative group inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 mono text-[10px] font-bold tracking-[0.14em] uppercase whitespace-nowrap transition-colors duration-200 ${
+                className={`relative group inline-flex items-center gap-1 px-2 xl:px-2.5 py-2 mono text-[9.5px] xl:text-[10px] font-bold tracking-[0.12em] xl:tracking-[0.14em] uppercase whitespace-nowrap transition-colors duration-200 ${
                   platform.featured
                     ? 'text-[var(--ink-primary)] bg-[var(--plane-elevated)]'
                     : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--plane)]'
@@ -338,6 +350,13 @@ const Navbar: React.FC<NavbarProps> = ({
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2">
+              <a
+                href="#research"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="w-full text-left px-3.5 py-2.5 rounded-sm plane-inset mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ink-primary)] transition-colors duration-200 hover:border-[var(--border-accent)] click-feedback"
+              >
+                Research
+              </a>
               {modalLinks.map((link) => (
                 <button
                   key={link.label}

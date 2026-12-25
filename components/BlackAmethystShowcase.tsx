@@ -108,44 +108,46 @@ const LIVE_SURFACES: LiveSurface[] = [
     ],
     summary:
       'Daily frontier constraint-architecture dispatches backed by a 13-feed SHA-256 signal radar, primary arXiv citations, and working proof receipts.',
-    ctaLabel: 'Read Issue #003',
-    href: 'https://horizon.metaventionsai.com/2026-12-16-privileged-verification-immune-harness',
+    ctaLabel: 'Read Issue #013',
+    href: 'https://horizon.metaventionsai.com/horizon/2026-12-25-seamforge-v03-closing-formal-physical-seam',
   },
 ];
 
 const FALLBACK_DISPATCHES: HorizonDispatch[] = [
   {
-    issueNumber: 3,
-    slug: '2026-12-16-privileged-verification-immune-harness',
-    dateLabel: 'December 16, 2026',
-    title: 'Verification Without Privilege: Why Always-On Agents Need an Immune Compiler',
+    issueNumber: 13,
+    slug: '2026-12-25-seamforge-v03-closing-formal-physical-seam',
+    dateLabel: 'December 25, 2026',
+    title:
+      'SeamForge v0.3: Closing MIT FormalGen, 1.35M-Shot qLDPC Hook Errors, and Automated Dimensional Discovery',
     snappedBottleneck:
-      'Unprivileged self-verification and instruction harness rot: peer reviewers with identical context add zero accuracy gain while uncompiled playbooks accumulate contagion and collusion.',
-    readingTimeMin: 5,
-    citationCount: 12,
+      'End-to-end trust across external engineering meshes and higher-order quantum circuit noise: bridging Lean obstruction certificates to arbitrary CAD/FEM geometries and non-Pauli coherent hardware noise.',
+    readingTimeMin: 8,
+    citationCount: 10,
     gateStatus: '10/10 PASS',
   },
   {
-    issueNumber: 2,
-    slug: '2026-12-03-accepted-but-wrong-handoff-constraint',
-    dateLabel: 'December 3, 2026',
-    title: 'Accepted, But Wrong: Why Local Checks Break When Agents Split the Work',
+    issueNumber: 12,
+    slug: '2026-12-24-proof-carrying-science-formal-kernels-physical-reality',
+    dateLabel: 'December 24, 2026',
+    title:
+      'Proof-Carrying Science: What Five Full arXiv Papers Reveal Where Lean Kernels Meet Physical Reality',
     snappedBottleneck:
-      'Compositional integrity across parallel multi-agent handoffs: stopping accepted-but-wrong merged plans and authority drift across scattered harnesses.',
-    readingTimeMin: 4,
+      'The assumption-to-continuum boundary: translating physical reality into faithful formal specifications without modeling loopholes and preserving failed-search artifacts.',
+    readingTimeMin: 10,
     citationCount: 9,
     gateStatus: '10/10 PASS',
   },
   {
-    issueNumber: 1,
-    slug: '2026-12-02-openai-grok-build-constraint',
-    dateLabel: 'December 2, 2026',
+    issueNumber: 11,
+    slug: '2026-12-22-cross-silo-compiler-qldpc-cavity-osd-dc-kv-cache',
+    dateLabel: 'December 22, 2026',
     title:
-      'The Compute Trap: Model Access Just Became a Utility, and the Bottleneck Snapped Outside the Prompt',
+      'Compiling Across Silos: How One Autonomous Loop Beat qLDPC Decoders and 7B KV-Cache Quantizers in 24 Hours',
     snappedBottleneck:
-      'Deterministic enforcement outside the prompt layer: playbook verification, blast-radius scope fences, runaway loop circuit breakers, and SHA-256 receipts.',
-    readingTimeMin: 4,
-    citationCount: 7,
+      'Hardware-level algorithmic seams at scale: hyperedge trapping sets on Bivariate Bicycle qLDPC codes and Layer-0 static key DC bias in native-BF16 7B KV-cache quantization.',
+    readingTimeMin: 8,
+    citationCount: 8,
     gateStatus: '10/10 PASS',
   },
 ];
@@ -536,7 +538,7 @@ const BlackAmethystShowcase: React.FC<BlackAmethystShowcaseProps> = ({ onOpenSet
           </div>
 
           <a
-            href="https://horizon.metaventionsai.com/"
+            href="https://horizon.metaventionsai.com/horizon"
             target="_blank"
             rel="noopener noreferrer"
             className="mono text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent-amethyst)] hover:text-[var(--accent-cyan)] transition-colors"

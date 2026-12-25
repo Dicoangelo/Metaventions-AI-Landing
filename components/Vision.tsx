@@ -99,7 +99,7 @@ const Vision: React.FC<VisionProps> = ({ onOpenSignUp, onOpenVisionModal }) => {
             <div className="flex justify-center mb-7">
               <div className="arch-kicker">
                 <span className="arch-dash" aria-hidden="true" />
-                <span>05 // CLOSING THESIS · COGNITIVE EQUITY</span>
+                <span>06 // CLOSING THESIS · COGNITIVE EQUITY</span>
               </div>
             </div>
 
