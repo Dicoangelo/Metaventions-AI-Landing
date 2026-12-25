@@ -315,9 +315,11 @@ const VoiceCoreStudio: React.FC<VoiceCoreStudioProps> = ({ onSetDarkMode, onOpen
             <span className="arch-dash" aria-hidden="true" />
             <span>03 // INTERACTIVE VOICE INTERFACE</span>
           </div>
-          <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-black leading-[1.0] tracking-[-0.035em] text-[var(--ink-primary)] mb-3">
+          <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-black leading-[1.02] tracking-[-0.035em] text-[var(--ink-primary)] mb-3">
             Direct the architecture{' '}
-            <span className="sovereign-spectrum">by voice.</span>
+            <span className="font-editorial italic font-normal sovereign-spectrum text-[1.08em]">
+              by voice.
+            </span>
           </h2>
           <p className="text-sm sm:text-base leading-relaxed text-[var(--ink-secondary)]">
             Sovereign operators steer live surfaces without losing context: issue spoken commands to

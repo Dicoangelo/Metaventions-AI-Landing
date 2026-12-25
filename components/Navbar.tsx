@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 interface NavbarProps {
   onOpenSettings: () => void;
@@ -9,6 +9,33 @@ interface NavbarProps {
   isDarkMode: boolean;
   toggleTheme: () => void;
 }
+
+type SectionKey = 'hero' | 'mission' | 'showcase' | 'ecosystem' | 'research' | 'vision';
+
+interface SectionNavItem {
+  id: Exclude<SectionKey, 'hero'>;
+  label: string;
+  href: string;
+  xlOnly?: boolean;
+}
+
+const SECTION_NAV_ITEMS: SectionNavItem[] = [
+  { id: 'mission', label: 'Thesis', href: '#mission' },
+  { id: 'showcase', label: 'Surfaces', href: '#showcase' },
+  { id: 'ecosystem', label: 'Stack', href: '#ecosystem' },
+  { id: 'research', label: 'Research', href: '#research' },
+  { id: 'vision', label: 'Vision', href: '#vision', xlOnly: true },
+];
+
+const OBSERVED_SECTION_IDS: { domId: string; key: SectionKey }[] = [
+  { domId: 'hero', key: 'hero' },
+  { domId: 'mission', key: 'mission' },
+  { domId: 'showcase', key: 'showcase' },
+  { domId: 'voice-core', key: 'showcase' },
+  { domId: 'ecosystem', key: 'ecosystem' },
+  { domId: 'research', key: 'research' },
+  { domId: 'vision', key: 'vision' },
+];
 
 const LIVE_PLATFORMS = [
   {
@@ -47,6 +74,9 @@ const Navbar: React.FC<NavbarProps> = ({
   toggleTheme,
 }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<SectionKey>('hero');
+  const [isScrolled, setIsScrolled] = useState(false);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isMobileMenuOpen) return;
@@ -59,6 +89,66 @@ const Navbar: React.FC<NavbarProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isMobileMenuOpen]);
 
+  // GPU-composited scroll progress hairline + deterministic active section scroll-spy
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    let rafId = 0;
+
+    const updateScrollState = () => {
+      rafId = 0;
+      const scrollY = window.scrollY;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+
+      setIsScrolled((prev) => {
+        const next = scrollY > 18;
+        return prev === next ? prev : next;
+      });
+
+      // Near bottom of document highlights Vision
+      if (docHeight > 0 && scrollY >= docHeight - 60) {
+        setActiveSection((prev) => (prev === 'vision' ? prev : 'vision'));
+        return;
+      }
+
+      const anchorLine = Math.min(260, window.innerHeight * 0.28 + 64);
+      let current: SectionKey = 'hero';
+
+      for (const entry of OBSERVED_SECTION_IDS) {
+        const el = document.getElementById(entry.domId);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= anchorLine) {
+          current = entry.key;
+        }
+      }
+
+      setActiveSection((prev) => (prev === current ? prev : current));
+    };
+
+    const scheduleUpdate = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateScrollState);
+      }
+    };
+
+    updateScrollState();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   const modalLinks = [
     {
       label: 'Architecture',
@@ -67,14 +157,16 @@ const Navbar: React.FC<NavbarProps> = ({
         setIsMobileMenuOpen(false);
       },
       isGold: false,
+      desktopInline: false,
     },
     {
-      label: 'Thesis',
+      label: 'Manifesto',
       action: () => {
         onOpenVision();
         setIsMobileMenuOpen(false);
       },
       isGold: false,
+      desktopInline: false,
     },
     {
       label: 'Investors',
@@ -83,6 +175,7 @@ const Navbar: React.FC<NavbarProps> = ({
         setIsMobileMenuOpen(false);
       },
       isGold: true,
+      desktopInline: true,
     },
     {
       label: 'Contact',
@@ -91,15 +184,22 @@ const Navbar: React.FC<NavbarProps> = ({
         setIsMobileMenuOpen(false);
       },
       isGold: false,
+      desktopInline: true,
     },
   ];
 
+  const desktopModalLinks = modalLinks.filter((link) => link.desktopInline);
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-      {/* Full-width translucent architectural glass bar */}
+      {/* Full-width frosted architectural glass bar (intensifies cleanly on scroll) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 glass-liquid-subtle border-b border-[var(--border-hairline)]"
+        className={`pointer-events-none absolute inset-0 glass-liquid-subtle border-b transition-all duration-300 ${
+          isScrolled
+            ? 'border-[var(--border-strong)] shadow-[0_12px_36px_rgba(0,0,0,0.34)]'
+            : 'border-[var(--border-hairline)]'
+        }`}
       />
 
       {/* Prismatic 1px top hairline beam */}
@@ -109,19 +209,24 @@ const Navbar: React.FC<NavbarProps> = ({
         style={{ background: 'var(--edge-beam, var(--spectrum-grad))' }}
       />
 
+      {/* GPU-composited scroll progress hairline along bottom edge */}
+      <div aria-hidden="true" className="scroll-progress-track z-20">
+        <div ref={progressBarRef} className="scroll-progress-bar" />
+      </div>
+
       <nav
         aria-label="Primary navigation"
-        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3"
+        className="relative z-10 max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4"
       >
-        {/* Left: Sculpted Crest Lockup + Architectural Nav Links */}
-        <div className="flex items-center gap-4 xl:gap-6 min-w-0">
+        {/* Left: Sculpted Crest Lockup + Smart Scroll-Spy Section Pills */}
+        <div className="flex items-center gap-2.5 xl:gap-4 min-w-0">
           <button
             type="button"
             onClick={() => {
               window.scrollTo({ top: 0, behavior: 'smooth' });
               setIsMobileMenuOpen(false);
             }}
-            className="flex items-center gap-2.5 shrink-0 group cursor-pointer click-feedback rounded-sm pr-1 focus-visible:outline-none"
+            className="flex items-center gap-2 sm:gap-2.5 shrink-0 group cursor-pointer click-feedback rounded-sm pr-0.5 focus-visible:outline-none"
             aria-label="Metaventions AI Home"
           >
             <span className="amethyst-icon-tile w-8 h-8 rounded-sm shrink-0 overflow-hidden transition-colors duration-300 group-hover:border-[var(--border-accent)]">
@@ -133,10 +238,10 @@ const Navbar: React.FC<NavbarProps> = ({
                 className="amethyst-icon-img"
               />
             </span>
-            <span className="mono font-black text-xs sm:text-[13px] lg:text-sm tracking-[0.16em] sm:tracking-[0.22em] uppercase text-[var(--ink-primary)] whitespace-nowrap transition-colors duration-300">
+            <span className="mono font-black text-[11.5px] sm:text-[12.5px] xl:text-[13px] tracking-[0.13em] sm:tracking-[0.16em] uppercase text-[var(--ink-primary)] whitespace-nowrap transition-colors duration-300">
               METAVENTIONS
               <span
-                className="ml-1.5 transition-colors duration-300"
+                className="ml-1 transition-colors duration-300"
                 style={{ color: 'var(--accent-cyan)' }}
               >
                 AI
@@ -146,31 +251,53 @@ const Navbar: React.FC<NavbarProps> = ({
 
           <span
             aria-hidden="true"
-            className="hidden lg:block w-px h-5 bg-[var(--border-hairline)] shrink-0"
+            className="hidden xl:block w-px h-4 bg-[var(--border-hairline)] shrink-0"
           />
 
-          <div className="hidden lg:flex items-center gap-3.5 xl:gap-6">
-            <a
-              href="#research"
-              className="nav-link mono text-[10px] xl:text-[11px] font-bold uppercase tracking-[0.16em] xl:tracking-[0.22em] whitespace-nowrap cursor-pointer click-feedback transition-colors duration-300 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+          {/* Smart Scroll-Spy Frosted Section Rail */}
+          <div className="hidden lg:flex items-center gap-2.5 xl:gap-3.5">
+            <div
+              aria-label="Page sections"
+              className="flex items-center gap-0.5 p-0.5 rounded-[3px] plane-inset"
             >
-              Research
-            </a>
-            {modalLinks.map((link) => (
-              <button
-                key={link.label}
-                type="button"
-                onClick={link.action}
-                className={`nav-link mono text-[10px] xl:text-[11px] font-bold uppercase tracking-[0.16em] xl:tracking-[0.22em] whitespace-nowrap cursor-pointer click-feedback transition-colors duration-300 ${
-                  link.isGold
-                    ? 'nav-link-gold'
-                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                }`}
-                style={link.isGold ? { color: 'var(--accent-gold)' } : undefined}
-              >
-                {link.label}
-              </button>
-            ))}
+              {SECTION_NAV_ITEMS.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`nav-pill mono text-[9.5px] xl:text-[10px] font-bold uppercase tracking-[0.1em] xl:tracking-[0.12em] px-2 xl:px-2.5 py-1.5 whitespace-nowrap cursor-pointer click-feedback ${
+                      item.xlOnly ? 'hidden xl:inline-flex' : 'inline-flex'
+                    } ${
+                      isActive
+                        ? 'nav-pill-active'
+                        : 'text-[var(--ink-secondary)]'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-2.5 xl:gap-3.5">
+              {desktopModalLinks.map((link) => (
+                <button
+                  key={link.label}
+                  type="button"
+                  onClick={link.action}
+                  className={`nav-link mono text-[9.5px] xl:text-[10px] font-bold uppercase tracking-[0.1em] xl:tracking-[0.13em] whitespace-nowrap cursor-pointer click-feedback transition-colors duration-300 ${
+                    link.isGold
+                      ? 'nav-link-gold'
+                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                  }`}
+                  style={link.isGold ? { color: 'var(--accent-gold)' } : undefined}
+                >
+                  {link.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -186,7 +313,7 @@ const Navbar: React.FC<NavbarProps> = ({
                 href={platform.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`relative group inline-flex items-center gap-1 px-2 xl:px-2.5 py-2 mono text-[9.5px] xl:text-[10px] font-bold tracking-[0.12em] xl:tracking-[0.14em] uppercase whitespace-nowrap transition-colors duration-200 ${
+                className={`relative group inline-flex items-center gap-1 px-2 xl:px-2.5 py-2 mono text-[9px] xl:text-[9.5px] font-bold tracking-[0.08em] xl:tracking-[0.11em] uppercase whitespace-nowrap transition-colors duration-200 ${
                   platform.featured
                     ? 'text-[var(--ink-primary)] bg-[var(--plane-elevated)]'
                     : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--plane)]'
@@ -332,37 +459,73 @@ const Navbar: React.FC<NavbarProps> = ({
         </div>
       </nav>
 
-      {/* Mobile Architectural Drawer (zero overflow on 390px viewports) */}
+      {/* Mobile Architectural Drawer (375px zero overflow, scrollable on short viewports) */}
       <div
         id="mobile-nav-drawer"
-        className={`lg:hidden absolute top-full left-0 right-0 glass-modal border-t border-[var(--border-hairline)] overflow-hidden transition-all duration-300 ${
+        className={`lg:hidden absolute top-full left-0 right-0 glass-modal border-t border-[var(--border-hairline)] overflow-y-auto transition-all duration-300 ${
           isMobileMenuOpen
-            ? 'max-h-[480px] opacity-100 pointer-events-auto'
+            ? 'max-h-[calc(100dvh-4rem)] opacity-100 pointer-events-auto'
             : 'max-h-0 opacity-0 pointer-events-none border-transparent'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 py-4 space-y-4">
+          {/* Active Scroll-Spy Page Sections */}
           <div>
             <div className="flex items-center gap-2.5 mb-2.5">
               <span className="arch-dash" aria-hidden="true" />
               <p className="mono text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--ink-muted)]">
-                Navigation
+                On This Page
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <a
-                href="#research"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full text-left px-3.5 py-2.5 rounded-sm plane-inset mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ink-primary)] transition-colors duration-200 hover:border-[var(--border-accent)] click-feedback"
-              >
-                Research
-              </a>
+              {SECTION_NAV_ITEMS.map((item, idx) => {
+                const isActive = activeSection === item.id;
+                const isLastOdd =
+                  SECTION_NAV_ITEMS.length % 2 === 1 &&
+                  idx === SECTION_NAV_ITEMS.length - 1;
+                return (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    aria-current={isActive ? 'location' : undefined}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={`relative w-full text-left px-3 py-2.5 rounded-sm mono text-[10.5px] font-bold uppercase tracking-[0.14em] transition-colors duration-200 click-feedback ${
+                      isLastOdd ? 'col-span-2' : ''
+                    } ${
+                      isActive
+                        ? 'bg-[var(--plane-elevated)] border border-[var(--border-accent)] text-[var(--ink-primary)]'
+                        : 'plane-inset text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                    }`}
+                  >
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-0 inset-y-0 w-[2px]"
+                        style={{ background: 'var(--spectrum-grad)' }}
+                      />
+                    )}
+                    {item.label}
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Briefs & Interactive Modals */}
+          <div className="pt-3 border-t border-[var(--border-hairline)]">
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <span className="arch-dash" aria-hidden="true" />
+              <p className="mono text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--ink-muted)]">
+                Briefs &amp; Specs
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
               {modalLinks.map((link) => (
                 <button
                   key={link.label}
                   type="button"
                   onClick={link.action}
-                  className="w-full text-left px-3.5 py-2.5 rounded-sm plane-inset mono text-[11px] font-bold uppercase tracking-[0.14em] transition-colors duration-200 hover:border-[var(--border-accent)] cursor-pointer click-feedback"
+                  className="w-full text-left px-3 py-2.5 rounded-sm plane-inset mono text-[10.5px] font-bold uppercase tracking-[0.14em] transition-colors duration-200 hover:border-[var(--border-accent)] cursor-pointer click-feedback"
                   style={{ color: link.isGold ? 'var(--accent-gold)' : 'var(--ink-primary)' }}
                 >
                   {link.label}
@@ -371,6 +534,7 @@ const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
 
+          {/* Live Sovereign Surfaces */}
           <div className="pt-3 border-t border-[var(--border-hairline)]">
             <div className="flex items-center gap-2.5 mb-2.5">
               <span className="arch-dash" aria-hidden="true" />

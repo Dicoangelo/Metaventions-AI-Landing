@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import Reveal from './Reveal';
 
 interface MissionProps {
   onOpenVision: () => void;
@@ -113,18 +114,18 @@ const Mission: React.FC<MissionProps> = ({ onOpenVision }) => {
           </div>
 
           <h2
-            className="font-black tracking-[-0.04em] leading-[0.94] text-[var(--ink-primary)] transition-colors duration-300"
-            style={{ fontSize: 'clamp(34px, 4.4vw, 58px)' }}
+            className="font-black tracking-[-0.04em] leading-[0.98] text-[var(--ink-primary)] transition-colors duration-300"
+            style={{ fontSize: 'clamp(32px, 4.4vw, 58px)' }}
           >
             Intelligence commoditized.
             <br />
-            <span className="sovereign-spectrum italic pr-1">
+            <span className="font-editorial italic font-normal sovereign-spectrum pr-1 text-[1.08em]">
               Control planes became the bottleneck.
             </span>
           </h2>
 
           <p
-            className="text-lg sm:text-xl text-[var(--ink-primary)] leading-snug font-light max-w-xl italic border-l-2 pl-5 sm:pl-7 transition-colors duration-300"
+            className="font-editorial italic text-xl sm:text-2xl text-[var(--ink-primary)] leading-snug max-w-xl border-l-2 pl-5 sm:pl-7 transition-colors duration-300"
             style={{ borderColor: 'var(--accent-cyan)' }}
           >
             "We do not ship chat wrappers. We compile sovereign operating systems."
@@ -191,7 +192,7 @@ const Mission: React.FC<MissionProps> = ({ onOpenVision }) => {
                       className="w-3.5 h-[1.5px] shrink-0"
                       style={{ backgroundColor: layer.accentVar }}
                     />
-                    <span className="mono text-[9px] font-bold tracking-[0.16em] text-[var(--ink-muted)]">
+                    <span className="mono metric-tabular text-[9px] font-bold tracking-[0.16em] text-[var(--ink-muted)]">
                       {layer.idx}
                     </span>
                   </div>
@@ -210,7 +211,7 @@ const Mission: React.FC<MissionProps> = ({ onOpenVision }) => {
 
       {/* Bottom Band: 3-Pillar Theory of Constraints Narrative */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6 relative z-10">
-        {CONSTRAINT_PILLARS.map((pillar) => {
+        {CONSTRAINT_PILLARS.map((pillar, idx) => {
           const isActive = activePillarKicker === pillar.kicker;
           const useAnimatedIcon =
             isActive && !prefersReducedMotion && !failedAnimatedIcons[pillar.icon];
@@ -219,19 +220,19 @@ const Mission: React.FC<MissionProps> = ({ onOpenVision }) => {
             : `/black-amethyst/icons/${pillar.icon}.webp`;
 
           return (
-            <article
-              key={pillar.kicker}
-              tabIndex={0}
-              onMouseEnter={() => setActivePillarKicker(pillar.kicker)}
-              onMouseLeave={() =>
-                setActivePillarKicker((prev) => (prev === pillar.kicker ? null : prev))
-              }
-              onFocus={() => setActivePillarKicker(pillar.kicker)}
-              onBlur={() =>
-                setActivePillarKicker((prev) => (prev === pillar.kicker ? null : prev))
-              }
-              className="plane-card group rounded-[3px] p-6 flex flex-col justify-between gap-6 relative overflow-hidden hover:-translate-y-0.5 focus-visible:outline-none focus-visible:border-[var(--border-accent)]"
-            >
+            <Reveal key={pillar.kicker} delayMs={idx * 75} className="h-full">
+              <article
+                tabIndex={0}
+                onMouseEnter={() => setActivePillarKicker(pillar.kicker)}
+                onMouseLeave={() =>
+                  setActivePillarKicker((prev) => (prev === pillar.kicker ? null : prev))
+                }
+                onFocus={() => setActivePillarKicker(pillar.kicker)}
+                onBlur={() =>
+                  setActivePillarKicker((prev) => (prev === pillar.kicker ? null : prev))
+                }
+                className="plane-card group h-full rounded-[3px] p-5 sm:p-6 flex flex-col justify-between gap-6 relative overflow-hidden hover:-translate-y-0.5 focus-visible:outline-none focus-visible:border-[var(--border-accent)]"
+              >
               {/* Silky left architectural refraction beam */}
               <div
                 aria-hidden="true"
@@ -277,7 +278,7 @@ const Mission: React.FC<MissionProps> = ({ onOpenVision }) => {
                     style={{ backgroundColor: pillar.accentVar }}
                   />
                   <span
-                    className="mono text-[9.5px] xl:text-[10px] font-bold uppercase tracking-[0.1em] leading-none"
+                    className="mono metric-tabular text-[9.5px] xl:text-[10px] font-bold uppercase tracking-[0.1em] leading-none"
                     style={{ color: pillar.accentVar }}
                   >
                     {pillar.kicker}
@@ -301,7 +302,8 @@ const Mission: React.FC<MissionProps> = ({ onOpenVision }) => {
                   {pillar.specValue}
                 </span>
               </div>
-            </article>
+              </article>
+            </Reveal>
           );
         })}
       </div>

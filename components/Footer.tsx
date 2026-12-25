@@ -16,7 +16,11 @@ const RESEARCH_PUBLICATIONS = [
     label: 'Issue #013: SeamForge v0.3',
     href: 'https://horizon.metaventionsai.com/horizon/2026-12-25-seamforge-v03-closing-formal-physical-seam',
   },
-  { label: 'SeamForge v0.3.0 (GitHub)', href: 'https://github.com/Dicoangelo/seamforge' },
+  {
+    label: 'SeamForge v0.4.0 Release',
+    href: 'https://github.com/Dicoangelo/seamforge/releases/tag/v0.4.0',
+  },
+  { label: 'SeamForge (GitHub)', href: 'https://github.com/Dicoangelo/seamforge' },
   { label: 'PinForge v1.6.0 (GitHub)', href: 'https://github.com/Dicoangelo/pinforge' },
 ];
 
@@ -70,7 +74,7 @@ const Footer: React.FC = () => {
                 </div>
               </div>
 
-              <p className="text-xl sm:text-2xl font-extrabold leading-snug tracking-[-0.03em] text-[var(--ink-primary)] max-w-md mb-6 border-l-2 border-[var(--accent-amethyst)] pl-4">
+              <p className="font-editorial italic text-2xl sm:text-[28px] leading-snug text-[var(--ink-primary)] max-w-md mb-6 border-l-2 border-[var(--accent-amethyst)] pl-4">
                 &ldquo;Let the invention be hidden in your vision.&rdquo;
               </p>
 

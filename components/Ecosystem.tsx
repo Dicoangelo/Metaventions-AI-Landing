@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { ProtocolId } from './ProductModal';
+import Reveal from './Reveal';
 
 interface EcosystemProps {
   onOpenProduct?: (protocolId?: ProtocolId) => void;
@@ -158,9 +159,11 @@ const Ecosystem: React.FC<EcosystemProps> = ({ onOpenProduct }) => {
             <span className="arch-dash" aria-hidden="true" />
             <span>04 // SOVEREIGN ARCHITECTURE</span>
           </div>
-          <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-black leading-[1.0] tracking-[-0.035em] text-[var(--ink-primary)] mb-3">
+          <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-black leading-[1.02] tracking-[-0.035em] text-[var(--ink-primary)] mb-3">
             Three pillars. One{' '}
-            <span className="sovereign-spectrum">sovereign stack.</span>
+            <span className="font-editorial italic font-normal sovereign-spectrum text-[1.08em]">
+              sovereign stack.
+            </span>
           </h2>
           <p className="text-sm sm:text-base leading-relaxed text-[var(--ink-secondary)]">
             Execution, immune verification, and live frontier intelligence run as modular layers
@@ -189,15 +192,15 @@ const Ecosystem: React.FC<EcosystemProps> = ({ onOpenProduct }) => {
             : `/black-amethyst/icons/${card.icon}.webp`;
 
           return (
-            <article
-              key={card.id}
-              className="group"
-              onMouseEnter={() => handleCardEnter(idx)}
-              onMouseLeave={() => handleCardLeave(idx)}
-              onFocus={() => setHoveredIdx(idx)}
-              onBlur={() => setHoveredIdx((prev) => (prev === idx ? null : prev))}
-            >
-              <div className="plane-card glass-slab-floating h-full rounded-sm flex flex-col transition-all duration-300 hover:-translate-y-1">
+            <Reveal key={card.id} delayMs={idx * 75} className="h-full">
+              <article
+                className="group h-full"
+                onMouseEnter={() => handleCardEnter(idx)}
+                onMouseLeave={() => handleCardLeave(idx)}
+                onFocus={() => setHoveredIdx(idx)}
+                onBlur={() => setHoveredIdx((prev) => (prev === idx ? null : prev))}
+              >
+                <div className="plane-card glass-slab-floating h-full rounded-sm flex flex-col transition-all duration-300 hover:-translate-y-1">
                 {/* Local 16:9 Architectural Preview (Poster + Hover Motion Loop) */}
                 <div className="relative aspect-[16/9] w-full bg-[#05070D] overflow-hidden border-b border-[var(--border-hairline)]">
                   <img
@@ -320,7 +323,8 @@ const Ecosystem: React.FC<EcosystemProps> = ({ onOpenProduct }) => {
                   </div>
                 </div>
               </div>
-            </article>
+              </article>
+            </Reveal>
           );
         })}
       </div>
@@ -338,11 +342,11 @@ const Ecosystem: React.FC<EcosystemProps> = ({ onOpenProduct }) => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-          {OPEN_SURFACES.map((surface) => (
-            <article
-              key={surface.id}
-              className="plane-card glass-slab-floating relative rounded-sm p-5 sm:p-6 flex flex-col transition-all duration-300 hover:-translate-y-0.5"
-            >
+          {OPEN_SURFACES.map((surface, idx) => (
+            <Reveal key={surface.id} delayMs={idx * 75} className="h-full">
+              <article
+                className="plane-card glass-slab-floating h-full relative rounded-sm p-5 sm:p-6 flex flex-col transition-all duration-300 hover:-translate-y-0.5"
+              >
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute top-0 left-0 right-0 h-[1.5px] opacity-85"
@@ -396,7 +400,8 @@ const Ecosystem: React.FC<EcosystemProps> = ({ onOpenProduct }) => {
                   </div>
                 )}
               </div>
-            </article>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

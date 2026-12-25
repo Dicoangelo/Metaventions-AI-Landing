@@ -86,27 +86,52 @@ const BackgroundEffect: React.FC<BackgroundEffectProps> = ({
         isDarkMode ? 'bg-[#05070D]' : 'bg-[#F4F5F9]'
       }`}
     >
-      {/* 1. Calm Luminous Atmospheric Planes (Velvet Obsidian-Amethyst <-> Pearlescent Alabaster Quartz) */}
+      {/* 1. Ambient Obsidian-Amethyst Light Field (GPU-composited multi-radial glow) */}
       {!customBg ? (
         <div
           ref={planeGlowRef}
           className="absolute inset-0 will-change-transform transition-opacity duration-500"
-          style={{
-            background: isDarkMode
-              ? [
-                  'radial-gradient(ellipse 74% 48% at 14% -6%, rgba(123, 44, 255, 0.18), transparent 62%)',
-                  'radial-gradient(ellipse 64% 44% at 88% 6%, rgba(24, 230, 255, 0.12), transparent 58%)',
-                  'radial-gradient(ellipse 56% 36% at 50% 48%, rgba(157, 92, 255, 0.065), transparent 68%)',
-                  'radial-gradient(ellipse 58% 34% at 50% 106%, rgba(255, 61, 242, 0.08), transparent 68%)',
-                ].join(', ')
-              : [
-                  'radial-gradient(ellipse 84% 52% at 50% -12%, rgba(255, 255, 255, 0.96), transparent 64%)',
-                  'radial-gradient(ellipse 72% 46% at 12% 2%, rgba(91, 33, 182, 0.082), transparent 60%)',
-                  'radial-gradient(ellipse 62% 44% at 90% 6%, rgba(3, 105, 161, 0.075), transparent 58%)',
-                  'radial-gradient(ellipse 54% 34% at 50% 104%, rgba(157, 23, 77, 0.048), transparent 68%)',
-                ].join(', '),
-          }}
-        />
+        >
+          {/* Base multi-radial atmospheric depth field */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: isDarkMode
+                ? [
+                    'radial-gradient(ellipse 76% 50% at 14% -8%, rgba(123, 44, 255, 0.22), transparent 62%)',
+                    'radial-gradient(ellipse 68% 46% at 88% 4%, rgba(24, 230, 255, 0.14), transparent 58%)',
+                    'radial-gradient(ellipse 58% 40% at 50% 42%, rgba(168, 85, 247, 0.085), transparent 68%)',
+                    'radial-gradient(ellipse 62% 36% at 50% 106%, rgba(255, 61, 242, 0.095), transparent 68%)',
+                  ].join(', ')
+                : [
+                    'radial-gradient(ellipse 84% 52% at 50% -12%, rgba(255, 255, 255, 0.96), transparent 64%)',
+                    'radial-gradient(ellipse 72% 46% at 12% 2%, rgba(91, 33, 182, 0.09), transparent 60%)',
+                    'radial-gradient(ellipse 62% 44% at 90% 6%, rgba(3, 105, 161, 0.08), transparent 58%)',
+                    'radial-gradient(ellipse 54% 34% at 50% 104%, rgba(157, 23, 77, 0.05), transparent 68%)',
+                  ].join(', '),
+            }}
+          />
+
+          {/* Slow GPU-composited Amethyst drift lobe (reduced-motion safe) */}
+          <div
+            className="ambient-field-a absolute -top-[18vh] -left-[12vw] w-[62vw] h-[56vh] rounded-full blur-3xl"
+            style={{
+              background: isDarkMode
+                ? 'radial-gradient(circle at 42% 45%, rgba(168, 85, 247, 0.16) 0%, rgba(123, 44, 255, 0.06) 46%, transparent 72%)'
+                : 'radial-gradient(circle at 42% 45%, rgba(91, 33, 182, 0.075) 0%, transparent 70%)',
+            }}
+          />
+
+          {/* Slow GPU-composited Optical Cyan drift lobe (reduced-motion safe) */}
+          <div
+            className="ambient-field-b absolute -top-[10vh] -right-[10vw] w-[54vw] h-[50vh] rounded-full blur-3xl"
+            style={{
+              background: isDarkMode
+                ? 'radial-gradient(circle at 55% 45%, rgba(24, 230, 255, 0.12) 0%, rgba(56, 189, 248, 0.045) 48%, transparent 72%)'
+                : 'radial-gradient(circle at 55% 45%, rgba(3, 105, 161, 0.065) 0%, transparent 70%)',
+            }}
+          />
+        </div>
       ) : (
         <>
           <div

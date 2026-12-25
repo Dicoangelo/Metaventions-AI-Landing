@@ -200,25 +200,35 @@ const Hero: React.FC<HeroProps> = ({ onOpenSignUp }) => {
         />
       </div>
 
-      {/* Luminous Inverse-Polarized Atmospheric Refraction Halo */}
+      {/* Luminous Inverse-Polarized Multi-Radial Atmospheric Refraction Crown */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-4 left-1/2 -translate-x-1/2 w-[min(860px,96vw)] h-[340px] blur-3xl -z-10 opacity-16 dark:opacity-28"
+        className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 w-[min(980px,96vw)] h-[400px] blur-3xl -z-10 opacity-20 dark:opacity-34"
         style={{
-          background:
-            'radial-gradient(ellipse 62% 54% at 46% 42%, var(--accent-amethyst) 0%, var(--accent-cyan) 44%, transparent 74%)',
+          background: [
+            'radial-gradient(ellipse 56% 52% at 38% 40%, var(--accent-amethyst) 0%, transparent 72%)',
+            'radial-gradient(ellipse 48% 48% at 64% 48%, var(--accent-cyan) 0%, transparent 74%)',
+            'radial-gradient(ellipse 42% 38% at 50% 24%, var(--accent-magenta) 0%, transparent 76%)',
+          ].join(', '),
         }}
       />
 
+      {/* Precision Horizontal Horizon Hairline Frame */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[min(760px,92%)] h-px -z-10 opacity-45"
+        style={{ background: 'var(--edge-beam)' }}
+      />
+
       {/* Sleek Bevelled Architectural Eyebrow Bar (machined 1px dash + faceted prism, zero dots) */}
-      <div className="arch-kicker relative overflow-hidden rounded-[3px] gap-2 sm:gap-2.5 px-2.5 sm:px-5 py-2 mb-7 sm:mb-8 max-w-full border-[var(--border-strong)] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
+      <div className="arch-kicker relative overflow-hidden rounded-[3px] gap-2 sm:gap-2.5 px-3 sm:px-5 py-2 mb-7 sm:mb-8 max-w-full border-[var(--border-strong)] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[1px] opacity-75"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[1px] opacity-85"
           style={{ background: 'var(--edge-beam)' }}
         />
         <span className="arch-dash !w-3 sm:!w-5 shrink-0" aria-hidden="true" />
-        <span className="mono text-[8.5px] sm:text-[10.5px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.22em] text-[var(--ink-primary)] whitespace-nowrap">
+        <span className="mono text-[8.5px] sm:text-[10.5px] font-bold uppercase tracking-[0.07em] sm:tracking-[0.22em] text-[var(--ink-primary)] whitespace-nowrap">
           METAVENTIONS AI // ARCHITECTED INTELLIGENCE
         </span>
         <svg
@@ -241,41 +251,41 @@ const Hero: React.FC<HeroProps> = ({ onOpenSignUp }) => {
         </svg>
       </div>
 
-      {/* Dico's Signature Iconic Display Headline (Pure Inter Geometric, zero serif) */}
+      {/* Signature Flagship Display Headline: Geometric Inter + Razor-Sharp Instrument Serif */}
       <h1
-        className="max-w-5xl font-black tracking-tighter leading-[0.92] sm:leading-[0.90] text-[var(--ink-primary)] mb-6 sm:mb-7 transition-colors duration-300"
-        style={{ fontSize: 'clamp(40px, 6.4vw, 88px)' }}
+        className="max-w-5xl font-black tracking-[-0.04em] leading-[0.94] sm:leading-[0.91] text-[var(--ink-primary)] mb-6 sm:mb-7 transition-colors duration-300"
+        style={{ fontSize: 'clamp(38px, 6.2vw, 86px)' }}
       >
         Let the invention
         <br />
         be{' '}
-        <span className="sovereign-spectrum italic pr-1.5">
+        <span className="font-editorial italic font-normal sovereign-spectrum pr-1.5 text-[1.09em]">
           hidden in your vision.
         </span>
       </h1>
 
       {/* Founder Aura + 5-Second Sovereign Control Plane Product Grounding */}
-      <p className="max-w-2xl text-[15.5px] sm:text-lg lg:text-[19px] leading-[1.64] text-[var(--ink-secondary)] font-normal tracking-[-0.01em] mb-9 sm:mb-10 px-1">
+      <p className="max-w-2xl text-[15px] sm:text-lg lg:text-[19px] leading-[1.64] text-[var(--ink-secondary)] font-normal tracking-[-0.01em] mb-9 sm:mb-10 px-1">
         Metaventions AI builds{' '}
         <span className="text-[var(--ink-primary)] font-semibold">Architected Intelligence</span>:
         sovereign control planes orchestrating eight hot-swappable core nodes under Metaventions BoundaryCore v0.8.1 verification (with mlock-lease v0.3.1 and SIGTHRASH v2) and cryptographic receipts. Engineered alongside daily constraint-architecture dispatches from Convergence Horizon.
       </p>
 
-      {/* Polarity-Inverting Primary CTA Bar + Secondary Architectural Glass Slab + Tertiary Brief */}
+      {/* Polarity-Inverting Tactile Glowing CTA Bar + Secondary Architectural Glass Slab + Tertiary Brief */}
       <div className="flex flex-col items-center w-full max-w-2xl">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto">
-          {/* Primary Polarity-Inverting CTA with Silky Prismatic Halo */}
+          {/* Primary Polarity-Inverting CTA with Tactile Prismatic Halo */}
           <div className="relative group w-full sm:w-auto">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-[2px] rounded-[3px] opacity-28 group-hover:opacity-85 blur-[7px] transition-opacity duration-500"
+              className="pointer-events-none absolute -inset-[2px] rounded-[3px] opacity-35 group-hover:opacity-90 blur-[9px] transition-opacity duration-500"
               style={{ background: 'var(--spectrum-grad)' }}
             />
             <a
               href="https://hq.metaventionsai.com/orchestrator"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-inverse-primary relative z-10 w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-[3px] mono text-[11px] sm:text-xs font-black uppercase tracking-[0.16em] sm:tracking-[0.2em] whitespace-nowrap click-feedback"
+              className="btn-inverse-primary relative z-10 w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 sm:px-7 py-4 rounded-[3px] mono text-[10.5px] sm:text-xs font-black uppercase tracking-[0.14em] sm:tracking-[0.2em] whitespace-nowrap click-feedback"
             >
               <span>LAUNCH 8-NODE ORCHESTRATOR</span>
               <svg
@@ -302,7 +312,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenSignUp }) => {
             href="https://horizon.metaventionsai.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-plane-ghost group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-[3px] mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.15em] sm:tracking-[0.18em] whitespace-nowrap click-feedback"
+            className="btn-plane-ghost group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 sm:px-7 py-4 rounded-[3px] mono text-[10.5px] sm:text-xs font-bold uppercase tracking-[0.13em] sm:tracking-[0.18em] whitespace-nowrap click-feedback"
           >
             <span>READ CONVERGENCE HORIZON</span>
             <svg
@@ -370,6 +380,18 @@ const Hero: React.FC<HeroProps> = ({ onOpenSignUp }) => {
                     idx >= 2 ? 'border-t lg:border-t-0 border-[var(--border-hairline)]' : ''
                   } ${idx > 0 ? 'lg:border-l lg:border-[var(--border-hairline)]' : ''}`}
                 >
+                  {/* Top-edge specular amethyst-cyan glow on hover/focus */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-x-0 top-0 h-[1.5px] transition-opacity duration-300 ${
+                      isActive ? 'opacity-100' : 'opacity-0'
+                    }`}
+                    style={{
+                      background:
+                        'linear-gradient(90deg, transparent 4%, var(--accent-amethyst) 50%, var(--accent-cyan) 96%)',
+                    }}
+                  />
+
                   {/* Top row: Mono Kicker + Sculpted Black Amethyst Icon Tile */}
                   <div className="flex items-center justify-between gap-1.5 sm:gap-2.5">
                     <div className="min-w-0">

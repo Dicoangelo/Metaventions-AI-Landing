@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import Reveal from './Reveal';
 
 interface VisionProps {
   onOpenSignUp?: () => void;
@@ -62,7 +63,8 @@ const Vision: React.FC<VisionProps> = ({ onOpenSignUp, onOpenVisionModal }) => {
   return (
     <section id="vision" className="section-shell relative">
       {/* Sharp-Edged Architectural Monolith Slab */}
-      <div className="plane-card glass-slab-floating relative overflow-hidden rounded-sm">
+      <Reveal delayMs={0}>
+        <div className="plane-card glass-slab-floating relative overflow-hidden rounded-sm">
         {/* Top 2px Prismatic Edge Beam */}
         <div
           aria-hidden="true"
@@ -103,9 +105,12 @@ const Vision: React.FC<VisionProps> = ({ onOpenSignUp, onOpenVisionModal }) => {
               </div>
             </div>
 
-            <h2 className="text-[clamp(34px,5.2vw,66px)] font-black leading-[0.98] tracking-[-0.04em] text-[var(--ink-primary)] mb-7">
+            <h2 className="text-[clamp(32px,5.2vw,66px)] font-black leading-[1.0] tracking-[-0.04em] text-[var(--ink-primary)] mb-7">
               Intelligence is becoming a utility.{' '}
-              <span className="sovereign-spectrum">Sovereign control</span> is the enduring moat.
+              <span className="font-editorial italic font-normal sovereign-spectrum text-[1.08em]">
+                Sovereign control
+              </span>{' '}
+              is the enduring moat.
             </h2>
 
             <p className="text-base sm:text-lg leading-relaxed text-[var(--ink-secondary)] max-w-2xl mx-auto mb-4">
@@ -145,7 +150,7 @@ const Vision: React.FC<VisionProps> = ({ onOpenSignUp, onOpenVisionModal }) => {
         {/* 3-Column Sovereign Principles Matrix */}
         <div className="relative z-10 border-t border-[var(--border-hairline)] bg-[var(--plane-inset)]">
           <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border-hairline)]">
-            {PRINCIPLES.map((item) => {
+            {PRINCIPLES.map((item, idx) => {
               const isActive = activeCode === item.code;
               const useAnimatedIcon =
                 isActive && !prefersReducedMotion && !failedAnimatedIcons[item.icon];
@@ -154,19 +159,19 @@ const Vision: React.FC<VisionProps> = ({ onOpenSignUp, onOpenVisionModal }) => {
                 : `/black-amethyst/icons/${item.icon}.webp`;
 
               return (
-                <div
-                  key={item.code}
-                  tabIndex={0}
-                  onMouseEnter={() => setActiveCode(item.code)}
-                  onMouseLeave={() =>
-                    setActiveCode((prev) => (prev === item.code ? null : prev))
-                  }
-                  onFocus={() => setActiveCode(item.code)}
-                  onBlur={() =>
-                    setActiveCode((prev) => (prev === item.code ? null : prev))
-                  }
-                  className="group p-6 sm:p-8 lg:p-9 text-left relative transition-colors duration-200 hover:bg-[var(--plane-elevated)]/40 focus-visible:bg-[var(--plane-elevated)]/40 focus-visible:outline-none"
-                >
+                <Reveal key={item.code} delayMs={idx * 75} className="h-full">
+                  <div
+                    tabIndex={0}
+                    onMouseEnter={() => setActiveCode(item.code)}
+                    onMouseLeave={() =>
+                      setActiveCode((prev) => (prev === item.code ? null : prev))
+                    }
+                    onFocus={() => setActiveCode(item.code)}
+                    onBlur={() =>
+                      setActiveCode((prev) => (prev === item.code ? null : prev))
+                    }
+                    className="group h-full p-5 sm:p-8 lg:p-9 text-left relative transition-colors duration-200 hover:bg-[var(--plane-elevated)]/40 focus-visible:bg-[var(--plane-elevated)]/40 focus-visible:outline-none"
+                  >
                   <div className="flex items-center gap-3 mb-4">
                     <div
                       className="amethyst-icon-tile rounded-[3px] shrink-0"
@@ -210,12 +215,14 @@ const Vision: React.FC<VisionProps> = ({ onOpenSignUp, onOpenVisionModal }) => {
                   <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
                     {item.body}
                   </p>
-                </div>
+                  </div>
+                </Reveal>
               );
             })}
           </div>
         </div>
-      </div>
+        </div>
+      </Reveal>
     </section>
   );
 };
